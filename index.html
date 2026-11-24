@@ -662,6 +662,9 @@ body.clean .pl-chip{display:none}
 .stl-row.sub:hover .stl-n{text-decoration:underline}
 .stl-row.sub i{width:8px;height:8px}
 .stl-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stl-om{display:block;font-size:10.5px;color:var(--muted);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.stl-row.sub:not([data-stl-sel]){cursor:default}
+.stl-row.sub:not([data-stl-sel]):hover .stl-n{text-decoration:none}
 .stl-row b{font-variant-numeric:tabular-nums}
 .stl-back{align-self:flex-start;display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font:500 12px var(--f-ui);padding:0;cursor:pointer;margin-bottom:-2px}
 .stl-back svg{width:14px;height:14px;transform:rotate(90deg)}
@@ -4024,6 +4027,28 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
   ru: { 'app.version': 'Версия {v}' }
 });
 
+/* Other maps in the settlement and region shares; layers that vanished from another map */
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: { 'stl.help': 'Share of the settlement’s area under each layer and shape shown on the map now, including other maps you have switched on (with the timeline, on that date).',
+        'rgn.help': 'Share of the area under each layer and shape shown on the map now, including other maps you have switched on (with the timeline, on that date).',
+        'stl.otherMap': 'From another map', 'om.lvGone': 'Hidden by default but no longer in this version (the map’s layers changed): {list}. Save again to update.' },
+  uk: { 'stl.help': 'Частка площі населеного пункту під кожним шаром і фігурою, що зараз показані на карті, разом з увімкненими іншими картами (з часовою шкалою — на ту дату).',
+        'rgn.help': 'Частка площі під кожним шаром і фігурою, що зараз показані на карті, разом з увімкненими іншими картами (з часовою шкалою — на ту дату).',
+        'stl.otherMap': 'З іншої карти', 'om.lvGone': 'Приховані за замовчуванням, але їх уже немає в цій версії (шари карти змінилися): {list}. Збережіть ще раз, щоб оновити.' },
+  pl: { 'stl.help': 'Udział powierzchni miejscowości pod każdą warstwą i kształtem widocznym teraz na mapie, łącznie z włączonymi innymi mapami (z osią czasu — na ten dzień).',
+        'rgn.help': 'Udział powierzchni pod każdą warstwą i kształtem widocznym teraz na mapie, łącznie z włączonymi innymi mapami (z osią czasu — na ten dzień).',
+        'stl.otherMap': 'Z innej mapy', 'om.lvGone': 'Ukryte domyślnie, ale nie ma ich już w tej wersji (warstwy mapy się zmieniły): {list}. Zapisz ponownie, aby zaktualizować.' },
+  de: { 'stl.help': 'Anteil der Ortsfläche unter jeder Ebene und Form, die gerade auf der Karte zu sehen ist, einschließlich eingeschalteter anderer Karten (mit der Zeitleiste: an diesem Tag).',
+        'rgn.help': 'Anteil der Fläche unter jeder Ebene und Form, die gerade auf der Karte zu sehen ist, einschließlich eingeschalteter anderer Karten (mit der Zeitleiste: an diesem Tag).',
+        'stl.otherMap': 'Aus einer anderen Karte', 'om.lvGone': 'Standardmäßig ausgeblendet, aber in dieser Version nicht mehr vorhanden (die Ebenen der Karte haben sich geändert): {list}. Erneut speichern zum Aktualisieren.' },
+  fr: { 'stl.help': 'Part de la surface de la localité sous chaque calque et forme affichés sur la carte, y compris les autres cartes activées (avec la frise chronologique : à cette date).',
+        'rgn.help': 'Part de la surface sous chaque calque et forme affichés sur la carte, y compris les autres cartes activées (avec la frise chronologique : à cette date).',
+        'stl.otherMap': 'D’une autre carte', 'om.lvGone': 'Masqués par défaut mais absents de cette version (les calques de la carte ont changé) : {list}. Enregistrez à nouveau pour mettre à jour.' },
+  ru: { 'stl.help': 'Доля площади населённого пункта под каждым слоем и фигурой, показанными сейчас на карте, вместе с включёнными другими картами (со шкалой времени — на эту дату).',
+        'rgn.help': 'Доля площади под каждым слоем и фигурой, показанными сейчас на карте, вместе с включёнными другими картами (со шкалой времени — на эту дату).',
+        'stl.otherMap': 'С другой карты', 'om.lvGone': 'Скрыты по умолчанию, но их больше нет в этой версии (слои карты изменились): {list}. Сохраните снова, чтобы обновить.' }
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4031,7 +4056,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-11-02 03:15 UTC';
+const FA_BUILD = '2026-11-10 03:07 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -6913,9 +6938,21 @@ function omRefreshMid(mid) { omEntries().filter(e => e.mid === mid).forEach(e =>
 
 /* ---------- Looks ---------- */
 const colorOf = x => normHex((x.kind === 'polygon' || x.kind === 'circle') ? (x.style.fillColor || x.style.color) : x.style.color) || '#888888';
+// A colour that isn't mapped takes the mapping of a very close one, so a mapper nudging a shade
+// (often when they rebuild a layer) keeps the look; clearly different colours stay their own.
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function omMapped(x, st) {
   if (st.mode !== 'mine') return null;
-  const sid = (st.colors || {})[colorOf(x)];
+  const cols = st.colors || {}, c = colorOf(x);
+  let sid = cols[c];
+  if (!sid && /^#[0-9a-f]{6}$/i.test(c)) {
+    const [r, g, b] = rgbOf(c); let best = 1e9;
+    Object.entries(cols).forEach(([k, v]) => {
+      if (!v || !/^#[0-9a-f]{6}$/i.test(k)) return;
+      const [r2, g2, b2] = rgbOf(k), dd = Math.hypot(r - r2, g - g2, b - b2);
+      if (dd < 36 && dd < best) { best = dd; sid = v; }
+    });
+  }
   return sid ? getStyle(sid) : null;
 }
 function omVec(x, st) {
@@ -6945,7 +6982,7 @@ function omPopup(x, e, when) {
 }
 
 /* ---------- Drawing ---------- */
-function omClear(oid) { const g = OM.groups.get(oid); if (g) { map.removeLayer(g); OM.groups.delete(oid); } OM.drawn.delete(oid); }
+function omClear(oid) { const g = OM.groups.get(oid); if (g) { map.removeLayer(g); OM.groups.delete(oid); plSoon(); } OM.drawn.delete(oid); }
 async function omRender(oid) {
   const e = omGet(oid);
   if (!e || !e.mid || !omVisible(e)) { omClear(oid); omFx(); return; }
@@ -6993,6 +7030,7 @@ async function omRender(oid) {
           return;
         }
         lyr.bindPopup(() => omPopup(x, omGet(oid) || now, when), popOpts(x));
+        lyr._om = { oid, lv: lvKey(lv), x };   // for the settlement and region shares
         g.addLayer(lyr);
       } catch (err) { /* one broken shape never stops the rest */ }
     });
@@ -7010,6 +7048,7 @@ async function omRender(oid) {
   OM.groups.set(oid, g); OM.drawn.set(oid, drawKey);
   omPlacePoints(oid);
   omFx();
+  plSoon();   // an open settlement or region card counts this map's shapes too
 }
 // Thousands of pins are what makes a big map crawl. Only points on screen get pins, and when more
 // than OM_MAXPTS would be on screen they are drawn as dots on the canvas instead (click for details).
@@ -7050,11 +7089,34 @@ function omDates() {
 }
 
 /* ---------- Changes between versions: ground gained and lost ---------- */
-function polysOf(res, color, e) {
+// The polygons of one colour in a version. Layers switched off are left out, but only layers found
+// in both versions being compared (`both`): when a mapper renames, splits or replaces a layer, a
+// switched-off name that exists on one side only would otherwise turn its whole area into
+// "gained" or "lost" ground.
+function polysOf(res, color, e, both) {
   const out = [];
-  res.layers.forEach(lv => (e && !omLayerOn(e, lvKey(lv)) ? [] : lv.features).forEach(x => { if ((x.kind === 'polygon') && colorOf(x) === color) out.push(...toPC(x.geom)); }));
+  res.layers.forEach(lv => {
+    const k = lvKey(lv);
+    if (e && !omLayerOn(e, k) && (!both || both.has(k))) return;
+    lv.features.forEach(x => { if (x.kind === 'polygon' && colorOf(x) === color) { try { out.push(...toPC(x.geom)); } catch (err) { /* broken shape */ } } });
+  });
   return out;
 }
+// When the followed colour isn't in one of the versions (the mapper recoloured it, often while
+// reorganising layers), follow the colour there that covers the same ground best instead.
+function matchColor(res, ref, e, both) {
+  if (!ref.length) return '';
+  const pc = window.polygonClipping, refA = ref.reduce((s, p) => s + polyArea(p), 0);
+  let best = '', bestA = 0;
+  polyColors(res).forEach(c => {
+    const P = polysOf(res, c, e, both); if (!P.length) return;
+    let a = 0;
+    try { a = pc.intersection(ref, pc.union(...P.map(p => [p]))).reduce((s, p) => s + polyArea(p), 0); } catch (err) { a = 0; }
+    if (a > bestA) { bestA = a; best = c; }
+  });
+  return bestA > refA * 0.2 ? best : '';   // must cover at least a fifth of the same ground
+}
+const polyColors = res => [...new Set(res.layers.flatMap(lv => lv.features.filter(x => x.kind === 'polygon').map(colorOf)))];
 // The colour covering the most ground (usually the occupied area) is the one followed by default.
 function mainColor(res) {
   const area = new Map();
@@ -7075,13 +7137,22 @@ async function omDiff(e, d) {
   const prev = [...h.items].reverse().find(x => dayOfTs(x.ts) < d);
   if (!prev) return null;
   const [a, b] = await Promise.all([omSnap(e.mid, prev.ts), omSnap(e.mid, cur.ts)]);
-  const color = e.track || mainColor(b);
-  const k = [e.mid, prev.ts, cur.ts, color, b.layers.map(lv => omLayerOn(e, lvKey(lv)) ? 1 : 0).join('')].join('|');
+  const color = e.track || mainColor(b) || mainColor(a);
+  const names = res => new Set(res.layers.map(lvKey));
+  const na = names(a), both = new Set([...names(b)].filter(n => na.has(n)));
+  const k = [e.mid, prev.ts, cur.ts, color, [...a.layers, ...b.layers].map(lv => omLayerOn(e, lvKey(lv)) ? 1 : 0).join('')].join('|');
   if (OM.diffs.has(k)) return OM.diffs.get(k);
   const pc = window.polygonClipping;
-  const A = polysOf(b, color, e), B = polysOf(a, color, e);
   const U = arr => arr.length ? pc.union(...arr.map(p => [p])) : [];
-  let out = { gain: [], loss: [], color, prev: prev.ts, cur: cur.ts, ga: 0, la: 0 };
+  let A = polysOf(b, color, e, both), B = polysOf(a, color, e, both), cNow = color, cBefore = color;
+  try {
+    if (!A.length && B.length) { const m = matchColor(b, U(B), e, both); if (m) { cNow = m; A = polysOf(b, m, e, both); } }
+    else if (A.length && !B.length) { const m = matchColor(a, U(A), e, both); if (m) { cBefore = m; B = polysOf(a, m, e, both); } }
+  } catch (err) { /* compare as they are */ }
+  let out = { gain: [], loss: [], color: cNow, colorBefore: cBefore, prev: prev.ts, cur: cur.ts, ga: 0, la: 0 };
+  // Nothing of the followed side in one version (and nothing like it): there is nothing to compare,
+  // rather than the whole area showing as gained or lost.
+  if (!A.length || !B.length) { OM.diffs.set(k, out); return out; }
   try {
     const now = U(A), before = U(B);
     out.gain = fromPC(pc.difference(now, before)); out.loss = fromPC(pc.difference(before, now));
@@ -7164,7 +7235,11 @@ function styleHtml(e) {
   const synced = omEntries().filter(x => x.sync && !isOwn(x));
   const res = e.sync ? null : live && live.res;
   // Colours to map: from this map, or from every map sharing the style.
-  const cols = e.sync ? (() => { const m = new Map(); synced.forEach(x => { const r = OM.live.get(x.mid); colorsOf(r && r.res).forEach(c => { const o = m.get(c.c) || { ...c, n: 0 }; o.n += c.n; m.set(c.c, o); }); }); return [...m.values()].sort((a, b) => b.n - a.n); })() : colorsOf(res);
+  // Colours to map: from the live map and from the version on screen (a timeline date can show an
+  // older version that used other colours, before the mapper changed them).
+  const merge = list => { const m = new Map(); list.forEach(r => colorsOf(r).forEach(c => { const o = m.get(c.c) || { ...c, n: 0, kinds: new Set() }; o.n += c.n; c.kinds.forEach(k => o.kinds.add(k)); m.set(c.c, o); })); return [...m.values()].sort((a, b) => b.n - a.n); };
+  const cols = e.sync ? merge(synced.flatMap(x => [(OM.live.get(x.mid) || {}).res, OM.res.get(x.id)]).filter(Boolean))
+    : merge([res, OM.res.get(e.id) !== res ? OM.res.get(e.id) : null].filter(Boolean));
   const opts = sel => `<option value="">${esc(t('om.keep'))}</option>${allStyles().map(s => `<option value="${esc(s.id)}" ${s.id === sel ? 'selected' : ''}>${esc(stName(s))}</option>`).join('')}`;
   const sl = (k, lo, hi, step, v, label) => `<label class="field"><span>${esc(label)} <output>${Math.round(v * 100)}%</output></span><input type="range" data-omst="${k}" data-oid="${esc(e.id)}" min="${lo}" max="${hi}" step="${step}" value="${v}"></label>`;
   const pcols = colorsOf(live && live.res).filter(c => c.kinds.has('polygon'));
@@ -7183,6 +7258,7 @@ function layersHtml(e) {
   const ed = canOm() && !isOwn(e), names = res.layers.map(lvKey);
   return `<div class="om-lvbar"><button type="button" class="link-btn" data-om="lvall" data-oid="${esc(e.id)}">${esc(t('om.lvAll'))}</button><button type="button" class="link-btn" data-om="lvnone" data-oid="${esc(e.id)}">${esc(t('om.lvNone'))}</button></div>
     <ul class="om-lvs">${res.layers.map((lv, i) => `<li><label class="check"><input type="checkbox" data-omlv="${esc(names[i])}" data-oid="${esc(e.id)}" ${omLayerOn(e, names[i]) ? 'checked' : ''}><span>${esc(names[i] || t('om.untitled'))}<small>${esc(tn('n.features', lv.features.length))}${ed && (e.hl || []).includes(names[i]) ? ' · ' + esc(t('om.lvOffDef')) : ''}</small></span></label></li>`).join('')}</ul>
+    ${ed && (e.hl || []).some(n => !names.includes(n)) ? `<small class="help">${esc(t('om.lvGone', { list: (e.hl || []).filter(n => !names.includes(n)).join(', ') }))}</small>` : ''}
     ${ed ? `<button type="button" class="btn sm" data-om="lvdef" data-oid="${esc(e.id)}">${esc(t('om.lvDef'))}</button><small class="help">${esc(t('om.lvDefHelp'))}</small>` : ''}`;
 }
 function entryHtml(e) {
@@ -10787,6 +10863,7 @@ function applyTimeFilter() {
   if (selectedId && feats.get(selectedId) && !map.hasLayer(feats.get(selectedId))) { map.closePopup(); deselect(); }
   firmsOnTime();   // fire detections can follow the timeline date
   omOnTime();      // other maps show their recorded version for the date
+  plSoon();        // an open settlement or region card shows the shares on that date
 }
 function setTLDate(d, opts = {}) {
   const { min, max } = tlRange();
@@ -12062,16 +12139,25 @@ function plArea(item, forShares) {
 // Area of a polygon-clipping multipolygon, in m² (holes taken away).
 const pcArea = mp => mp.reduce((s, poly) => s + Math.max(0, poly.reduce((a, r, i) => a + (i ? -1 : 1) * ringArea(r.map(([x, y]) => toLL([y, x]))), 0)), 0);
 // Any area shape as polygon-clipping input; circles become 64-sided polygons.
+function circlePC(c, m) {
+  const ring = [];
+  for (let i = 0; i < 64; i++) { const a = i / 64 * 2 * Math.PI; ring.push([c.lng + m * Math.sin(a) / (111320 * Math.cos(c.lat * D2R)), c.lat + m * Math.cos(a) / 110540]); }
+  ring.push(ring[0]);
+  return [[ring]];
+}
 function shapePC(lyr) {
   const r = lyr._pw;
   if (r.kind === 'polygon') return toPC(getGeom(lyr));
-  if (r.kind === 'circle') {
-    const c = lyr.getLatLng(), m = lyr.getRadius(), ring = [];
-    for (let i = 0; i < 64; i++) { const a = i / 64 * 2 * Math.PI; ring.push([c.lng + m * Math.sin(a) / (111320 * Math.cos(c.lat * D2R)), c.lat + m * Math.cos(a) / 110540]); }
-    ring.push(ring[0]);
-    return [[ring]];
-  }
+  if (r.kind === 'circle') return circlePC(lyr.getLatLng(), lyr.getRadius());
   return null;
+}
+// A shape of another map (as drawn now, so the version for the timeline date), worked out once.
+function omShapePC(lyr) {
+  const o = lyr._om;
+  if (o.pc === undefined) {
+    try { o.pc = o.x.kind === 'polygon' ? toPC(o.x.geom) : o.x.kind === 'circle' ? circlePC(lyr.getLatLng(), lyr.getRadius()) : null; } catch (err) { o.pc = null; }
+  }
+  return o.pc;
 }
 
 /* ---------- Who covers how much ---------- */
@@ -12080,23 +12166,56 @@ function plControl(item) {
   const pc = pcLib(), total = pcArea(S0), bb = bboxOf(mpRings(S0));
   if (!total) return null;
   const rows = new Map(), all = [];
+  // One shape's part of the place, added to its row (a layer of this map, or of another map).
+  const add = (P, rowId, mkLayer, sh) => {
+    if (!P || !P.length) return;
+    const fb = bboxOf(mpRings(P));
+    if (fb[2] < bb[0] || fb[0] > bb[2] || fb[3] < bb[1] || fb[1] > bb[3]) return;
+    let X;
+    try { X = pc.intersection(S0, P); } catch (err) { return; }
+    const a = X.length ? pcArea(X) : 0;
+    if (a < total * 1e-4) return;
+    if (!rows.has(rowId)) rows.set(rowId, { layer: mkLayer(), parts: [], shapes: [] });
+    const row = rows.get(rowId);
+    row.parts.push(X); all.push(X);
+    row.shapes.push({ ...sh, pct: a / total * 100, part: X });
+    return true;
+  };
   S.layers.forEach(l => {
     if (l.role === 'changes' || !map.hasLayer(l.group)) return;
     l.group.getLayers().forEach(f => {
       const r = f._pw;
       if (!r || isPlainFill(f, item) || !map.hasLayer(f) || (r.kind !== 'polygon' && r.kind !== 'circle')) return;
-      const P = shapePC(f); if (!P || !P.length) return;
-      const fb = bboxOf(mpRings(P));
-      if (fb[2] < bb[0] || fb[0] > bb[2] || fb[3] < bb[1] || fb[1] > bb[3]) return;
-      let X;
-      try { X = pc.intersection(S0, P); } catch (err) { return; }
-      const a = X.length ? pcArea(X) : 0;
-      if (a < total * 1e-4) return;
-      if (!rows.has(l.id)) rows.set(l.id, { layer: l, parts: [], shapes: [] });
-      const row = rows.get(l.id);
-      row.parts.push(X); all.push(X);
-      row.shapes.push({ id: r.id, name: r.name || KIND(r.kind), color: r.style.fillColor || r.style.color, pct: a / total * 100, part: X });
+      add(shapePC(f), l.id, () => l, { id: r.id, name: r.name || KIND(r.kind), color: r.style.fillColor || r.style.color });
     });
+  });
+  // Other maps switched on count as well, with the shapes they show right now: the version for the
+  // timeline date and only their layers that are on. Their rows are one per side (colour as shown),
+  // not per layer: mappers often keep both sides in one layer, or rename and split layers every few
+  // months, while a side keeps its colour. A colour mapped to one of your styles takes its name.
+  OM.groups.forEach((g, oid) => {
+    const e = omGet(oid); if (!e || !map.hasLayer(g)) return;
+    const st = omSt(e), names = new Map();
+    let n = 0;
+    g.eachLayer(f => {
+      const o = f._om; if (!o || (o.x.kind !== 'polygon' && o.x.kind !== 'circle')) return;
+      const color = normHex(f.options.fillColor || f.options.color) || '#888888', rowId = 'om:' + oid + '|' + color;
+      const hit = add(omShapePC(f), rowId, () => {
+        const gs = omMapped(o.x, st);
+        return { id: rowId, name: gs ? stName(gs) : '', map: e.title || t('om.untitled'), color, other: true };
+      }, { id: rowId + '#' + (n++), name: o.x.name || KIND(o.x.kind), color, other: true });
+      if (hit) { if (!names.has(rowId)) names.set(rowId, new Set()); if (o.lv) names.get(rowId).add(o.lv); }
+    });
+    // Rows without a style name are named after the layers their shapes (in this place) are in; two
+    // sides kept in the same layer also get the name of their biggest shape, to tell them apart.
+    const mine = [...names.keys()].map(id => rows.get(id)).filter(r => r && !r.layer.name);
+    mine.forEach(r => { r.layer.name = [...names.get(r.layer.id)].join(' · ') || t('om.untitled'); });
+    mine.forEach(r => {
+      if (mine.filter(x => x.layer.name === r.layer.name).length < 2) return;
+      const big = r.shapes.reduce((m, sh) => (!m || sh.pct > m.pct ? sh : m), null);
+      if (big && big.name) r.layer.full = r.layer.name + ' — ' + big.name;
+    });
+    mine.forEach(r => { if (r.layer.full) { r.layer.name = r.layer.full; delete r.layer.full; } });
   });
   const union = parts => { try { return pcArea(pc.union(...parts)); } catch (err) { return parts.reduce((s, p) => s + pcArea(p), 0); } };
   const out = [...rows.values()].map(row => ({ ...row, pct: Math.min(100, union(row.parts) / total * 100) })).sort((a, b) => b.pct - a.pct);
@@ -12168,6 +12287,15 @@ function plOpen(item, at) {
   plRender();
   ST.pop.update();
 }
+// Redraw an open card soon (other maps finished drawing, the timeline moved): the shares change.
+let plTimer = 0;
+function plSoon() {
+  try {   // may be called while the page is still starting, before the card exists
+    if (!ST.item || !ST.pop || !ST.pop.isOpen()) return;
+    clearTimeout(plTimer);
+    plTimer = setTimeout(() => { plRender(); if (ST.pop.isOpen()) ST.pop.update(); }, 250);
+  } catch (err) { /* not ready yet */ }
+}
 function plRender() {
   if (!ST.item || !ST.pop || !ST.pop.isOpen()) return;
   const item = ST.item, el = ST.el;
@@ -12183,12 +12311,12 @@ function plRender() {
     ST.parts = new Map();
     c.rows.forEach(r => { ST.parts.set('l:' + r.layer.id, r.parts); r.shapes.forEach(sh => ST.parts.set(sh.id, [sh.part])); });
     const bar = c.rows.map((r, i) => `<span class="grp${i ? ' gap' : ''}" style="flex:${r.shapes.reduce((s, sh) => s + sh.bar, 0)}">${r.shapes.filter(sh => sh.bar > 0.05).map(sh =>
-      `<span data-stl-hl="${esc(sh.id)}" style="--c:${sh.color};flex:${sh.bar}" title="${esc(sh.name)} · ${esc(r.layer.name)} · ${pct(sh.pct)}"></span>`).join('')}</span>`).join('') +
+      `<span data-stl-hl="${esc(sh.id)}" style="--c:${sh.color};flex:${sh.bar}" title="${esc(sh.name)} · ${esc(r.layer.other ? r.layer.map + ' · ' + r.layer.name : r.layer.name)} · ${pct(sh.pct)}"></span>`).join('')}</span>`).join('') +
       (c.free > 0.05 ? `<span class="free" style="flex:${c.free}" title="${esc(t('stl.free'))} ${pct(c.free)}"></span>` : '');
     // Each layer is a drop-down listing its shapes in the settlement; hover one to see its part on the map.
     const rows = c.rows.map(r => `<details class="stl-grp" data-lid="${esc(r.layer.id)}" ${ST.open.has(r.layer.id) ? 'open' : ''}>
-      <summary class="stl-row" data-stl-hl="l:${esc(r.layer.id)}"><span class="stl-chev">${icon('chevron')}</span><i style="--c:${r.layer.color}"></i><span class="stl-n">${esc(r.layer.name)}</span><small class="stl-k">${esc(tn('stl.shapes', r.shapes.length))}</small><b>${pct(r.pct)}</b></summary>
-      ${r.shapes.map(sh => `<div class="stl-row sub" data-stl-sel="${esc(sh.id)}" data-stl-hl="${esc(sh.id)}" title="${esc(t('stl.selShape'))}"><i style="--c:${sh.color}"></i><span class="stl-n">${esc(sh.name)}</span><span class="stl-mini"><span style="--c:${sh.color};width:${Math.min(100, sh.pct)}%"></span></span><b>${pct(sh.pct)}</b></div>`).join('')}
+      <summary class="stl-row" data-stl-hl="l:${esc(r.layer.id)}"><span class="stl-chev">${icon('chevron')}</span><i style="--c:${r.layer.color}"></i><span class="stl-n">${esc(r.layer.name)}${r.layer.other ? `<small class="stl-om" title="${esc(t('stl.otherMap'))}">${esc(r.layer.map)}</small>` : ''}</span><small class="stl-k">${esc(tn('stl.shapes', r.shapes.length))}</small><b>${pct(r.pct)}</b></summary>
+      ${r.shapes.map(sh => `<div class="stl-row sub" ${sh.other ? '' : `data-stl-sel="${esc(sh.id)}" title="${esc(t('stl.selShape'))}"`} data-stl-hl="${esc(sh.id)}"><i style="--c:${sh.color}"></i><span class="stl-n">${esc(sh.name)}</span><span class="stl-mini"><span style="--c:${sh.color};width:${Math.min(100, sh.pct)}%"></span></span><b>${pct(sh.pct)}</b></div>`).join('')}
     </details>`).join('');
     body = `<div class="stl-bar">${bar}</div>${rows}<div class="stl-row free"><i></i><span class="stl-n">${esc(t('stl.free'))}</span><b>${pct(c.free)}</b></div>
       <p class="stl-note">${esc(t(item.kind === 'region' ? 'rgn.help' : 'stl.help'))}</p>`;
