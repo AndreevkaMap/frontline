@@ -4117,7 +4117,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-08 17:02 UTC';
+const FA_BUILD = '2026-12-08 17:08 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -7259,15 +7259,28 @@ async function omDiff(e, d) {
     const taken = join(list.map(x => x.gain)), given = join(list.map(x => x.loss));
     const grey = given.length ? (taken.length ? pc.difference(given, taken) : given) : [];
     const area = ps => ps.reduce((s, p) => s + polyArea(p), 0);
-    out.sides = list.map((x, i) => { const g = fromPC(x.gain); return { c: x.c, n: i, gain: g, a: area(g) }; });
-    out.grey = fromPC(grey); out.greyA = area(out.grey);
+    out.sides = list.map((x, i) => { const g = fxPolys(x.gain); return { c: x.c, n: i, gain: g, a: area(g) }; });
+    out.grey = fxPolys(grey); out.greyA = area(out.grey);
     out.color = list[0].c; out.color2 = list[1] ? list[1].c : '';
   } catch (err) { console.warn('Could not compare versions', err); }
   OM.diffs.set(k, out);
   return out;
 }
+// polygon-clipping output → Leaflet polygons, dropping only hairline slivers (a mapper redrawing a
+// border by a few metres): pieces under MIN_W metres wide on average or under MIN_A m². Fixed sizes,
+// not "too small to see at this zoom": results are kept per date, so a zoom-based cut made while
+// zoomed out would leave real changes missing after zooming in.
+const FX_MIN_A = 1000, FX_MIN_W = 10;
+function fxPolys(mp) {
+  return mp.map(poly => poly.map(r => r.slice(0, -1).map(([x, y]) => [rnd(y), rnd(x)])).filter(r => r.length >= 3))
+    .filter(poly => {
+      if (!poly.length) return false;
+      const a = polyArea(poly), per = pathLen([...poly[0], poly[0][0]].map(toLL));
+      return a >= FX_MIN_A && 2 * a / Math.max(per, 1e-9) >= FX_MIN_W;
+    });
+}
 // The grey zone growing: ground a side gave up that nobody took.
-const GREY_FX = { color: '#757575', fillColor: '#9e9e9e', weight: 1.5, opacity: 0.95, fillOpacity: 0.35, dash: 'dash', pattern: 'none' };
+const GREY_FX = { color: '#616161', fillColor: '#9e9e9e', weight: 2, opacity: 1, fillOpacity: 0.5, dash: 'dash', pattern: 'none' };
 async function omFx() {
   const d = TL.on && TL.date && prefs.omChanges !== false ? TL.date : '';
   const list = d ? omEntries().filter(e => omVisible(e)) : [];
