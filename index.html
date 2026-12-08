@@ -4169,6 +4169,16 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
         'om.whyFailed': 'Не удалось сравнить фигуры на эту дату.' }
 });
 
+/* Other maps: comparisons that survive redraws */
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: { 'om.whySnapped': 'Some borders were traced twice with tiny differences (usual after a redraw); they were lined up to the nearest centimetre to compare them.', 'om.whyBad': ['{n} shape couldn’t be compared and was left out.', '{n} shapes couldn’t be compared and were left out.'] },
+  uk: { 'om.whySnapped': 'Деякі межі були обведені двічі з крихітними відмінностями (звично після перемальовування); їх вирівняно до сантиметра для порівняння.', 'om.whyBad': ['{n} фігуру не вдалося порівняти, її пропущено.', '{n} фігури не вдалося порівняти, їх пропущено.', '{n} фігур не вдалося порівняти, їх пропущено.'] },
+  pl: { 'om.whySnapped': 'Niektóre granice obrysowano dwukrotnie z drobnymi różnicami (typowe po przerysowaniu); wyrównano je do centymetra, by je porównać.', 'om.whyBad': ['{n} kształtu nie udało się porównać i pominięto go.', '{n} kształtów nie udało się porównać i pominięto je.', '{n} kształtów nie udało się porównać i pominięto je.'] },
+  de: { 'om.whySnapped': 'Einige Grenzen wurden doppelt mit winzigen Abweichungen gezogen (üblich nach einem Neuzeichnen); sie wurden zum Vergleichen auf den Zentimeter ausgerichtet.', 'om.whyBad': ['{n} Form ließ sich nicht vergleichen und wurde weggelassen.', '{n} Formen ließen sich nicht vergleichen und wurden weggelassen.'] },
+  fr: { 'om.whySnapped': 'Certaines limites étaient tracées deux fois avec d’infimes écarts (courant après un redessin) ; elles ont été alignées au centimètre pour les comparer.', 'om.whyBad': ['{n} forme n’a pas pu être comparée et a été écartée.', '{n} formes n’ont pas pu être comparées et ont été écartées.'] },
+  ru: { 'om.whySnapped': 'Некоторые границы были обведены дважды с крошечными отличиями (обычно после перерисовки); для сравнения они выровнены до сантиметра.', 'om.whyBad': ['{n} фигуру не удалось сравнить, она пропущена.', '{n} фигуры не удалось сравнить, они пропущены.', '{n} фигур не удалось сравнить, они пропущены.'] }
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4176,7 +4186,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-08 17:24 UTC';
+const FA_BUILD = '2026-12-08 17:34 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -7247,7 +7257,7 @@ function matchColor(res, ref, e, both) {
   polyColors(res).forEach(c => {
     const P = polysOf(res, c, e, both); if (!P.length) return;
     let a = 0;
-    try { a = pc.intersection(ref, pc.union(...P.map(p => [p]))).reduce((s, p) => s + polyArea(p), 0); } catch (err) { a = 0; }
+    try { const u = pcUnionAll(P.map(p => [p])), x = u.length ? pcTry('intersection', [ref, u]) : null; a = x ? x.reduce((s, p) => s + polyArea(p), 0) : 0; } catch (err) { a = 0; }
     if (a > bestA) { bestA = a; best = c; }
   });
   return bestA > refA * 0.2 ? best : '';   // must cover at least a fifth of the same ground
@@ -7291,6 +7301,47 @@ function colorsOf(res) {
 // Gained and lost ground of one map on the day of a change: the last version that day vs the last one before it.
 // Which side each polygon colour of another map belongs to: 1, 2 or 0 (neither). Your choices under
 // Look → Sides for changes come first; other colours follow the automatic choice.
+/* Polygon operations that survive redraws. polygon-clipping can fail ("Unable to complete output
+   ring") when two shapes trace the same border separately with sub-millimetre differences, which a
+   mapper redrawing against an existing border easily produces. Then the operation is tried again
+   with every point snapped to a 1 cm grid, then 10 cm; a single shape that still fails is left out
+   on its own (counted in stat.bad) instead of the whole date failing. */
+function pcSnap(mp, q) {
+  return mp.map(poly => poly.map(r => {
+    const o = [];
+    r.forEach(([x, y]) => { const a = [Math.round(x * q) / q, Math.round(y * q) / q], l = o[o.length - 1]; if (!l || l[0] !== a[0] || l[1] !== a[1]) o.push(a); });
+    if (o.length && (o[0][0] !== o[o.length - 1][0] || o[0][1] !== o[o.length - 1][1])) o.push(o[0]);
+    return o;
+  }).filter(r => r.length >= 4)).filter(p => p.length);
+}
+function pcTry(op, args, stat) {
+  const pc = window.polygonClipping;
+  try { return pc[op](...args); } catch (err) { if (stat) stat.err = err.message; }
+  for (const q of [1e7, 1e6]) {
+    try { const r = pc[op](...args.map(g => pcSnap(g, q))); if (stat) stat.snapped = (stat.snapped || 0) + 1; return r; } catch (err) { /* coarser */ }
+  }
+  return null;
+}
+// Union of many multipolygons; one by one if all at once fails.
+function pcUnionAll(list, stat) {
+  const ok = list.filter(g => g && g.length);
+  if (!ok.length) return [];
+  const all = pcTry('union', ok, stat);
+  if (all) return all;
+  let acc = [];
+  ok.forEach(g => { const r = acc.length ? pcTry('union', [acc, g], stat) : pcTry('union', [g], stat); if (r) acc = r; else if (stat) stat.bad = (stat.bad || 0) + 1; });
+  return acc;
+}
+// x minus y; piece by piece if all at once fails.
+function pcMinus(x, y, stat) {
+  if (!x.length) return [];
+  if (!y.length) return x;
+  const all = pcTry('difference', [x, y], stat);
+  if (all) return all;
+  const out = [];
+  x.forEach(p => { const r = pcTry('difference', [[p], y], stat); if (r) out.push(...r); else if (stat) stat.bad = (stat.bad || 0) + 1; });
+  return out;
+}
 // The automatic choice is made on `res` (the map as it is now: its latest version, or the live map),
 // so the same colours count as side 1 and side 2 on every date. Worked out per date instead, it could
 // flip when another colour grew bigger (a large pre-2022 area added, or the other side's area
@@ -7334,7 +7385,8 @@ async function omDiff(e, d) {
   const k = [e.mid, prev.ts, cur.ts, [...S1].sort().join(','), [...S2].sort().join(','), [...a.layers, ...b.layers].map(lv => omLayerOn(e, lvKey(lv), lv) ? 1 : 0).join('')].join('|');
   if (OM.diffs.has(k)) return OM.diffs.get(k);
   const pc = window.polygonClipping;
-  const U = arr => arr.length ? pc.union(...arr.map(p => [p])) : [];
+  const stat = {};
+  const U = arr => pcUnionAll(arr.map(p => [p]), stat);
   // One side between the two versions: { gain, loss } in polygon-clipping form.
   const side = set => {
     let A = polysOf(b, set, e, both), B = polysOf(a, set, e, both), cNow = [...set][0];
@@ -7347,15 +7399,15 @@ async function omDiff(e, d) {
     const cols = [...set];
     if (!A.length || !B.length) return { c: cNow, cols, gain: [], loss: [], nNow: A.length, nBefore: B.length, aNow: A.length ? areaPC(U(A)) : 0, aBefore: B.length ? areaPC(U(B)) : 0, skipped: true };
     const now = U(A), before = U(B);
-    return { c: cNow, cols, gain: pc.difference(now, before), loss: pc.difference(before, now), nNow: A.length, nBefore: B.length, aNow: areaPC(now), aBefore: areaPC(before) };
+    return { c: cNow, cols, gain: pcMinus(now, before, stat), loss: pcMinus(before, now, stat), nNow: A.length, nBefore: B.length, aNow: areaPC(now), aBefore: areaPC(before) };
   };
   const out = { sides: [], grey: [], greyA: 0, color, color2: '', prev: prev.ts, cur: cur.ts };
   try {
     const list = [side(S1)];
     if (S2.size) list.push(side(S2));
-    const join = parts => { const ok = parts.filter(x => x && x.length); return ok.length ? (ok.length > 1 ? pc.union(...ok) : ok[0]) : []; };
+    const join = parts => { const ok = parts.filter(x => x && x.length); return ok.length > 1 ? pcUnionAll(ok, stat) : ok[0] || []; };
     const taken = join(list.map(x => x.gain)), given = join(list.map(x => x.loss));
-    const grey = given.length ? (taken.length ? pc.difference(given, taken) : given) : [];
+    const grey = pcMinus(given, taken, stat);
     const area = ps => ps.reduce((s, p) => s + polyArea(p), 0);
     out.sides = list.map((x, i) => { const g = fxPolys(x.gain); return { c: x.c, n: i, gain: g, a: area(g) }; });
     out.grey = fxPolys(grey); out.greyA = area(out.grey);
@@ -7369,9 +7421,10 @@ async function omDiff(e, d) {
     out.diag = {
       sides: list.map(x => ({ cols: x.cols, nNow: x.nNow, nBefore: x.nBefore, aNow: x.aNow, aBefore: x.aBefore, skipped: !!x.skipped })),
       others,
-      slivers: Math.max(0, areaPC(grey) - out.greyA) + list.reduce((t, x, i) => t + Math.max(0, areaPC(x.gain) - out.sides[i].a), 0)
+      slivers: Math.max(0, areaPC(grey) - out.greyA) + list.reduce((t, x, i) => t + Math.max(0, areaPC(x.gain) - out.sides[i].a), 0),
+      bad: stat.bad || 0, snapped: !!stat.snapped
     };
-  } catch (err) { console.warn('Could not compare versions', err); out.failed = true; }
+  } catch (err) { console.warn('Could not compare versions', err); out.failed = err && err.message || String(err); }
   OM.diffs.set(k, out);
   return out;
 }
@@ -7463,6 +7516,8 @@ function whyHtml(df) {
     <ul>${D.sides.map((x, i) => row(`${x.cols.map(sw).join('')} ${esc(t(i ? 'om.side2' : 'om.side1'))}`, x)).join('')}</ul>
     ${D.others.length ? `<p class="help">${esc(t('om.whyOther'))}</p><ul>${D.others.map(x => row(sw(x.c) + ' <small>' + esc(x.c) + '</small>', x)).join('')}</ul>` : ''}
     ${D.slivers >= 1 ? `<p class="help">${esc(t('om.whyTiny', { a: km(D.slivers) }))}</p>` : ''}
+    ${D.snapped ? `<p class="help">${esc(t('om.whySnapped'))}</p>` : ''}
+    ${D.bad ? `<p class="help err">${esc(tn('om.whyBad', D.bad))}</p>` : ''}
     <p class="help">${esc(t('om.whyHint'))}</p></details>`;
 }
 function histHtml(e) {
@@ -7474,7 +7529,7 @@ function histHtml(e) {
   const df = TL.on && TL.date ? [...OM.diffs.values()].find(x => x.cur && dayOfTs(x.cur) === TL.date && h.items.some(i => i.ts === x.cur)) : null;
   return `<p class="help">${esc(t('om.histHelp', { d: fmtDate(dayOfTs(h.items[0].ts)) }))}</p>
     ${df && df.diag ? whyHtml(df) : ''}
-    ${df && df.failed ? `<p class="help err">${esc(t('om.whyFailed'))}</p>` : ''}
+    ${df && df.failed ? `<p class="help err">${esc(t('om.whyFailed'))} <small>(${esc(String(df.failed).slice(0, 120))})</small></p>` : ''}
     ${df && df.sides ? `<p class="om-delta">${df.sides.map(x => `<span><span class="om-sw" style="background:${esc(x.c)}"></span> ${esc(t('om.gainedShort'))} ${esc(fmtArea(x.a))}</span>`).join('')}<span class="gz"><span class="om-sw gz"></span> ${esc(t('om.greyGrew'))} ${esc(fmtArea(df.greyA))}</span></p>` : ''}
     ${versHtml(e, h)}
     ${TL.on ? '' : `<button type="button" class="btn sm" data-om="tl" data-oid="${esc(e.id)}">${icon('clock')}${esc(t('om.useTl'))}</button>`}`;
