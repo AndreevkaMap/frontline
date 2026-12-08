@@ -366,7 +366,8 @@ body:not(.sb-closed) .toolbar{left:calc(var(--sbw) + 20px)}
 .om-vers button.on{border-color:var(--accent);background:var(--accent-weak)}
 .om-vers small{color:var(--muted);font-size:11.5px}
 .om-delta{margin:0;display:flex;gap:10px;font-size:12.5px;font-weight:600}
-.om-delta .g{color:#d50000}.om-delta .l{color:#1e88e5}
+.om-delta{flex-wrap:wrap}.om-delta>span{display:inline-flex;align-items:center;gap:5px}.om-delta .om-sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.om-sw.gz{background:repeating-linear-gradient(45deg,#9e9e9e 0 3px,transparent 3px 6px);border:1px dashed #757575}
 .om-lvbar{display:flex;gap:14px;font-size:12.5px}
 .om-lvs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:240px;overflow:auto}
 .om-lvs .check{align-items:flex-start}
@@ -4087,6 +4088,28 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
         'om.track2Help': 'Территория, которую занимает эта сторона, считается потерянной для первой, а которую она теряет — занятой, так что видны движения обеих сторон (общая линия фронта показывается один раз).' }
 });
 
+/* Other maps: changes as each side's gains and the grey zone growing */
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: { 'om.gainedShort': 'gained', 'om.greyGrew': 'grey zone grew', 'om.showGrey': 'Show ground given up by a side that nobody took (grey zone growing)',
+        'om.track2Help': 'Ground this side’s polygon newly covers is shown as its gain, in your “liberated” change style (the first side’s gains use your “advance” style). Ground a side gives up that nobody takes is shown as the grey zone growing.',
+        'om.trackHelp': 'Ground this side’s polygon newly covers is shown as its gain.' },
+  uk: { 'om.gainedShort': 'здобуто', 'om.greyGrew': 'сіра зона зросла', 'om.showGrey': 'Показувати територію, яку сторона залишила і ніхто не зайняв (зростання сірої зони)',
+        'om.track2Help': 'Територія, яку полігон цієї сторони охоплює вперше, показується як її здобуток стилем «звільнено» (здобутки першої сторони — стилем «просування»). Територія, яку сторона залишила і ніхто не зайняв, показується як зростання сірої зони.',
+        'om.trackHelp': 'Територія, яку полігон цієї сторони охоплює вперше, показується як її здобуток.' },
+  pl: { 'om.gainedShort': 'zdobyte', 'om.greyGrew': 'szara strefa urosła', 'om.showGrey': 'Pokazuj teren oddany przez stronę, którego nikt nie zajął (szara strefa rośnie)',
+        'om.track2Help': 'Teren, który wielokąt tej strony obejmuje po raz pierwszy, pokazywany jest jako jej zdobycz stylem „wyzwolone” (zdobycze pierwszej strony stylem „natarcie”). Teren oddany przez stronę, którego nikt nie zajął, pokazywany jest jako wzrost szarej strefy.',
+        'om.trackHelp': 'Teren, który wielokąt tej strony obejmuje po raz pierwszy, pokazywany jest jako jej zdobycz.' },
+  de: { 'om.gainedShort': 'gewonnen', 'om.greyGrew': 'Grauzone gewachsen', 'om.showGrey': 'Gelände zeigen, das eine Seite aufgab und niemand einnahm (Grauzone wächst)',
+        'om.track2Help': 'Gelände, das die Fläche dieser Seite neu abdeckt, wird als ihr Gewinn im Stil „befreit“ gezeigt (Gewinne der ersten Seite im Stil „Vorstoß“). Gelände, das eine Seite aufgibt und niemand einnimmt, wird als wachsende Grauzone gezeigt.',
+        'om.trackHelp': 'Gelände, das die Fläche dieser Seite neu abdeckt, wird als ihr Gewinn gezeigt.' },
+  fr: { 'om.gainedShort': 'gagné', 'om.greyGrew': 'zone grise agrandie', 'om.showGrey': 'Afficher le terrain cédé par un camp que personne n’a pris (zone grise qui s’agrandit)',
+        'om.track2Help': 'Le terrain que le polygone de ce camp couvre nouvellement s’affiche comme son gain, avec votre style « libéré » (les gains du premier camp avec votre style « avancée »). Le terrain cédé par un camp que personne ne prend s’affiche comme la zone grise qui s’agrandit.',
+        'om.trackHelp': 'Le terrain que le polygone de ce camp couvre nouvellement s’affiche comme son gain.' },
+  ru: { 'om.gainedShort': 'занято', 'om.greyGrew': 'серая зона выросла', 'om.showGrey': 'Показывать территорию, оставленную стороной и никем не занятую (рост серой зоны)',
+        'om.track2Help': 'Территория, которую полигон этой стороны охватывает впервые, показывается как её приобретение стилем «освобождено» (приобретения первой стороны — стилем «продвижение»). Территория, оставленная стороной и никем не занятая, показывается как рост серой зоны.',
+        'om.trackHelp': 'Территория, которую полигон этой стороны охватывает впервые, показывается как её приобретение.' }
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4094,7 +4117,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-08 16:51 UTC';
+const FA_BUILD = '2026-12-08 17:02 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -7200,11 +7223,13 @@ async function omDiff(e, d) {
   const prev = [...h.items].reverse().find(x => dayOfTs(x.ts) < d);
   if (!prev) return null;
   const [a, b] = await Promise.all([omSnap(e.mid, prev.ts), omSnap(e.mid, cur.ts)]);
-  // Two sides are followed: the first (by default the colour covering most ground, usually the
-  // occupied area) and the other side (by default the biggest clearly different colour). Ground the
-  // second side gains is ground the first side lost, and the other way round, so the changes are
-  // put together as "gained" and "lost" from the first side's point of view, and a shared front
-  // line moving shows once, not twice.
+  // Three zones: the first side (by default the colour covering most ground, usually Russia), the
+  // other side (by default the biggest clearly different colour, usually Ukraine) and the grey zone,
+  // where neither has a polygon. Between two versions:
+  //   - ground a side's polygon now covers and didn't before is that side's gain;
+  //   - ground a side gave up that no side took is the grey zone growing.
+  // A side shrinking is never shown as the other side's gain unless the other side's polygon really
+  // covers that ground now.
   const color = e.track || mainColor(b) || mainColor(a);
   const color2 = e.track2 === 'none' ? '' : (e.track2 || otherColor(b, color) || otherColor(a, color));
   const names = res => new Set(res.layers.map(lvKey));
@@ -7213,36 +7238,40 @@ async function omDiff(e, d) {
   if (OM.diffs.has(k)) return OM.diffs.get(k);
   const pc = window.polygonClipping;
   const U = arr => arr.length ? pc.union(...arr.map(p => [p])) : [];
-  // One side between the two versions: { gain, loss } in polygon-clipping form, or null.
+  // One side between the two versions: { gain, loss } in polygon-clipping form.
   const side = c => {
-    let A = polysOf(b, c, e, both), B = polysOf(a, c, e, both), cNow = c, cBefore = c;
+    let A = polysOf(b, c, e, both), B = polysOf(a, c, e, both), cNow = c;
     try {
       if (!A.length && B.length) { const m = matchColor(b, U(B), e, both); if (m) { cNow = m; A = polysOf(b, m, e, both); } }
-      else if (A.length && !B.length) { const m = matchColor(a, U(A), e, both); if (m) { cBefore = m; B = polysOf(a, m, e, both); } }
+      else if (A.length && !B.length) { const m = matchColor(a, U(A), e, both); if (m) B = polysOf(a, m, e, both); }
     } catch (err) { /* compare as they are */ }
     // Nothing of this side in one version (and nothing like it): nothing to compare, rather than the
     // whole area showing as gained or lost.
-    if (!A.length || !B.length) return { c: cNow, cBefore, gain: [], loss: [] };
+    if (!A.length || !B.length) return { c: cNow, gain: [], loss: [] };
     const now = U(A), before = U(B);
-    return { c: cNow, cBefore, gain: pc.difference(now, before), loss: pc.difference(before, now) };
+    return { c: cNow, gain: pc.difference(now, before), loss: pc.difference(before, now) };
   };
-  let out = { gain: [], loss: [], color, color2: '', prev: prev.ts, cur: cur.ts, ga: 0, la: 0 };
+  const out = { sides: [], grey: [], greyA: 0, color, color2: '', prev: prev.ts, cur: cur.ts };
   try {
-    const s1 = side(color), s2 = color2 && color2 !== color ? side(color2) : null;
-    out.color = s1.c; out.colorBefore = s1.cBefore;
-    if (s2) out.color2 = s2.c;
+    const list = [side(color)];
+    if (color2 && color2 !== color) list.push(side(color2));
     const join = parts => { const ok = parts.filter(x => x && x.length); return ok.length ? (ok.length > 1 ? pc.union(...ok) : ok[0]) : []; };
-    out.gain = fromPC(join([s1.gain, s2 && s2.loss]));
-    out.loss = fromPC(join([s1.loss, s2 && s2.gain]));
-    out.ga = out.gain.reduce((s, p) => s + polyArea(p), 0); out.la = out.loss.reduce((s, p) => s + polyArea(p), 0);
+    const taken = join(list.map(x => x.gain)), given = join(list.map(x => x.loss));
+    const grey = given.length ? (taken.length ? pc.difference(given, taken) : given) : [];
+    const area = ps => ps.reduce((s, p) => s + polyArea(p), 0);
+    out.sides = list.map((x, i) => { const g = fromPC(x.gain); return { c: x.c, n: i, gain: g, a: area(g) }; });
+    out.grey = fromPC(grey); out.greyA = area(out.grey);
+    out.color = list[0].c; out.color2 = list[1] ? list[1].c : '';
   } catch (err) { console.warn('Could not compare versions', err); }
   OM.diffs.set(k, out);
   return out;
 }
+// The grey zone growing: ground a side gave up that nobody took.
+const GREY_FX = { color: '#757575', fillColor: '#9e9e9e', weight: 1.5, opacity: 0.95, fillOpacity: 0.35, dash: 'dash', pattern: 'none' };
 async function omFx() {
   const d = TL.on && TL.date && prefs.omChanges !== false ? TL.date : '';
   const list = d ? omEntries().filter(e => omVisible(e)) : [];
-  const key = d + '|' + list.map(e => e.id + (e.track || '') + '/' + (e.track2 || '') + ':' + Object.entries(omMine()).filter(([k]) => k.startsWith(e.id + '|')).map(([k, v]) => k + v).join(';') + (e.hl || []).join(';')).join(',');
+  const key = d + '|' + (prefs.omGrey !== false ? 'g' : '') + '|' + list.map(e => e.id + (e.track || '') + '/' + (e.track2 || '') + ':' + Object.entries(omMine()).filter(([k]) => k.startsWith(e.id + '|')).map(([k, v]) => k + v).join(';') + (e.hl || []).join(';')).join(',');
   if (key === OM.fxKey) return;
   OM.fxKey = key;
   if (OM.fx) { map.removeLayer(OM.fx); OM.fx = null; }
@@ -7253,13 +7282,15 @@ async function omFx() {
     try { df = await omDiff(e, d); } catch (err) { df = null; }
     if (OM.fxKey !== key) return;
     if (!df) continue;
-    const mk = (geoms, st, label, a) => geoms.forEach(p => {
+    const mk = (geoms, st, label, a, c) => geoms.forEach(p => {
       const lyr = L.polygon(p, { pane: 'pwOtherFx', renderer: OM.rendFx, ...vecStyle({ kind: 'polygon', style: { weight: 1.5, opacity: 0.95, fillOpacity: 0.6, ...styleVals(st) } }) });
-      lyr.bindTooltip(`${esc(e.title || '')}: ${esc(label)} ${esc(fmtArea(a))}`, { sticky: true });
+      lyr.bindTooltip(`${esc(e.title || '')}: ${c ? `<span class="om-sw" style="background:${esc(c)}"></span> ` : ''}${esc(label)} ${esc(fmtArea(a))}`, { sticky: true });
       g.addLayer(lyr);
     });
-    mk(df.gain, gst, t('om.gained'), df.ga);
-    if (prefs.fcLossOn !== false) mk(df.loss, lst, t('om.lost'), df.la);
+    // The first side's gains in your "advance" change style, the other side's in your "liberated"
+    // one, and ground nobody holds any more as the grey zone growing.
+    df.sides.forEach(x => mk(x.gain, x.n ? lst : gst, t('om.gainedShort'), x.a, x.c));
+    if (prefs.omGrey !== false) mk(df.grey, GREY_FX, t('om.greyGrew'), df.greyA, '');
   }
   if (OM.fxKey !== key) return;
   OM.fx = g.addTo(map);
@@ -7304,7 +7335,7 @@ function histHtml(e) {
   if (!h.items.length) return `<p class="help">${esc(t('om.histEmpty'))}</p>`;
   const df = TL.on && TL.date ? [...OM.diffs.values()].find(x => x.cur && dayOfTs(x.cur) === TL.date && h.items.some(i => i.ts === x.cur)) : null;
   return `<p class="help">${esc(t('om.histHelp', { d: fmtDate(dayOfTs(h.items[0].ts)) }))}</p>
-    ${df ? `<p class="om-delta"><span class="g">${esc(t('om.gained'))} ${esc(fmtArea(df.ga))}</span> <span class="l">${esc(t('om.lost'))} ${esc(fmtArea(df.la))}</span></p>` : ''}
+    ${df && df.sides ? `<p class="om-delta">${df.sides.map(x => `<span><span class="om-sw" style="background:${esc(x.c)}"></span> ${esc(t('om.gainedShort'))} ${esc(fmtArea(x.a))}</span>`).join('')}<span class="gz"><span class="om-sw gz"></span> ${esc(t('om.greyGrew'))} ${esc(fmtArea(df.greyA))}</span></p>` : ''}
     ${versHtml(e, h)}
     ${TL.on ? '' : `<button type="button" class="btn sm" data-om="tl" data-oid="${esc(e.id)}">${icon('clock')}${esc(t('om.useTl'))}</button>`}`;
 }
@@ -7393,7 +7424,8 @@ function renderOm() {
     ${list.some(isOwn) ? `<span class="eyebrow om-sec">${esc(t('om.yours'))}</span><div class="om-list">${list.filter(isOwn).map(entryHtml).join('')}</div>` : ''}
     ${list.length ? `<label class="check"><input type="checkbox" id="om-hidemine" ${prefs.omHideMine !== false ? 'checked' : ''}> ${esc(t('om.hideMine'))}</label>
     <label class="check"><input type="checkbox" id="om-mineoff" ${S.mineOff ? 'checked' : ''}> ${esc(t('om.mineOffNow'))}</label>` : ''}
-    ${list.length && TL.on ? `<label class="check"><input type="checkbox" id="om-changes" ${prefs.omChanges !== false ? 'checked' : ''}> ${esc(t('om.showChanges'))}</label>` : ''}
+    ${list.length && TL.on ? `<label class="check"><input type="checkbox" id="om-changes" ${prefs.omChanges !== false ? 'checked' : ''}> ${esc(t('om.showChanges'))}</label>
+      ${prefs.omChanges !== false ? `<label class="check"><input type="checkbox" id="om-grey" ${prefs.omGrey !== false ? 'checked' : ''}> ${esc(t('om.showGrey'))}</label>` : ''}` : ''}
     ${SITE.mymapsProxy || ed ? `<div class="sub-form om-add">
       <span class="eyebrow">${esc(t(ed ? 'om.add' : 'om.addOwn'))}</span>
       <label class="field"><span>${esc(t('mm.link'))}</span><input type="url" id="om-url" placeholder="https://www.google.com/maps/d/viewer?mid=…" autocomplete="off" spellcheck="false"></label>
@@ -7479,6 +7511,7 @@ omPanel.addEventListener('change', e => {
   if (el.id === 'om-hidemine') { prefs.omHideMine = el.checked; savePrefs(); return; }
   if (el.id === 'om-mineoff') { setMineOff(el.checked); return; }
   if (el.id === 'om-changes') { prefs.omChanges = el.checked; savePrefs(); OM.fxKey = ''; omFx(); return; }
+  if (el.id === 'om-grey') { prefs.omGrey = el.checked; savePrefs(); OM.fxKey = ''; omFx(); return; }
   const x = el.dataset.oid && omGet(el.dataset.oid);
   if (!x || !canEditOm(x)) return;
   if (el.dataset.omf === 'title') omSave({ ...x, title: el.value.trim() });
