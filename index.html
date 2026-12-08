@@ -375,6 +375,7 @@ body:not(.sb-closed) .toolbar{left:calc(var(--sbw) + 20px)}
 .om-lvs span{display:flex;flex-direction:column;min-width:0}
 .om-lvs small{color:var(--muted);font-size:11.5px}
 .om-mode{display:flex}.om-mode button{flex:1}
+.om-sides{display:flex;flex-direction:column;gap:4px;margin:2px 0 4px}.om-side-row{display:flex;align-items:center;gap:7px}.om-side-row small{flex:1;min-width:0;color:var(--muted);font-family:var(--mono,monospace);font-size:11px;overflow:hidden;text-overflow:ellipsis}.om-side-row .seg button{padding:3px 7px;font-size:11.5px}.om-side-row .om-sw{width:14px;height:14px}
 .om-cols{display:flex;flex-direction:column;gap:4px}
 .om-cols label{display:flex;align-items:center;gap:6px}
 .om-cols select{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:3px 6px}
@@ -4110,6 +4111,28 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
         'om.trackHelp': 'Территория, которую полигон этой стороны охватывает впервые, показывается как её приобретение.' }
 });
 
+/* Other maps: sides as sets of colours; layers hidden in My Maps */
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: { 'om.sides': 'Sides for changes', 'om.side1': 'Side 1', 'om.side2': 'Side 2', 'om.sideNone': 'Neither',
+        'om.sidesHelp': 'Mark every shade each side uses (for example two reds: held before 2022 and taken since). Side 1’s gains use your “advance” change style, side 2’s your “liberated” style; ground a side gives up that nobody takes shows as the grey zone growing. Colours you haven’t set follow the automatic choice.',
+        'om.sidesAuto': 'Back to automatic', 'om.lvMmHidden': 'hidden in My Maps' },
+  uk: { 'om.sides': 'Сторони для змін', 'om.side1': 'Сторона 1', 'om.side2': 'Сторона 2', 'om.sideNone': 'Жодна',
+        'om.sidesHelp': 'Позначте кожен відтінок, який використовує кожна сторона (наприклад, два червоні: утримувана до 2022 і захоплена після). Здобутки сторони 1 показуються стилем «просування», сторони 2 — стилем «звільнено»; територія, яку сторона залишила і ніхто не зайняв, — як зростання сірої зони. Неналаштовані кольори обираються автоматично.',
+        'om.sidesAuto': 'Повернути автоматичний вибір', 'om.lvMmHidden': 'приховано в My Maps' },
+  pl: { 'om.sides': 'Strony dla zmian', 'om.side1': 'Strona 1', 'om.side2': 'Strona 2', 'om.sideNone': 'Żadna',
+        'om.sidesHelp': 'Oznacz każdy odcień używany przez każdą stronę (np. dwa czerwone: zajęte przed 2022 i po nim). Zdobycze strony 1 mają styl „natarcie”, strony 2 — „wyzwolone”; teren oddany przez stronę, którego nikt nie zajął, pokazuje się jako wzrost szarej strefy. Nieustawione kolory wybierane są automatycznie.',
+        'om.sidesAuto': 'Przywróć wybór automatyczny', 'om.lvMmHidden': 'ukryta w My Maps' },
+  de: { 'om.sides': 'Seiten für Änderungen', 'om.side1': 'Seite 1', 'om.side2': 'Seite 2', 'om.sideNone': 'Keine',
+        'om.sidesHelp': 'Markiere jeden Farbton, den eine Seite nutzt (z. B. zwei Rottöne: vor 2022 gehalten und seitdem eingenommen). Gewinne von Seite 1 erscheinen im Stil „Vorstoß“, von Seite 2 im Stil „befreit“; Gelände, das eine Seite aufgibt und niemand einnimmt, als wachsende Grauzone. Nicht gesetzte Farben folgen der automatischen Wahl.',
+        'om.sidesAuto': 'Zurück zur automatischen Wahl', 'om.lvMmHidden': 'in My Maps ausgeblendet' },
+  fr: { 'om.sides': 'Camps pour les changements', 'om.side1': 'Camp 1', 'om.side2': 'Camp 2', 'om.sideNone': 'Aucun',
+        'om.sidesHelp': 'Indiquez chaque nuance utilisée par chaque camp (par exemple deux rouges : tenu avant 2022 et pris depuis). Les gains du camp 1 utilisent votre style « avancée », ceux du camp 2 votre style « libéré » ; le terrain cédé que personne ne prend s’affiche comme la zone grise qui s’agrandit. Les couleurs non réglées suivent le choix automatique.',
+        'om.sidesAuto': 'Revenir au choix automatique', 'om.lvMmHidden': 'masqué dans My Maps' },
+  ru: { 'om.sides': 'Стороны для изменений', 'om.side1': 'Сторона 1', 'om.side2': 'Сторона 2', 'om.sideNone': 'Никто',
+        'om.sidesHelp': 'Отметьте каждый оттенок, который использует каждая сторона (например, два красных: удерживаемое до 2022 и занятое после). Приобретения стороны 1 показываются стилем «продвижение», стороны 2 — стилем «освобождено»; территория, оставленная стороной и никем не занятая, — как рост серой зоны. Ненастроенные цвета выбираются автоматически.',
+        'om.sidesAuto': 'Вернуть автоматический выбор', 'om.lvMmHidden': 'скрыт в My Maps' }
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4117,7 +4140,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-08 17:08 UTC';
+const FA_BUILD = '2026-12-08 17:14 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -6939,7 +6962,16 @@ function omSetVisible(e, on) {
 // Each of a map's own layers (My Maps folders) can be switched off too. Editors can save which
 // layers start switched off for everyone (e.hl); anyone can change that for themselves.
 const lvKey = lv => String(lv.name || lv.folder || '');
-function omLayerOn(e, name) { const m = omMine(), k = e.id + '|' + name; return k in m ? !!m[k] : !(e.hl || []).includes(name); }
+// Is a layer of another map on? Your own choice first, then the editors' choice for everyone (hl:
+// hidden, sl: shown), then My Maps' own: a layer unticked in My Maps (often an archived old front)
+// starts off, as it does for that map's viewers.
+function omLayerOn(e, name, lv) {
+  const m = omMine(), k = e.id + '|' + name;
+  if (k in m) return !!m[k];
+  if ((e.hl || []).includes(name)) return false;
+  if ((e.sl || []).includes(name)) return true;
+  return !lv || lv.visible !== false;
+}
 function omSetLayers(e, names, on) {
   const m = omMine();
   names.forEach(name => { const k = e.id + '|' + name, def = !(e.hl || []).includes(name); if (on === def) delete m[k]; else m[k] = on; });
@@ -7065,7 +7097,7 @@ async function omRender(oid) {
   const now = omGet(oid);
   if (!now || !omVisible(now)) { omClear(oid); return; }
   if (!res) { omClear(oid); renderOm(); return; }
-  const lvOn = res.layers.map(lv => omLayerOn(now, lvKey(lv)));
+  const lvOn = res.layers.map(lv => omLayerOn(now, lvKey(lv), lv));
   const st = omSt(now), drawKey = [key, stable(st), stable(now.sync ? 1 : 0), TL.on ? TL.date : '', lvOn.map(Number).join('')].join('|');
   OM.res.set(oid, res);
   if (OM.drawn.get(oid) === drawKey && OM.groups.has(oid)) { omFx(); return; }
@@ -7078,6 +7110,7 @@ async function omRender(oid) {
     if (!lvOn[li]) return;
     if (TL.on && TL.date && !featureAt(lv, TL.date)) return;
     lv.features.forEach(x => {
+      if (x.hidden) return;   // hidden in My Maps
       if (TL.on && TL.date && !featureAt(x, TL.date)) return;
       try {
         const opts = { pane: 'pwOther', renderer: OM.rend, ...omVec(x, st) };
@@ -7159,8 +7192,8 @@ function polysOf(res, color, e, both) {
   const out = [];
   res.layers.forEach(lv => {
     const k = lvKey(lv);
-    if (e && !omLayerOn(e, k) && (!both || both.has(k))) return;
-    lv.features.forEach(x => { if (x.kind === 'polygon' && colorOf(x) === color) { try { out.push(...toPC(x.geom)); } catch (err) { /* broken shape */ } } });
+    if (e && !omLayerOn(e, k, lv) && (!both || both.has(k))) return;
+    lv.features.forEach(x => { if (x.kind === 'polygon' && !x.hidden && (color instanceof Set ? color.has(colorOf(x)) : colorOf(x) === color)) { try { out.push(...toPC(x.geom)); } catch (err) { /* broken shape */ } } });
   });
   return out;
 }
@@ -7215,6 +7248,14 @@ function colorsOf(res) {
   return [...m.values()].sort((a, b) => b.n - a.n);
 }
 // Gained and lost ground of one map on the day of a change: the last version that day vs the last one before it.
+// Which side each polygon colour of another map belongs to: 1, 2 or 0 (neither). Your choices under
+// Look → Sides for changes come first; other colours follow the automatic choice.
+function omSides(e, res, res2) {
+  const c1 = e.track || mainColor(res) || (res2 && mainColor(res2)) || '';
+  const c2 = e.track2 === 'none' ? '' : (e.track2 || otherColor(res, c1) || (res2 ? otherColor(res2, c1) : ''));
+  const set = e.sides || {};
+  return { c1, c2, side: c => (c in set ? +set[c] : c === c1 ? 1 : c2 && c === c2 ? 2 : 0) };
+}
 async function omDiff(e, d) {
   const h = OM.hist.get(e.mid);
   if (!h || !h.enabled || !h.items || h.items.length < 2) return null;
@@ -7230,17 +7271,22 @@ async function omDiff(e, d) {
   //   - ground a side gave up that no side took is the grey zone growing.
   // A side shrinking is never shown as the other side's gain unless the other side's polygon really
   // covers that ground now.
-  const color = e.track || mainColor(b) || mainColor(a);
-  const color2 = e.track2 === 'none' ? '' : (e.track2 || otherColor(b, color) || otherColor(a, color));
+  // Each side is a set of colours: every shade a side uses counts as its ground (many maps use two
+  // reds, e.g. held before 2022 and taken since). Automatic: side 1 is the colour covering most ground,
+  // side 2 the biggest clearly different colour; each map's Look → Sides for changes can add shades.
+  const sd = omSides(e, b, a), cols = [...new Set([...polyColors(a), ...polyColors(b)])];
+  const S1 = new Set(cols.filter(c => sd.side(c) === 1)), S2 = new Set(cols.filter(c => sd.side(c) === 2));
+  if (!S1.size && sd.c1) S1.add(sd.c1);
+  const color = [...S1][0] || '', color2 = S2.size ? [...S2][0] : '';
   const names = res => new Set(res.layers.map(lvKey));
   const na = names(a), both = new Set([...names(b)].filter(n => na.has(n)));
-  const k = [e.mid, prev.ts, cur.ts, color, color2, [...a.layers, ...b.layers].map(lv => omLayerOn(e, lvKey(lv)) ? 1 : 0).join('')].join('|');
+  const k = [e.mid, prev.ts, cur.ts, [...S1].sort().join(','), [...S2].sort().join(','), [...a.layers, ...b.layers].map(lv => omLayerOn(e, lvKey(lv), lv) ? 1 : 0).join('')].join('|');
   if (OM.diffs.has(k)) return OM.diffs.get(k);
   const pc = window.polygonClipping;
   const U = arr => arr.length ? pc.union(...arr.map(p => [p])) : [];
   // One side between the two versions: { gain, loss } in polygon-clipping form.
-  const side = c => {
-    let A = polysOf(b, c, e, both), B = polysOf(a, c, e, both), cNow = c;
+  const side = set => {
+    let A = polysOf(b, set, e, both), B = polysOf(a, set, e, both), cNow = [...set][0];
     try {
       if (!A.length && B.length) { const m = matchColor(b, U(B), e, both); if (m) { cNow = m; A = polysOf(b, m, e, both); } }
       else if (A.length && !B.length) { const m = matchColor(a, U(A), e, both); if (m) B = polysOf(a, m, e, both); }
@@ -7253,8 +7299,8 @@ async function omDiff(e, d) {
   };
   const out = { sides: [], grey: [], greyA: 0, color, color2: '', prev: prev.ts, cur: cur.ts };
   try {
-    const list = [side(color)];
-    if (color2 && color2 !== color) list.push(side(color2));
+    const list = [side(S1)];
+    if (S2.size) list.push(side(S2));
     const join = parts => { const ok = parts.filter(x => x && x.length); return ok.length ? (ok.length > 1 ? pc.union(...ok) : ok[0]) : []; };
     const taken = join(list.map(x => x.gain)), given = join(list.map(x => x.loss));
     const grey = given.length ? (taken.length ? pc.difference(given, taken) : given) : [];
@@ -7284,7 +7330,7 @@ const GREY_FX = { color: '#616161', fillColor: '#9e9e9e', weight: 2, opacity: 1,
 async function omFx() {
   const d = TL.on && TL.date && prefs.omChanges !== false ? TL.date : '';
   const list = d ? omEntries().filter(e => omVisible(e)) : [];
-  const key = d + '|' + (prefs.omGrey !== false ? 'g' : '') + '|' + list.map(e => e.id + (e.track || '') + '/' + (e.track2 || '') + ':' + Object.entries(omMine()).filter(([k]) => k.startsWith(e.id + '|')).map(([k, v]) => k + v).join(';') + (e.hl || []).join(';')).join(',');
+  const key = d + '|' + (prefs.omGrey !== false ? 'g' : '') + '|' + list.map(e => e.id + (e.track || '') + '/' + (e.track2 || '') + '/' + stable(e.sides || {}) + ':' + Object.entries(omMine()).filter(([k]) => k.startsWith(e.id + '|')).map(([k, v]) => k + v).join(';') + (e.hl || []).join(';')).join(',');
   if (key === OM.fxKey) return;
   OM.fxKey = key;
   if (OM.fx) { map.removeLayer(OM.fx); OM.fx = null; }
@@ -7387,12 +7433,16 @@ function styleHtml(e) {
     ${sl('weight', 0.3, 3, 0.1, st.weight ?? 1, t('om.weight'))}
     ${sl('mscale', 0.4, 2.5, 0.05, st.mscale ?? 1, t('om.msize'))}
     ${pcols.length > 1 ? (() => {
-      // What "Automatic" picks right now, so the choice is visible.
-      const r = (live && live.res) || OM.res.get(e.id), a1 = r ? mainColor(r) : '', a2 = r ? otherColor(r, e.track || a1) : '';
-      const sw = c => c ? `<span class="om-sw" style="background:${esc(c)}"></span>` : '';
-      const opt = (c, sel) => `<option value="${esc(c.c)}" ${sel === c.c ? 'selected' : ''} style="color:${esc(c.c)}">■ ${esc(c.c)} (${c.n})</option>`;
-      return `<label class="field"><span>${esc(t('om.track'))} ${sw(e.track || a1)}</span><select data-omf="track" data-oid="${esc(e.id)}"><option value="">${esc(t('om.trackAuto'))}</option>${pcols.map(c => opt(c, e.track)).join('')}</select><small>${esc(t('om.trackHelp'))}</small></label>
-      <label class="field"><span>${esc(t('om.track2'))} ${e.track2 === 'none' ? '' : sw(e.track2 || a2)}</span><select data-omf="track2" data-oid="${esc(e.id)}"><option value="">${esc(t(a2 ? 'om.track2Auto' : 'om.track2AutoNone'))}</option><option value="none" ${e.track2 === 'none' ? 'selected' : ''}>${esc(t('om.track2None'))}</option>${pcols.map(c => opt(c, e.track2)).join('')}</select><small>${esc(t('om.track2Help'))}</small></label>`;
+      // Sides for changes: every polygon colour (of the live map and the version on screen) with
+      // Side 1 / Side 2 / Neither. Shows what "automatic" picked until you change it.
+      const r = (live && live.res) || OM.res.get(e.id), sd = omSides(e, r || { layers: [] }, OM.res.get(e.id));
+      const pc2 = merge([r, OM.res.get(e.id) !== r ? OM.res.get(e.id) : null].filter(Boolean)).filter(c => c.kinds.has('polygon'));
+      const seg = c => [1, 2, 0].map(n => `<button type="button" data-omside="${n}" data-col="${esc(c.c)}" data-oid="${esc(e.id)}" aria-pressed="${sd.side(c.c) === n}">${esc(t(n === 1 ? 'om.side1' : n === 2 ? 'om.side2' : 'om.sideNone'))}</button>`).join('');
+      const custom = e.sides && Object.keys(e.sides).length || e.track || e.track2;
+      return `<div class="field"><span>${esc(t('om.sides'))}</span>
+        <div class="om-sides">${pc2.slice(0, 16).map(c => `<div class="om-side-row"><span class="om-sw" style="background:${esc(c.c)}"></span><small>${esc(c.c)} · ${c.n}</small><div class="seg light">${seg(c)}</div></div>`).join('')}</div>
+        <small class="help">${esc(t('om.sidesHelp'))}</small>
+        ${custom ? `<button type="button" class="btn sm" data-om="sidesauto" data-oid="${esc(e.id)}">${esc(t('om.sidesAuto'))}</button>` : ''}</div>`;
     })() : ''}`;
 }
 function layersHtml(e) {
@@ -7400,7 +7450,7 @@ function layersHtml(e) {
   if (!res) return `<p class="help">${esc(t('om.loadFirst'))}</p>`;
   const ed = canOm() && !isOwn(e), names = res.layers.map(lvKey);
   return `<div class="om-lvbar"><button type="button" class="link-btn" data-om="lvall" data-oid="${esc(e.id)}">${esc(t('om.lvAll'))}</button><button type="button" class="link-btn" data-om="lvnone" data-oid="${esc(e.id)}">${esc(t('om.lvNone'))}</button></div>
-    <ul class="om-lvs">${res.layers.map((lv, i) => `<li><label class="check"><input type="checkbox" data-omlv="${esc(names[i])}" data-oid="${esc(e.id)}" ${omLayerOn(e, names[i]) ? 'checked' : ''}><span>${esc(names[i] || t('om.untitled'))}<small>${esc(tn('n.features', lv.features.length))}${ed && (e.hl || []).includes(names[i]) ? ' · ' + esc(t('om.lvOffDef')) : ''}</small></span></label></li>`).join('')}</ul>
+    <ul class="om-lvs">${res.layers.map((lv, i) => `<li><label class="check"><input type="checkbox" data-omlv="${esc(names[i])}" data-oid="${esc(e.id)}" ${omLayerOn(e, names[i], lv) ? 'checked' : ''}><span>${esc(names[i] || t('om.untitled'))}<small>${esc(tn('n.features', lv.features.length))}${lv.visible === false ? ' · ' + esc(t('om.lvMmHidden')) : ''}${ed && (e.hl || []).includes(names[i]) ? ' · ' + esc(t('om.lvOffDef')) : ''}</small></span></label></li>`).join('')}</ul>
     ${ed && (e.hl || []).some(n => !names.includes(n)) ? `<small class="help">${esc(t('om.lvGone', { list: (e.hl || []).filter(n => !names.includes(n)).join(', ') }))}</small>` : ''}
     ${ed ? `<button type="button" class="btn sm" data-om="lvdef" data-oid="${esc(e.id)}">${esc(t('om.lvDef'))}</button><small class="help">${esc(t('om.lvDefHelp'))}</small>` : ''}`;
 }
@@ -7414,7 +7464,7 @@ function entryHtml(e) {
     </div>
     ${open ? `<div class="om-body">
       <a class="om-link" href="https://www.google.com/maps/d/viewer?mid=${encodeURIComponent(e.mid)}" target="_blank" rel="noopener">${esc(t('om.openGoogle'))} ↗</a>
-      <details class="cd-det" ${OM.lvOpen === e.id ? 'open' : ''} data-omlvdet="${esc(e.id)}"><summary>${esc(t('om.layers'))}${(OM.res.get(e.id) || (OM.live.get(e.mid) || {}).res) ? ` (${(OM.res.get(e.id) || OM.live.get(e.mid).res).layers.filter(lv => omLayerOn(e, lvKey(lv))).length}/${(OM.res.get(e.id) || OM.live.get(e.mid).res).layers.length})` : ''}</summary>${layersHtml(e)}</details>
+      <details class="cd-det" ${OM.lvOpen === e.id ? 'open' : ''} data-omlvdet="${esc(e.id)}"><summary>${esc(t('om.layers'))}${(OM.res.get(e.id) || (OM.live.get(e.mid) || {}).res) ? ` (${(OM.res.get(e.id) || OM.live.get(e.mid).res).layers.filter(lv => omLayerOn(e, lvKey(lv), lv)).length}/${(OM.res.get(e.id) || OM.live.get(e.mid).res).layers.length})` : ''}</summary>${layersHtml(e)}</details>
       <details class="cd-det" open><summary>${esc(t('om.history'))}</summary>${histHtml(e)}</details>
       ${ed ? `<details class="cd-det" ${OM.styleOpen === e.id ? 'open' : ''} data-omdet="${esc(e.id)}"><summary>${esc(t('om.look'))}</summary>${styleHtml(e)}</details>
       <details class="cd-det"><summary>${esc(t('om.settings'))}</summary>
@@ -7496,6 +7546,8 @@ omPanel.addEventListener('click', e => {
   const b = e.target.closest('[data-om]');
   const day = e.target.closest('[data-omday]');
   if (day) { const d = day.dataset.omday; if (!TL.on) toggleTimeline(true); setTLDate(d); renderOm(); return; }
+  const sb = e.target.closest('[data-omside]');
+  if (sb) { const x = omGet(sb.dataset.oid); if (x && canEditOm(x)) { omSave({ ...x, sides: { ...(x.sides || {}), [sb.dataset.col]: +sb.dataset.omside } }); OM.fxKey = ''; omFx(); renderOm(); } return; }
   const md = e.target.closest('[data-ommode]');
   if (md) { const x = omGet(md.dataset.oid); if (x && canEditOm(x)) omSaveStyle(x, { mode: md.dataset.ommode }); return; }
   if (!b) return;
@@ -7506,11 +7558,13 @@ omPanel.addEventListener('click', e => {
   if (a === 'more' && x) { if (OM.open.has(x.id)) OM.open.delete(x.id); else { OM.open.add(x.id); omLive(x.mid); omHist(x.mid); } renderOm(); }
   if (a === 'tl') { toggleTimeline(true); renderOm(); }
   if (a === 'allvers' && x) { OM.allVers.add(x.id); renderOm(); }
+  if (a === 'sidesauto' && x && canEditOm(x)) { const y = { ...x }; delete y.sides; delete y.track; delete y.track2; omSave(y); OM.fxKey = ''; omFx(); renderOm(); }
   if ((a === 'lvall' || a === 'lvnone') && x) { const r = OM.res.get(x.id) || (OM.live.get(x.mid) || {}).res; if (r) omSetLayers(x, r.layers.map(lvKey), a === 'lvall'); }
   if (a === 'lvdef' && x && canOm() && !isOwn(x)) {
     const r = OM.res.get(x.id) || (OM.live.get(x.mid) || {}).res; if (!r) return;
-    const off = r.layers.map(lvKey).filter(n => !omLayerOn(x, n));
-    omForgetLayers(x); omSave({ ...x, hl: off.length ? off : undefined }); toast(t('om.lvSaved'));
+    const off = r.layers.filter(lv => !omLayerOn(x, lvKey(lv), lv)).map(lvKey);
+    const on = r.layers.filter(lv => lv.visible === false && omLayerOn(x, lvKey(lv), lv)).map(lvKey);   // hidden in My Maps, shown here
+    omForgetLayers(x); omSave({ ...x, hl: off.length ? off : undefined, sl: on.length ? on : undefined }); toast(t('om.lvSaved'));
   }
   if (a === 'rm' && x && canEditOm(x)) {
     if (isOwn(x)) omOwnSave(omOwnList().filter(y => y.id !== x.id)); else { S.others.delete(x.id); commit(); }
