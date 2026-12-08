@@ -4049,6 +4049,44 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
         'stl.otherMap': 'С другой карты', 'om.lvGone': 'Скрыты по умолчанию, но их больше нет в этой версии (слои карты изменились): {list}. Сохраните снова, чтобы обновить.' }
 });
 
+/* Other maps: versions listed by day */
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: { 'om.nVers': ['{n} version', '{n} versions'], 'om.lastAt': 'last', 'om.olderDays': ['Show older (1 more day)', 'Show older ({n} more days)'] },
+  uk: { 'om.nVers': ['{n} версія', '{n} версії', '{n} версій'], 'om.lastAt': 'остання', 'om.olderDays': ['Показати старіші (ще {n} день)', 'Показати старіші (ще {n} дні)', 'Показати старіші (ще {n} днів)'] },
+  pl: { 'om.nVers': ['{n} wersja', '{n} wersje', '{n} wersji'], 'om.lastAt': 'ostatnia', 'om.olderDays': ['Pokaż starsze (jeszcze {n} dzień)', 'Pokaż starsze (jeszcze {n} dni)', 'Pokaż starsze (jeszcze {n} dni)'] },
+  de: { 'om.nVers': ['{n} Version', '{n} Versionen'], 'om.lastAt': 'zuletzt', 'om.olderDays': ['Ältere zeigen (1 weiterer Tag)', 'Ältere zeigen ({n} weitere Tage)'] },
+  fr: { 'om.nVers': ['{n} version', '{n} versions'], 'om.lastAt': 'dernière', 'om.olderDays': ['Afficher plus ancien (1 jour de plus)', 'Afficher plus ancien ({n} jours de plus)'] },
+  ru: { 'om.nVers': ['{n} версия', '{n} версии', '{n} версий'], 'om.lastAt': 'последняя', 'om.olderDays': ['Показать старые (ещё {n} день)', 'Показать старые (ещё {n} дня)', 'Показать старые (ещё {n} дней)'] }
+});
+
+/* Other maps: gained and lost ground follows both sides */
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: { 'om.track': 'Side to follow for changes', 'om.trackAuto': 'Automatic (the colour covering most ground)',
+        'om.trackHelp': 'Gained and lost ground is counted for this side.',
+        'om.track2': 'Other side to follow', 'om.track2Auto': 'Automatic (the biggest area in a clearly different colour)', 'om.track2AutoNone': 'Automatic (none found)', 'om.track2None': 'None (follow one side only)',
+        'om.track2Help': 'Ground this side takes counts as lost for the first side, and ground it loses as gained, so moves of both sides show (a shared front line moving shows once).' },
+  uk: { 'om.track': 'Сторона для відстеження змін', 'om.trackAuto': 'Автоматично (колір, що займає найбільше)',
+        'om.trackHelp': 'Здобута й втрачена територія рахується для цієї сторони.',
+        'om.track2': 'Інша сторона для відстеження', 'om.track2Auto': 'Автоматично (найбільша область чітко іншого кольору)', 'om.track2AutoNone': 'Автоматично (не знайдено)', 'om.track2None': 'Немає (відстежувати лише одну сторону)',
+        'om.track2Help': 'Територія, яку займає ця сторона, рахується як втрачена для першої, а яку вона втрачає — як здобута, тож видно рухи обох сторін (спільна лінія фронту показується один раз).' },
+  pl: { 'om.track': 'Strona śledzona pod kątem zmian', 'om.trackAuto': 'Automatycznie (kolor zajmujący najwięcej)',
+        'om.trackHelp': 'Zdobyty i utracony teren liczony jest dla tej strony.',
+        'om.track2': 'Druga śledzona strona', 'om.track2Auto': 'Automatycznie (największy obszar w wyraźnie innym kolorze)', 'om.track2AutoNone': 'Automatycznie (nie znaleziono)', 'om.track2None': 'Brak (śledź tylko jedną stronę)',
+        'om.track2Help': 'Teren zajęty przez tę stronę liczy się jako utracony dla pierwszej, a utracony przez nią — jako zdobyty, więc widać ruchy obu stron (wspólna linia frontu pokazuje się raz).' },
+  de: { 'om.track': 'Seite für Änderungen verfolgen', 'om.trackAuto': 'Automatisch (die Farbe mit der größten Fläche)',
+        'om.trackHelp': 'Gewonnenes und verlorenes Gelände wird für diese Seite gezählt.',
+        'om.track2': 'Andere Seite verfolgen', 'om.track2Auto': 'Automatisch (die größte Fläche in deutlich anderer Farbe)', 'om.track2AutoNone': 'Automatisch (keine gefunden)', 'om.track2None': 'Keine (nur eine Seite verfolgen)',
+        'om.track2Help': 'Gelände, das diese Seite einnimmt, zählt für die erste Seite als verloren, und was sie verliert, als gewonnen – so zeigen sich die Bewegungen beider Seiten (eine gemeinsame Frontlinie nur einmal).' },
+  fr: { 'om.track': 'Camp suivi pour les changements', 'om.trackAuto': 'Automatique (la couleur qui couvre le plus)',
+        'om.trackHelp': 'Le terrain gagné et perdu est compté pour ce camp.',
+        'om.track2': 'Autre camp à suivre', 'om.track2Auto': 'Automatique (la plus grande zone d’une couleur nettement différente)', 'om.track2AutoNone': 'Automatique (aucune trouvée)', 'om.track2None': 'Aucun (suivre un seul camp)',
+        'om.track2Help': 'Le terrain pris par ce camp compte comme perdu pour le premier, et le terrain qu’il perd comme gagné : les mouvements des deux camps apparaissent (une ligne de front commune une seule fois).' },
+  ru: { 'om.track': 'Сторона для отслеживания изменений', 'om.trackAuto': 'Автоматически (цвет, занимающий больше всего)',
+        'om.trackHelp': 'Занятая и потерянная территория считается для этой стороны.',
+        'om.track2': 'Другая сторона для отслеживания', 'om.track2Auto': 'Автоматически (самая большая область явно другого цвета)', 'om.track2AutoNone': 'Автоматически (не найдено)', 'om.track2None': 'Нет (отслеживать одну сторону)',
+        'om.track2Help': 'Территория, которую занимает эта сторона, считается потерянной для первой, а которую она теряет — занятой, так что видны движения обеих сторон (общая линия фронта показывается один раз).' }
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4056,7 +4094,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-11-10 03:07 UTC';
+const FA_BUILD = '2026-12-08 16:51 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -6830,6 +6868,7 @@ map.createPane('pwOther').style.zIndex = 395;      // under this map's shapes (o
 map.createPane('pwOtherFx').style.zIndex = 398;    // gained/lost ground
 map.createPane('pwOtherPt').style.zIndex = 590;    // under this map's markers (marker pane, 600)
 const OM = {
+  allVers: new Set(),   // other maps whose versions list shows every day
   rend: L.canvas({ pane: 'pwOther', padding: 0.1, tolerance: 3 }), rendFx: L.svg({ pane: 'pwOtherFx' }),   // shapes on one canvas: big maps stay smooth
   live: new Map(),     // mid -> { res, at, err, loading }
   hist: new Map(),     // mid -> { enabled, items, err, loading, at }
@@ -7118,10 +7157,34 @@ function matchColor(res, ref, e, both) {
 }
 const polyColors = res => [...new Set(res.layers.flatMap(lv => lv.features.filter(x => x.kind === 'polygon').map(colorOf)))];
 // The colour covering the most ground (usually the occupied area) is the one followed by default.
-function mainColor(res) {
+// Polygon colours with the ground they cover, biggest first.
+function colorAreas(res) {
   const area = new Map();
-  res.layers.forEach(lv => lv.features.forEach(x => { if (x.kind !== 'polygon') return; const c = colorOf(x); try { area.set(c, (area.get(c) || 0) + toPC(x.geom).reduce((s, p) => s + polyArea(p), 0)); } catch (e) { /* skip */ } }));
-  return [...area.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c)[0] || '';
+  (res ? res.layers : []).forEach(lv => lv.features.forEach(x => { if (x.kind !== 'polygon') return; const c = colorOf(x); try { area.set(c, (area.get(c) || 0) + toPC(x.geom).reduce((s, p) => s + polyArea(p), 0)); } catch (e) { /* skip */ } }));
+  return [...area.entries()].sort((a, b) => b[1] - a[1]);
+}
+function mainColor(res) { return (colorAreas(res)[0] || [''])[0]; }
+// Hue (0-360) and saturation (0-1) of a #rrggbb colour.
+function hueSat(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(String(hex).slice(i, i + 2), 16) / 255);
+  if ([r, g, b].some(isNaN)) return { h: 0, s: 0 };
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+  if (!d) return { h: 0, s: 0 };
+  const s = d / (1 - Math.abs(2 * l - 1));
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: (h * 60 + 360) % 360, s };
+}
+// The other side, followed automatically: the biggest area in a clearly different colour (for
+// example blue or yellow next to red). Greys, like a grey zone, and shades close to the first side
+// are passed over; with none, only the first side is followed.
+function otherColor(res, first) {
+  const f = hueSat(first);
+  for (const [c] of colorAreas(res)) {
+    if (c === first) continue;
+    const x = hueSat(c), dh = Math.min(Math.abs(x.h - f.h), 360 - Math.abs(x.h - f.h));
+    if (x.s >= 0.25 && (f.s < 0.25 || dh >= 60)) return c;
+  }
+  return '';
 }
 function colorsOf(res) {
   const m = new Map();
@@ -7137,25 +7200,40 @@ async function omDiff(e, d) {
   const prev = [...h.items].reverse().find(x => dayOfTs(x.ts) < d);
   if (!prev) return null;
   const [a, b] = await Promise.all([omSnap(e.mid, prev.ts), omSnap(e.mid, cur.ts)]);
+  // Two sides are followed: the first (by default the colour covering most ground, usually the
+  // occupied area) and the other side (by default the biggest clearly different colour). Ground the
+  // second side gains is ground the first side lost, and the other way round, so the changes are
+  // put together as "gained" and "lost" from the first side's point of view, and a shared front
+  // line moving shows once, not twice.
   const color = e.track || mainColor(b) || mainColor(a);
+  const color2 = e.track2 === 'none' ? '' : (e.track2 || otherColor(b, color) || otherColor(a, color));
   const names = res => new Set(res.layers.map(lvKey));
   const na = names(a), both = new Set([...names(b)].filter(n => na.has(n)));
-  const k = [e.mid, prev.ts, cur.ts, color, [...a.layers, ...b.layers].map(lv => omLayerOn(e, lvKey(lv)) ? 1 : 0).join('')].join('|');
+  const k = [e.mid, prev.ts, cur.ts, color, color2, [...a.layers, ...b.layers].map(lv => omLayerOn(e, lvKey(lv)) ? 1 : 0).join('')].join('|');
   if (OM.diffs.has(k)) return OM.diffs.get(k);
   const pc = window.polygonClipping;
   const U = arr => arr.length ? pc.union(...arr.map(p => [p])) : [];
-  let A = polysOf(b, color, e, both), B = polysOf(a, color, e, both), cNow = color, cBefore = color;
-  try {
-    if (!A.length && B.length) { const m = matchColor(b, U(B), e, both); if (m) { cNow = m; A = polysOf(b, m, e, both); } }
-    else if (A.length && !B.length) { const m = matchColor(a, U(A), e, both); if (m) { cBefore = m; B = polysOf(a, m, e, both); } }
-  } catch (err) { /* compare as they are */ }
-  let out = { gain: [], loss: [], color: cNow, colorBefore: cBefore, prev: prev.ts, cur: cur.ts, ga: 0, la: 0 };
-  // Nothing of the followed side in one version (and nothing like it): there is nothing to compare,
-  // rather than the whole area showing as gained or lost.
-  if (!A.length || !B.length) { OM.diffs.set(k, out); return out; }
-  try {
+  // One side between the two versions: { gain, loss } in polygon-clipping form, or null.
+  const side = c => {
+    let A = polysOf(b, c, e, both), B = polysOf(a, c, e, both), cNow = c, cBefore = c;
+    try {
+      if (!A.length && B.length) { const m = matchColor(b, U(B), e, both); if (m) { cNow = m; A = polysOf(b, m, e, both); } }
+      else if (A.length && !B.length) { const m = matchColor(a, U(A), e, both); if (m) { cBefore = m; B = polysOf(a, m, e, both); } }
+    } catch (err) { /* compare as they are */ }
+    // Nothing of this side in one version (and nothing like it): nothing to compare, rather than the
+    // whole area showing as gained or lost.
+    if (!A.length || !B.length) return { c: cNow, cBefore, gain: [], loss: [] };
     const now = U(A), before = U(B);
-    out.gain = fromPC(pc.difference(now, before)); out.loss = fromPC(pc.difference(before, now));
+    return { c: cNow, cBefore, gain: pc.difference(now, before), loss: pc.difference(before, now) };
+  };
+  let out = { gain: [], loss: [], color, color2: '', prev: prev.ts, cur: cur.ts, ga: 0, la: 0 };
+  try {
+    const s1 = side(color), s2 = color2 && color2 !== color ? side(color2) : null;
+    out.color = s1.c; out.colorBefore = s1.cBefore;
+    if (s2) out.color2 = s2.c;
+    const join = parts => { const ok = parts.filter(x => x && x.length); return ok.length ? (ok.length > 1 ? pc.union(...ok) : ok[0]) : []; };
+    out.gain = fromPC(join([s1.gain, s2 && s2.loss]));
+    out.loss = fromPC(join([s1.loss, s2 && s2.gain]));
     out.ga = out.gain.reduce((s, p) => s + polyArea(p), 0); out.la = out.loss.reduce((s, p) => s + polyArea(p), 0);
   } catch (err) { console.warn('Could not compare versions', err); }
   OM.diffs.set(k, out);
@@ -7164,7 +7242,7 @@ async function omDiff(e, d) {
 async function omFx() {
   const d = TL.on && TL.date && prefs.omChanges !== false ? TL.date : '';
   const list = d ? omEntries().filter(e => omVisible(e)) : [];
-  const key = d + '|' + list.map(e => e.id + (e.track || '') + ':' + Object.entries(omMine()).filter(([k]) => k.startsWith(e.id + '|')).map(([k, v]) => k + v).join(';') + (e.hl || []).join(';')).join(',');
+  const key = d + '|' + list.map(e => e.id + (e.track || '') + '/' + (e.track2 || '') + ':' + Object.entries(omMine()).filter(([k]) => k.startsWith(e.id + '|')).map(([k, v]) => k + v).join(';') + (e.hl || []).join(';')).join(',');
   if (key === OM.fxKey) return;
   OM.fxKey = key;
   if (OM.fx) { map.removeLayer(OM.fx); OM.fx = null; }
@@ -7227,8 +7305,22 @@ function histHtml(e) {
   const df = TL.on && TL.date ? [...OM.diffs.values()].find(x => x.cur && dayOfTs(x.cur) === TL.date && h.items.some(i => i.ts === x.cur)) : null;
   return `<p class="help">${esc(t('om.histHelp', { d: fmtDate(dayOfTs(h.items[0].ts)) }))}</p>
     ${df ? `<p class="om-delta"><span class="g">${esc(t('om.gained'))} ${esc(fmtArea(df.ga))}</span> <span class="l">${esc(t('om.lost'))} ${esc(fmtArea(df.la))}</span></p>` : ''}
-    <ul class="om-vers">${[...h.items].reverse().slice(0, 60).map((x, i, arr) => `<li><button type="button" data-omday="${dayOfTs(x.ts)}" class="${TL.on && TL.date === dayOfTs(x.ts) ? 'on' : ''}"><b>${esc(fmtDate(dayOfTs(x.ts)))}</b><small>${esc(new Date(+x.ts).toISOString().slice(11, 16))} UTC${i === arr.length - 1 && h.items.length <= 60 ? ' · ' + esc(t('om.first')) : ''}</small></button></li>`).join('')}</ul>
+    ${versHtml(e, h)}
     ${TL.on ? '' : `<button type="button" class="btn sm" data-om="tl" data-oid="${esc(e.id)}">${icon('clock')}${esc(t('om.useTl'))}</button>`}`;
+}
+// Recorded versions, one row per day (the timeline works by day and shows a day's last version),
+// newest first and all the way back to the first recording. A busy map can change several times a
+// day, so the rows list how many versions the day had; past VERS_DAYS days, "Show older" opens the rest.
+const VERS_DAYS = 45;
+function versHtml(e, h) {
+  const days = [];
+  for (let i = h.items.length - 1; i >= 0; i--) {
+    const x = h.items[i], d = dayOfTs(x.ts), last = days[days.length - 1];
+    if (last && last.d === d) last.n++; else days.push({ d, n: 1, ts: x.ts });
+  }
+  const all = OM.allVers.has(e.id), shown = all ? days : days.slice(0, VERS_DAYS), more = days.length - shown.length;
+  return `<ul class="om-vers">${shown.map((x, i) => `<li><button type="button" data-omday="${x.d}" class="${TL.on && TL.date === x.d ? 'on' : ''}"><b>${esc(fmtDate(x.d))}</b><small>${x.n > 1 ? esc(tn('om.nVers', x.n)) + ' · ' + esc(t('om.lastAt')) + ' ' : ''}${esc(new Date(+x.ts).toISOString().slice(11, 16))} UTC${!more && i === shown.length - 1 ? ' · ' + esc(t('om.first')) : ''}</small></button></li>`).join('')}</ul>
+    ${more ? `<button type="button" class="btn sm" data-om="allvers" data-oid="${esc(e.id)}">${esc(tn('om.olderDays', more))}</button>` : ''}`;
 }
 function styleHtml(e) {
   const st = omSt(e), live = OM.live.get(e.mid);
@@ -7250,7 +7342,14 @@ function styleHtml(e) {
     ${sl('fill', 0, 1.5, 0.05, st.fill ?? 1, t('om.fill'))}
     ${sl('weight', 0.3, 3, 0.1, st.weight ?? 1, t('om.weight'))}
     ${sl('mscale', 0.4, 2.5, 0.05, st.mscale ?? 1, t('om.msize'))}
-    ${pcols.length > 1 ? `<label class="field"><span>${esc(t('om.track'))}</span><select data-omf="track" data-oid="${esc(e.id)}"><option value="">${esc(t('om.trackAuto'))}</option>${pcols.map(c => `<option value="${esc(c.c)}" ${e.track === c.c ? 'selected' : ''}>${esc(c.c)} (${c.n})</option>`).join('')}</select><small>${esc(t('om.trackHelp'))}</small></label>` : ''}`;
+    ${pcols.length > 1 ? (() => {
+      // What "Automatic" picks right now, so the choice is visible.
+      const r = (live && live.res) || OM.res.get(e.id), a1 = r ? mainColor(r) : '', a2 = r ? otherColor(r, e.track || a1) : '';
+      const sw = c => c ? `<span class="om-sw" style="background:${esc(c)}"></span>` : '';
+      const opt = (c, sel) => `<option value="${esc(c.c)}" ${sel === c.c ? 'selected' : ''} style="color:${esc(c.c)}">■ ${esc(c.c)} (${c.n})</option>`;
+      return `<label class="field"><span>${esc(t('om.track'))} ${sw(e.track || a1)}</span><select data-omf="track" data-oid="${esc(e.id)}"><option value="">${esc(t('om.trackAuto'))}</option>${pcols.map(c => opt(c, e.track)).join('')}</select><small>${esc(t('om.trackHelp'))}</small></label>
+      <label class="field"><span>${esc(t('om.track2'))} ${e.track2 === 'none' ? '' : sw(e.track2 || a2)}</span><select data-omf="track2" data-oid="${esc(e.id)}"><option value="">${esc(t(a2 ? 'om.track2Auto' : 'om.track2AutoNone'))}</option><option value="none" ${e.track2 === 'none' ? 'selected' : ''}>${esc(t('om.track2None'))}</option>${pcols.map(c => opt(c, e.track2)).join('')}</select><small>${esc(t('om.track2Help'))}</small></label>`;
+    })() : ''}`;
 }
 function layersHtml(e) {
   const res = OM.res.get(e.id) || (OM.live.get(e.mid) || {}).res;
@@ -7361,6 +7460,7 @@ omPanel.addEventListener('click', e => {
   if (a === 'fit' && x) omFit(x.id);
   if (a === 'more' && x) { if (OM.open.has(x.id)) OM.open.delete(x.id); else { OM.open.add(x.id); omLive(x.mid); omHist(x.mid); } renderOm(); }
   if (a === 'tl') { toggleTimeline(true); renderOm(); }
+  if (a === 'allvers' && x) { OM.allVers.add(x.id); renderOm(); }
   if ((a === 'lvall' || a === 'lvnone') && x) { const r = OM.res.get(x.id) || (OM.live.get(x.mid) || {}).res; if (r) omSetLayers(x, r.layers.map(lvKey), a === 'lvall'); }
   if (a === 'lvdef' && x && canOm() && !isOwn(x)) {
     const r = OM.res.get(x.id) || (OM.live.get(x.mid) || {}).res; if (!r) return;
@@ -7389,6 +7489,7 @@ omPanel.addEventListener('change', e => {
     omSave({ ...x, sync: el.checked });
   }
   if (el.dataset.omf === 'track') { omSave({ ...x, track: el.value }); OM.fxKey = ''; omFx(); }
+  if (el.dataset.omf === 'track2') { omSave({ ...x, track2: el.value }); OM.fxKey = ''; omFx(); }
   if (el.dataset.omcol) { const st = omSt(x); omSaveStyle(x, { colors: { ...(st.colors || {}), [el.dataset.omcol]: el.value || undefined } }); }
   if (el.dataset.omst) omSaveStyle(x, { [el.dataset.omst]: +el.value });
 });
