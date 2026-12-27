@@ -821,6 +821,42 @@ body.np-meta .desc-view:hover{background:transparent}
 .icn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));grid-auto-rows:40px;gap:4px;max-height:184px;overflow-y:auto;overscroll-behavior:contain;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);flex-shrink:0}
 .icn{width:100%;height:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);display:grid;place-items:center;padding:3px;overflow:hidden}
 .icn img{width:100%;height:100%;max-width:32px;max-height:32px;object-fit:contain;display:block}
+.pw-img.has-hl,.pw-pin.has-hl{overflow:visible}
+.pw-hl{position:absolute;pointer-events:none;overflow:visible;z-index:-1}
+.hl-box{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--panel);gap:8px}
+.hl-box>summary{cursor:pointer;font-weight:600;font-size:12.5px;list-style:none;display:flex;align-items:center;gap:6px}
+.hl-box>summary::before,.geo-auto>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.hl-box[open]>summary::before,.geo-auto[open]>summary::before{transform:rotate(45deg)}
+.hl-box[open]>summary{margin-bottom:8px}
+.hl-ed{display:flex;flex-direction:column;gap:8px}.hl-ed .swatches{align-items:center}.hl-ed input[type=color]{width:28px;height:24px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+.hl-arrow{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}.hl-arrow>span{grid-column:1/-1}
+.hl-dirs{display:grid;grid-template-columns:repeat(3,28px);gap:3px}.hl-dirs button{width:28px;height:28px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);font-size:15px;line-height:1;cursor:pointer;color:inherit}
+.hl-dirs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hl-sl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hl-looks{display:flex;flex-wrap:wrap;gap:5px}.hl-look{display:inline-flex;align-items:center;padding:0;overflow:hidden}.hl-look button{border:0;background:none;color:inherit;font:inherit;padding:3px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.hl-look i{width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.3)}.hl-look .x{padding:3px 7px 3px 2px;opacity:.6}
+.hl-save{gap:6px;margin-top:4px}.hl-save input{flex:1;min-width:0}
+.hl-pop{width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto}.hl-pop h2{font-size:15px;margin:0 0 8px}
+.geo-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:5px;max-height:232px;overflow:auto;padding:1px}
+.geo-tiles.ev{grid-template-columns:repeat(3,1fr);max-height:none}
+.geo-tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);cursor:pointer;color:inherit;font:inherit;min-width:0}
+.geo-tile img{width:40px;height:40px}.geo-tile span{font-size:10.5px;line-height:1.15;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.geo-tile.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.geo-tile:hover{border-color:var(--accent)}
+.geo-tiles.recent{grid-template-columns:repeat(auto-fill,40px);max-height:none}.geo-tile.sm{padding:2px}.geo-tile.sm img{width:34px;height:34px}
+.geo-cats{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.geo-cats .chip{font-size:11.5px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);cursor:pointer;color:inherit}
+.geo-cats .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.geo-mk input[type=search]{width:100%}
+.geo-auto>summary{cursor:pointer;font-size:12px;font-weight:600;list-style:none;display:flex;align-items:center;gap:6px}
+.geo-read{display:flex;flex-direction:column;gap:6px;margin-top:6px}.geo-read textarea{width:100%;resize:vertical;min-height:44px}.geo-read .row{gap:10px;align-items:center;flex-wrap:wrap}
+.geo-sub{font-size:12px;font-weight:600;margin-top:6px}
+.ga-pop{width:min(620px,calc(100vw - 24px))}.ga-opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin:6px 0}
+.ga-sel{gap:10px;align-items:center;font-size:12px}.ga-list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0}
+.ga-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid var(--line);cursor:pointer}.ga-row:last-child{border-bottom:0}.ga-row.off{opacity:.5}
+.ga-row:not(.on) img{opacity:.55}.ga-txt{flex:1;min-width:0;display:flex;flex-direction:column}.ga-txt b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ga-txt small{font-size:11.5px;color:var(--muted)}
+.ga-conf{font-size:10.5px;padding:2px 6px;border-radius:999px;white-space:nowrap}.ga-conf.hi{background:color-mix(in srgb,#2e7d32 22%,transparent)}.ga-conf.lo{background:color-mix(in srgb,#f9a825 25%,transparent)}
+.ga-foot{gap:8px;margin-top:6px}
+@media (max-width:560px){.ga-opts{grid-template-columns:1fr}}
 .geo-mk{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--panel);gap:8px}
 .geo-mk>summary{cursor:pointer;font-weight:600;font-size:12.5px;list-style:none;display:flex;align-items:center;gap:6px}
 .geo-mk>summary::before{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
@@ -4201,6 +4237,15 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
   ru: {"geo.title": "Значок геолокации", "geo.make": "Создать значок геолокации", "geo.help": "Встроенные значки для геолоцированных видео: выберите, что произошло, и карта нарисует значок. Они не засоряют библиотеку значков.", "geo.help2": "Нарисовано картой; меняйте что угодно ниже.", "geo.event": "Что произошло", "geo.k.h": "Удар по цели", "geo.k.f": "Поднят флаг", "geo.k.d": "Сбит / перехвачен", "geo.k.s": "Удар (оружие и цель неизвестны)", "geo.k.e": "Эвакуация мирных жителей", "geo.k.v": "Геолоцированное видео", "geo.side": "Чей", "geo.s.ru": "Российский", "geo.s.ua": "Украинский", "geo.s.civ": "Мирные", "geo.sideHelp.h": "Цвет показывает, чья позиция, техника или люди поражены.", "geo.sideHelp.f": "Цвет показывает, чей это флаг.", "geo.sideHelp.d": "Цвет показывает, чей самолёт, дрон или ракета сбиты.", "geo.sideHelp.s": "Цвет показывает, чья позиция поражена.", "geo.sideHelp.e": "Цвет показывает, кто проводил эвакуацию (или мирные).", "geo.sideHelp.v": "Цвет показывает, чьё видео или позицию видно.", "geo.target": "Цель", "geo.weapon": "Оружие", "geo.flag": "Как появился флаг", "geo.object": "Что сбито", "geo.by": "Чем сбито", "geo.age": "Давность", "geo.o.now": "Актуально", "geo.o.faded": "Давнее (бледное)", "geo.o.grey": "Давнее (серое)", "geo.ageHelp": "Отмечайте давние геолокации, чтобы их не принимали за текущую обстановку.", "geo.date": "Дата видео", "geo.link": "Ссылка на видео", "geo.setFrom": "Показывать на шкале времени с этой даты", "geo.fill": "Заполнить название и описание", "geo.remove": "Убрать значок геолокации", "geo.filled": "Название и описание заполнены", "geo.d.date": "Дата: {d}", "geo.d.video": "Видео: {u}", "geo.n.h": "{w}: {t} ({s})", "geo.n.hNone": "Удар: {t} ({s})", "geo.n.f": "Поднят флаг ({s}): {f}", "geo.n.d": "{o} ({s}) сбит", "geo.n.dBy": "{o} ({s}) сбит: {i}", "geo.n.s": "Удар ({s})", "geo.n.e": "Эвакуация мирных жителей", "geo.n.v": "Геолоцированное видео ({s})", "geo.fl.soldiers": "Держат бойцы", "geo.fl.infil": "Принёс инфильтратор", "geo.fl.drone": "Сброшен с дрона", "geo.fl.raised": "Поднят на флагштоке / здании", "geo.w.fpv": "FPV-дрон", "geo.w.fiber": "FPV на оптоволокне", "geo.w.drop": "Сброс с дрона (бомбер)", "geo.w.loiter": "Барражирующий боеприпас (Ланцет и др.)", "geo.w.midrange": "Ударный дрон средней дальности", "geo.w.longrange": "Дальнобойный дрон (Герань, Лютый, FP-1)", "geo.w.arty": "Артиллерия", "geo.w.mlrs": "Реактивная артиллерия (РСЗО)", "geo.w.air": "Авиаудар (планирующая бомба)", "geo.w.missile": "Ракета", "geo.w.atgm": "ПТУР", "geo.w.none": "Неизвестно", "geo.i.unk": "Неизвестно", "geo.i.gun": "Зенитная пушка (Gepard и др.)", "geo.i.fighter": "Истребитель", "geo.i.heli": "Вертолёт", "geo.i.drone": "Дрон-перехватчик", "geo.i.mfg": "Мобильная огневая группа", "geo.i.manpads": "ПЗРК", "geo.i.ew": "РЭБ", "geo.c.ground": "Пехота и позиции", "geo.c.tanks": "Танки", "geo.c.ifv": "БМП / БТР", "geo.c.light": "Лёгкая техника и грузовики", "geo.c.arty": "Артиллерия и РСЗО", "geo.c.ad": "ПВО", "geo.c.air": "Самолёты", "geo.c.heli": "Вертолёты", "geo.c.drones": "Дроны", "geo.c.infra": "Инфраструктура", "geo.c.civ": "Мирные жители", "geo.c.missiles": "Ракеты и бомбы", "geo.t.soldier": "Боец", "geo.t.dug-out": "Блиндаж", "geo.t.trench": "Окоп", "geo.t.house": "Дом", "geo.t.apartment-block": "Многоквартирный дом", "geo.t.high-rise": "Высотка", "geo.t.comms-tower": "Вышка связи", "geo.t.ew-jammer": "РЭБ / глушилка", "geo.t.locomotive-train": "Локомотив / поезд", "geo.t.railway-bridge": "Железнодорожный мост", "geo.t.road-bridge": "Автомобильный мост", "geo.t.dam": "Плотина", "geo.t.highway": "Трасса", "geo.t.nuclear-power-plant": "Атомная электростанция", "geo.t.power-plant": "Электростанция", "geo.t.power-line-pylon": "Опора ЛЭП", "geo.t.substation": "Подстанция", "geo.t.oil-refinery": "НПЗ", "geo.t.fuel-depot": "Нефтебаза", "geo.t.ammunition-depot": "Склад боеприпасов", "geo.t.factory": "Завод", "geo.t.civilians": "Мирные жители", "geo.t.civilian-car": "Гражданский автомобиль", "geo.t.bus": "Автобус", "geo.t.buggy-atv": "Багги / квадроцикл", "geo.t.fpv-drone": "FPV-дрон", "geo.t.fibre-optic-fpv": "FPV на оптоволокне", "geo.t.heavy-bomber-drone": "Тяжёлый дрон-бомбер", "geo.t.recon-quad-mavic": "Разведывательный квадрокоптер (Mavic)", "geo.t.gerbera-decoy": "Гербера (ложная цель)", "geo.t.geran-3-jet": "Герань-3 (реактивная)", "geo.t.guided-bomb-kab": "Управляемая бомба (КАБ)", "geo.t.guided-bomb-jdam-aasm": "Управляемая бомба (JDAM / AASM)", "geo.t.s-300-s-400-missile": "Ракета С-300 / С-400", "geo.t.mt-lb-zu-23": "МТ-ЛБ + ЗУ-23", "icon.helpOnce": "Нажмите на значок, чтобы использовать его. Изображение, загруженное здесь, будет только на этом маркере; сохраните его как шаблон, чтобы использовать снова (Файл › Загрузить свои значки добавляет шаблоны).", "icon.once": "Только на этом маркере", "icon.savePreset": "Сохранить как шаблон", "icon.saved": "Добавлено в ваши значки", "icon.addedOnce": "Изображение добавлено к маркеру"}
 });
 
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: {"geo.auto": "Read from text", "geo.autoPh": "Paste the post or describe the video, in any language. E.g. “Ukrainian FPV hits a Russian T-72B3 near Pokrovsk, 19.11.2026 https://t.me/…”", "geo.read": "Read", "geo.readDesc": "Read this point’s name and description", "geo.readNone": "Couldn’t tell what happened from that text", "geo.readOk": "Set from the text: {s}", "geo.search": "Search (name or model)", "geo.recent": "Recent", "geo.noMatch": "Nothing matches", "geo.lm": "Auto-assign geolocation icons…", "geo.ba.title": "Auto-assign geolocation icons", "geo.ba.help": "Reads each point’s name and description and suggests an icon. Tick the points you want, then assign. One undo reverses it all.", "geo.ba.skip": "Skip points that already have an icon", "geo.ba.sub": "Include sub-layers", "geo.ba.rename": "Rename points to match (e.g. “FPV drone: T-72B3 (Russian)”)", "geo.ba.from": "Show each on the timeline from the date found", "geo.ba.pick": "Select:", "geo.ba.all": "All", "geo.ba.sure": "Only sure ones", "geo.ba.noneSel": "None", "geo.ba.apply": "Assign icons ({n})", "geo.ba.unread": "Couldn’t tell what happened (would get the footage icon)", "geo.ba.unreadShort": "?", "geo.ba.empty": "No points to assign in this layer.", "geo.ba.done": "Icons assigned to {n} points", "geo.conf.hi": "Sure", "geo.conf.lo": "Guess", "hl.title": "Highlight", "hl.add": "Highlight this point", "hl.help": "A glowing ring and an arrow to show people which geolocation to look at.", "hl.remove": "Remove highlight", "hl.color": "Colour", "hl.size": "Ring size", "hl.arrow": "Arrow (click where it comes from)", "hl.noArrow": "No arrow", "hl.from": "Arrow comes from here", "hl.len": "Arrow length", "hl.angle": "Arrow angle", "hl.width": "Thickness", "hl.looks": "Saved looks", "hl.noLooks": "No saved looks yet.", "hl.lookName": "Name this look", "hl.save": "Save this look", "hl.delLook": "Delete this look", "hl.lookN": "Look {n}", "hl.saved": "Saved “{name}”", "hl.multi": "Highlight {n} selected points", "hl.multiTip": "Highlight the selected points", "hl.multiHelp": "Changes apply to every selected point.", "hl.applyAll": "Highlight all", "hl.removeAll": "Remove from all", "hl.noPoints": "None of the selected items are points."},
+  uk: {"geo.auto": "Прочитати з тексту", "geo.autoPh": "Вставте допис або опишіть відео будь-якою мовою. Напр. «Український FPV уражає російський Т-72Б3 біля Покровська, 19.11.2026 https://t.me/…»", "geo.read": "Прочитати", "geo.readDesc": "Прочитати назву й опис цієї точки", "geo.readNone": "Не вдалося зрозуміти, що сталося, з цього тексту", "geo.readOk": "Встановлено з тексту: {s}", "geo.search": "Пошук (назва чи модель)", "geo.recent": "Нещодавні", "geo.noMatch": "Нічого не знайдено", "geo.lm": "Автопризначення значків геолокації…", "geo.ba.title": "Автопризначення значків геолокації", "geo.ba.help": "Читає назву й опис кожної точки й пропонує значок. Позначте потрібні точки й призначте. Одне скасування поверне все.", "geo.ba.skip": "Пропускати точки, які вже мають значок", "geo.ba.sub": "Включно з підшарами", "geo.ba.rename": "Перейменувати точки відповідно (напр. «FPV-дрон: Т-72Б3 (Російський)»)", "geo.ba.from": "Показувати кожну на шкалі часу з знайденої дати", "geo.ba.pick": "Вибрати:", "geo.ba.all": "Усі", "geo.ba.sure": "Лише певні", "geo.ba.noneSel": "Жодної", "geo.ba.apply": "Призначити значки ({n})", "geo.ba.unread": "Не вдалося зрозуміти (отримає значок відео)", "geo.ba.unreadShort": "?", "geo.ba.empty": "У цьому шарі немає точок для призначення.", "geo.ba.done": "Значки призначено точкам: {n}", "geo.conf.hi": "Певно", "geo.conf.lo": "Здогад", "hl.title": "Виділення", "hl.add": "Виділити цю точку", "hl.help": "Світне кільце й стрілка, щоб показати, на яку геолокацію дивитися.", "hl.remove": "Прибрати виділення", "hl.color": "Колір", "hl.size": "Розмір кільця", "hl.arrow": "Стрілка (натисніть, звідки вона йде)", "hl.noArrow": "Без стрілки", "hl.from": "Стрілка йде звідси", "hl.len": "Довжина стрілки", "hl.angle": "Кут стрілки", "hl.width": "Товщина", "hl.looks": "Збережені вигляди", "hl.noLooks": "Ще немає збережених виглядів.", "hl.lookName": "Назва вигляду", "hl.save": "Зберегти вигляд", "hl.delLook": "Видалити вигляд", "hl.lookN": "Вигляд {n}", "hl.saved": "Збережено «{name}»", "hl.multi": "Виділити вибрані точки: {n}", "hl.multiTip": "Виділити вибрані точки", "hl.multiHelp": "Зміни застосовуються до кожної вибраної точки.", "hl.applyAll": "Виділити всі", "hl.removeAll": "Прибрати з усіх", "hl.noPoints": "Серед вибраного немає точок."},
+  pl: {"geo.auto": "Odczytaj z tekstu", "geo.autoPh": "Wklej post lub opisz nagranie w dowolnym języku. Np. „Ukraiński FPV trafia rosyjski T-72B3 pod Pokrowskiem, 19.11.2026 https://t.me/…”", "geo.read": "Odczytaj", "geo.readDesc": "Odczytaj nazwę i opis tego punktu", "geo.readNone": "Nie udało się ustalić, co się stało, z tego tekstu", "geo.readOk": "Ustawiono z tekstu: {s}", "geo.search": "Szukaj (nazwa lub model)", "geo.recent": "Ostatnie", "geo.noMatch": "Brak wyników", "geo.lm": "Automatyczne ikony geolokalizacji…", "geo.ba.title": "Automatyczne ikony geolokalizacji", "geo.ba.help": "Odczytuje nazwę i opis każdego punktu i proponuje ikonę. Zaznacz wybrane punkty i przypisz. Jedno cofnięcie odwraca wszystko.", "geo.ba.skip": "Pomiń punkty, które mają już ikonę", "geo.ba.sub": "Uwzględnij podwarstwy", "geo.ba.rename": "Zmień nazwy punktów (np. „Dron FPV: T-72B3 (Rosyjskie)”)", "geo.ba.from": "Pokaż każdy na osi czasu od znalezionej daty", "geo.ba.pick": "Zaznacz:", "geo.ba.all": "Wszystkie", "geo.ba.sure": "Tylko pewne", "geo.ba.noneSel": "Żadne", "geo.ba.apply": "Przypisz ikony ({n})", "geo.ba.unread": "Nie udało się ustalić (dostanie ikonę nagrania)", "geo.ba.unreadShort": "?", "geo.ba.empty": "Brak punktów do przypisania w tej warstwie.", "geo.ba.done": "Przypisano ikony punktom: {n}", "geo.conf.hi": "Pewne", "geo.conf.lo": "Zgadywane", "hl.title": "Wyróżnienie", "hl.add": "Wyróżnij ten punkt", "hl.help": "Świecący pierścień i strzałka, by pokazać, na którą geolokalizację patrzeć.", "hl.remove": "Usuń wyróżnienie", "hl.color": "Kolor", "hl.size": "Rozmiar pierścienia", "hl.arrow": "Strzałka (kliknij, skąd ma wychodzić)", "hl.noArrow": "Bez strzałki", "hl.from": "Strzałka wychodzi stąd", "hl.len": "Długość strzałki", "hl.angle": "Kąt strzałki", "hl.width": "Grubość", "hl.looks": "Zapisane wyglądy", "hl.noLooks": "Brak zapisanych wyglądów.", "hl.lookName": "Nazwa wyglądu", "hl.save": "Zapisz wygląd", "hl.delLook": "Usuń wygląd", "hl.lookN": "Wygląd {n}", "hl.saved": "Zapisano „{name}”", "hl.multi": "Wyróżnij zaznaczone punkty: {n}", "hl.multiTip": "Wyróżnij zaznaczone punkty", "hl.multiHelp": "Zmiany dotyczą każdego zaznaczonego punktu.", "hl.applyAll": "Wyróżnij wszystkie", "hl.removeAll": "Usuń ze wszystkich", "hl.noPoints": "Wśród zaznaczonych nie ma punktów."},
+  de: {"geo.auto": "Aus Text lesen", "geo.autoPh": "Beitrag einfügen oder das Video beschreiben, in jeder Sprache. Z. B. „Ukrainische FPV trifft russischen T-72B3 bei Pokrowsk, 19.11.2026 https://t.me/…“", "geo.read": "Lesen", "geo.readDesc": "Name und Beschreibung dieses Punkts lesen", "geo.readNone": "Aus diesem Text ließ sich nicht erkennen, was passiert ist", "geo.readOk": "Aus dem Text gesetzt: {s}", "geo.search": "Suchen (Name oder Modell)", "geo.recent": "Zuletzt", "geo.noMatch": "Keine Treffer", "geo.lm": "Geolokalisierungs-Symbole automatisch zuweisen…", "geo.ba.title": "Geolokalisierungs-Symbole automatisch zuweisen", "geo.ba.help": "Liest Name und Beschreibung jedes Punkts und schlägt ein Symbol vor. Gewünschte Punkte ankreuzen und zuweisen. Ein Rückgängig macht alles rückgängig.", "geo.ba.skip": "Punkte mit Symbol überspringen", "geo.ba.sub": "Unterebenen einbeziehen", "geo.ba.rename": "Punkte passend umbenennen (z. B. „FPV-Drohne: T-72B3 (Russisch)“)", "geo.ba.from": "Jeden ab dem gefundenen Datum auf der Zeitleiste zeigen", "geo.ba.pick": "Auswahl:", "geo.ba.all": "Alle", "geo.ba.sure": "Nur sichere", "geo.ba.noneSel": "Keine", "geo.ba.apply": "Symbole zuweisen ({n})", "geo.ba.unread": "Nicht erkennbar (bekäme das Video-Symbol)", "geo.ba.unreadShort": "?", "geo.ba.empty": "Keine Punkte zum Zuweisen in dieser Ebene.", "geo.ba.done": "Symbole für {n} Punkte zugewiesen", "geo.conf.hi": "Sicher", "geo.conf.lo": "Vermutung", "hl.title": "Hervorhebung", "hl.add": "Diesen Punkt hervorheben", "hl.help": "Ein leuchtender Ring und ein Pfeil zeigen, welche Geolokalisierung gemeint ist.", "hl.remove": "Hervorhebung entfernen", "hl.color": "Farbe", "hl.size": "Ringgröße", "hl.arrow": "Pfeil (klicken, woher er kommt)", "hl.noArrow": "Kein Pfeil", "hl.from": "Pfeil kommt von hier", "hl.len": "Pfeillänge", "hl.angle": "Pfeilwinkel", "hl.width": "Stärke", "hl.looks": "Gespeicherte Stile", "hl.noLooks": "Noch keine gespeicherten Stile.", "hl.lookName": "Name des Stils", "hl.save": "Stil speichern", "hl.delLook": "Stil löschen", "hl.lookN": "Stil {n}", "hl.saved": "„{name}“ gespeichert", "hl.multi": "{n} ausgewählte Punkte hervorheben", "hl.multiTip": "Ausgewählte Punkte hervorheben", "hl.multiHelp": "Änderungen gelten für jeden ausgewählten Punkt.", "hl.applyAll": "Alle hervorheben", "hl.removeAll": "Bei allen entfernen", "hl.noPoints": "Unter der Auswahl sind keine Punkte."},
+  fr: {"geo.auto": "Lire depuis un texte", "geo.autoPh": "Collez la publication ou décrivez la vidéo, dans n’importe quelle langue. Ex. « Un FPV ukrainien frappe un T-72B3 russe près de Pokrovsk, 19.11.2026 https://t.me/… »", "geo.read": "Lire", "geo.readDesc": "Lire le nom et la description de ce point", "geo.readNone": "Impossible de savoir ce qui s’est passé à partir de ce texte", "geo.readOk": "Défini depuis le texte : {s}", "geo.search": "Rechercher (nom ou modèle)", "geo.recent": "Récents", "geo.noMatch": "Aucun résultat", "geo.lm": "Attribuer automatiquement les icônes de géolocalisation…", "geo.ba.title": "Attribuer automatiquement les icônes de géolocalisation", "geo.ba.help": "Lit le nom et la description de chaque point et propose une icône. Cochez les points voulus, puis attribuez. Une seule annulation rétablit tout.", "geo.ba.skip": "Ignorer les points qui ont déjà une icône", "geo.ba.sub": "Inclure les sous-calques", "geo.ba.rename": "Renommer les points en conséquence (ex. « Drone FPV : T-72B3 (Russe) »)", "geo.ba.from": "Afficher chacun sur la frise à partir de la date trouvée", "geo.ba.pick": "Sélection :", "geo.ba.all": "Tous", "geo.ba.sure": "Seulement les sûrs", "geo.ba.noneSel": "Aucun", "geo.ba.apply": "Attribuer les icônes ({n})", "geo.ba.unread": "Impossible à déterminer (recevrait l’icône vidéo)", "geo.ba.unreadShort": "?", "geo.ba.empty": "Aucun point à attribuer dans ce calque.", "geo.ba.done": "Icônes attribuées à {n} points", "geo.conf.hi": "Sûr", "geo.conf.lo": "Supposé", "hl.title": "Mise en évidence", "hl.add": "Mettre ce point en évidence", "hl.help": "Un anneau lumineux et une flèche pour montrer quelle géolocalisation regarder.", "hl.remove": "Retirer la mise en évidence", "hl.color": "Couleur", "hl.size": "Taille de l’anneau", "hl.arrow": "Flèche (cliquez d’où elle part)", "hl.noArrow": "Pas de flèche", "hl.from": "La flèche part d’ici", "hl.len": "Longueur de la flèche", "hl.angle": "Angle de la flèche", "hl.width": "Épaisseur", "hl.looks": "Styles enregistrés", "hl.noLooks": "Aucun style enregistré.", "hl.lookName": "Nom du style", "hl.save": "Enregistrer ce style", "hl.delLook": "Supprimer ce style", "hl.lookN": "Style {n}", "hl.saved": "« {name} » enregistré", "hl.multi": "Mettre en évidence {n} points sélectionnés", "hl.multiTip": "Mettre en évidence les points sélectionnés", "hl.multiHelp": "Les changements s’appliquent à chaque point sélectionné.", "hl.applyAll": "Tout mettre en évidence", "hl.removeAll": "Retirer de tous", "hl.noPoints": "Aucun élément sélectionné n’est un point."},
+  ru: {"geo.auto": "Прочитать из текста", "geo.autoPh": "Вставьте пост или опишите видео на любом языке. Напр. «Украинский FPV поражает российский Т-72Б3 у Покровска, 19.11.2026 https://t.me/…»", "geo.read": "Прочитать", "geo.readDesc": "Прочитать название и описание этой точки", "geo.readNone": "Не удалось понять, что произошло, из этого текста", "geo.readOk": "Установлено из текста: {s}", "geo.search": "Поиск (название или модель)", "geo.recent": "Недавние", "geo.noMatch": "Ничего не найдено", "geo.lm": "Автоназначение значков геолокации…", "geo.ba.title": "Автоназначение значков геолокации", "geo.ba.help": "Читает название и описание каждой точки и предлагает значок. Отметьте нужные точки и назначьте. Одна отмена вернёт всё.", "geo.ba.skip": "Пропускать точки, у которых уже есть значок", "geo.ba.sub": "Включая подслои", "geo.ba.rename": "Переименовать точки соответственно (напр. «FPV-дрон: Т-72Б3 (Российский)»)", "geo.ba.from": "Показывать каждую на шкале времени с найденной даты", "geo.ba.pick": "Выбрать:", "geo.ba.all": "Все", "geo.ba.sure": "Только уверенные", "geo.ba.noneSel": "Ни одной", "geo.ba.apply": "Назначить значки ({n})", "geo.ba.unread": "Не удалось понять (получит значок видео)", "geo.ba.unreadShort": "?", "geo.ba.empty": "В этом слое нет точек для назначения.", "geo.ba.done": "Значки назначены точкам: {n}", "geo.conf.hi": "Уверенно", "geo.conf.lo": "Догадка", "hl.title": "Выделение", "hl.add": "Выделить эту точку", "hl.help": "Светящееся кольцо и стрелка, чтобы показать, на какую геолокацию смотреть.", "hl.remove": "Убрать выделение", "hl.color": "Цвет", "hl.size": "Размер кольца", "hl.arrow": "Стрелка (нажмите, откуда она идёт)", "hl.noArrow": "Без стрелки", "hl.from": "Стрелка идёт отсюда", "hl.len": "Длина стрелки", "hl.angle": "Угол стрелки", "hl.width": "Толщина", "hl.looks": "Сохранённые виды", "hl.noLooks": "Сохранённых видов пока нет.", "hl.lookName": "Название вида", "hl.save": "Сохранить вид", "hl.delLook": "Удалить вид", "hl.lookN": "Вид {n}", "hl.saved": "Сохранено «{name}»", "hl.multi": "Выделить выбранные точки: {n}", "hl.multiTip": "Выделить выбранные точки", "hl.multiHelp": "Изменения применяются к каждой выбранной точке.", "hl.applyAll": "Выделить все", "hl.removeAll": "Убрать у всех", "hl.noPoints": "Среди выбранного нет точек."}
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4208,7 +4253,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-24 11:00 UTC';
+const FA_BUILD = '2026-12-27 06:12 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -8015,7 +8060,8 @@ function pinIcon(color, sym, k = 1) {
   });
 }
 // Custom image icons. "glyph" icons (Google's white stock symbols) sit inside a colored pin, like in My Maps.
-function markerIcon(r) {
+function markerIcon(r) { return hlDecorate(markerIcon0(r), r); }
+function markerIcon0(r) {
   const s = r.style, ic = markerImg(r), k = markerK(r);
   if (!ic) return pinIcon(s.color, s.symbol, k);
   if (ic.glyph) {
@@ -8059,7 +8105,8 @@ function normalizeRec(rec, lr) {
   if (hid) rec.hidden = true;                  // hidden on its own (its eye in the layer list)
   if (rec.style.icon && !S.icons.has(rec.style.icon)) delete rec.style.icon;
   if (rec.style.geo !== undefined && (rec.kind !== 'marker' || typeof rec.style.geo !== 'string' || !rec.style.geo || rec.style.geo.length > 160)) delete rec.style.geo;
-  if (rec.style.geo) delete rec.style.icon;   // a geolocation icon replaces any library icon
+  if (rec.style.geo) delete rec.style.icon;
+  if (rec.style.hl !== undefined && (rec.kind !== 'marker' || typeof rec.style.hl !== 'string' || !rec.style.hl || rec.style.hl.length > 60)) delete rec.style.hl;   // a geolocation icon replaces any library icon
   if (rec.style.scale !== undefined) { const v = msNorm(rec.style.scale); if (v === 1 || rec.kind !== 'marker') delete rec.style.scale; else rec.style.scale = v; }
   if (rec.style.dash && !DASHES.includes(rec.style.dash)) delete rec.style.dash;
   if (rec.style.pattern && !PATTERNS.includes(rec.style.pattern)) delete rec.style.pattern;
@@ -9450,7 +9497,7 @@ function renderInspector() {
       <fieldset class="ins-fs" ${dis}>
       <label class="field"><span>${esc(t('ins.name'))}</span><input id="f-name" type="text" class="ins-name" value="${esc(r.name)}" autocomplete="off" placeholder="${esc(k === 'label' ? t('ins.labelPh') : t('kind.untitled'))}"></label>
       ${k !== 'label' ? `<label class="field"><span>${esc(t('ins.desc'))}</span><textarea id="f-desc" rows="3" placeholder="${esc(t('ins.descPh'))}">${esc(r.desc)}</textarea><small>${esc(t('ins.descHelp'))}</small></label>` : ''}
-      ${k === 'marker' ? geoField(r) : ''}
+      ${k === 'marker' ? geoField(r) + hlField(r) : ''}
       <label class="field"><span>${esc(t('ins.layer'))}</span><select id="f-layer">${S.layers.map(l => `<option value="${l.id}" ${l.id === r.layerId ? 'selected' : ''}>${'\u2003'.repeat(ancestors(l).length)}${esc(l.name)}</option>`).join('')}</select></label>
       ${subField(lyr)}
       ${isVec ? stylesField(r) : ''}
@@ -9867,6 +9914,7 @@ function openLayerMenu(l, anchor, focusName) {
       <button class="pi" data-m="up" ${sibIdx(l) === 0 ? 'disabled' : ''}>${esc(t('lyr.up'))}</button>
       <button class="pi" data-m="down" ${sibIdx(l) === siblings(l).length - 1 ? 'disabled' : ''}>${esc(t('lyr.down'))}</button>
       <button class="pi" data-m="kml" ${n ? '' : 'disabled'}>${esc(t('lyr.kml'))}</button>
+      <button class="pi" data-m="geoauto" ${subtree(l).some(x => x.group.getLayers().some(f => f._pw && f._pw.kind === 'marker')) ? '' : 'disabled'}>${esc(t('geo.lm'))}</button>
       <button class="pi danger" data-m="del">${esc(t('lyr.del'))}</button>
     </div>
     <div class="confirm" hidden id="lm-confirm">${esc(subDelQ(l))}<div class="row"><button class="btn sm danger" data-m="del-yes">${esc(t('lyr.del'))}</button><button class="btn sm" data-m="del-no">${esc(t('lyr.keep'))}</button></div></div>`;
@@ -9935,7 +9983,7 @@ $('#pop').addEventListener('click', e => {
   const pop = $('#pop');
   if (pop.dataset.kind === 'mymaps') { onMyMapsClick(e); return; }
   if (pop.dataset.kind === 'share') { onShareClick(e); return; }
-  if (pop.dataset.kind === 'icons' || pop.dataset.kind === 'fcstyle') return;
+  if (pop.dataset.kind === 'icons' || pop.dataset.kind === 'fcstyle' || pop.dataset.kind === 'geoauto' || pop.dataset.kind === 'hl') return;
   const l = getLayer(pop.dataset.lid); if (!l) return;
   const sw = e.target.closest('[data-lc]');
   if (sw) { l.color = sw.dataset.lc; $$('#pop [data-lc]').forEach(b => b.classList.toggle('on', b === sw)); commit(); return; }
@@ -9957,6 +10005,7 @@ $('#pop').addEventListener('click', e => {
   }
   if (m === 'ml-refresh') { closePop(); refreshLinked(l.source.mid, true); }
   if (m === 'ml-unlink') { const mid = l.source.mid; S.layers.forEach(x => { if (x.source && x.source.mid === mid) x.source = null; }); commit(); closePop(); toast(t('ml.unlinked')); }
+  if (m === 'geoauto') { openGeoAuto(l); return; }
   if (m === 'kml') { download(toKML([l.id]), `${slug(l.name)}.kml`, 'application/vnd.google-earth.kml+xml'); closePop(); }
   if (m === 'del') $('#lm-confirm').hidden = false;
   if (m === 'del-no') $('#lm-confirm').hidden = true;
@@ -10123,6 +10172,7 @@ function msBar() {
   const edit = !S.readOnly;
   msBarEl.innerHTML = `<div class="ms-row"><strong>${esc(tn('ms.n', n))}</strong>
     ${edit ? `<button type="button" class="icon-btn sm" data-ms="dropper" title="${esc(t('drop.tip'))}" aria-label="${esc(t('drop.btn'))}">${icon('dropper')}</button>` : ''}
+    ${edit && [...MS.ids].some(id => feats.get(id)?._pw.kind === 'marker') ? `<button type="button" class="icon-btn sm" data-ms="hl" title="${esc(t('hl.multiTip'))}" aria-label="${esc(t('hl.multiTip'))}">${icon('circle')}</button>` : ''}
     <button type="button" class="icon-btn sm" data-ms="zoom" title="${esc(t('ms.zoom'))}" aria-label="${esc(t('ms.zoom'))}">${icon('fit')}</button>
     ${edit ? `<button type="button" class="icon-btn sm" data-ms="del" title="${esc(t('ms.del'))}" aria-label="${esc(t('ms.del'))}">${icon('trash')}</button>` : ''}
     <button type="button" class="icon-btn sm" data-ms="clear" title="${esc(t('ms.clear'))}" aria-label="${esc(t('ms.clear'))}">${icon('close')}</button></div>
@@ -10132,6 +10182,7 @@ function msBar() {
 msBarEl.addEventListener('click', e => {
   const a = e.target.closest('[data-ms]')?.dataset.ms;
   if (a === 'zoom') zoomMany([...MS.ids]);
+  if (a === 'hl') hlOpenMulti();
   if (a === 'dropper') dropStart([...MS.ids]);
   if (a === 'del') deleteMany([...MS.ids]);
   if (a === 'clear') msClear();
@@ -10578,7 +10629,7 @@ function geoUrl(spec) {
   if (!GEO_CACHE.has(spec)) {
     let u = '';
     try { const s = geoSvg(spec); if (s) u = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(s))); } catch (e) { u = ''; }
-    if (GEO_CACHE.size > 600) GEO_CACHE.clear();
+    if (GEO_CACHE.size > 2500) GEO_CACHE.clear();
     GEO_CACHE.set(spec, u);
   }
   return GEO_CACHE.get(spec);
@@ -10605,51 +10656,118 @@ function geoTitle(spec) {
 }
 
 // ------------------------------------------------------------------ the template maker (in the marker panel)
-let geoDate = '', geoLink = '', geoFrom = true;
+let geoDate = '', geoLink = '', geoFrom = true, geoText = '', geoCat = { h: '', d: '' }, geoQ = '', geoFid = null;
+const geoThumb = (spec, label, attrs, on) => `<button type="button" class="geo-tile${on ? ' on' : ''}" ${attrs} title="${esc(label)}" aria-pressed="${!!on}"><img src="${geoUrl(spec)}" alt="" width="40" height="40" loading="lazy"><span>${esc(label)}</span></button>`;
+const geoRecent = () => { try { return JSON.parse(store.get('fa-geo-recent') || '[]').filter(x => typeof x === 'string').slice(0, 8); } catch (e) { return []; } };
+let geoRecentFid = null;
+function geoRemember(fid, spec) {
+  let list = geoRecent();
+  if (geoRecentFid === fid && list.length) list.shift();
+  list = [spec, ...list.filter(x => x !== spec)].slice(0, 8);
+  geoRecentFid = fid; store.set('fa-geo-recent', JSON.stringify(list));
+}
+// Tiles for the targets (or airborne objects) of one category, or the matches for a search.
+function geoTiles(g) {
+  const cats = g.k === 'd' ? GEOLIB.ocat[g.s] : GEOLIB.cat[g.s];
+  const spec = n => g.k === 'd' ? geoSpec({ ...g, a: n }) : geoSpec({ ...g, a: n });
+  let names;
+  if (geoQ) {
+    const q = geoLat(geoQ).replace(/[^a-z0-9]/g, '');
+    names = cats.flatMap(c => c[1]).filter(n => (geoLat(n) + ' ' + geoLat(geoName(n))).replace(/[^a-z0-9 ]/g, '').replace(/ /g, '').includes(q) || (GEO_ALIAS[n] || []).some(a => geoLat(a).replace(/[^a-z0-9]/g, '').includes(q))).slice(0, 18);
+    if (!names.length) return `<p class="help">${esc(t('geo.noMatch'))}</p>`;
+  } else {
+    const cur = geoCat[g.k] && cats.find(c => c[0] === geoCat[g.k]) || cats.find(c => c[1].includes(g.a)) || cats[0];
+    names = cur[1];
+  }
+  return names.map(n => geoThumb(spec(n), geoName(n), `data-gpick="${esc(n)}"`, n === g.a)).join('');
+}
 function geoField(r) {
   const s = r.style;
-  if (!s.geo) return `<div class="field geo-mk"><span>${esc(t('geo.title'))}</span><button type="button" class="btn sm geo-make" data-geo="make">${icon('plus')}<span>${esc(t('geo.make'))}</span></button><small>${esc(t('geo.help'))}</small></div>`;
+  if (geoFid !== r.id) { geoFid = r.id; geoQ = ''; geoText = ''; geoCat = { h: '', d: '' }; geoDate = ''; geoLink = ''; }
+  const reader = `<div class="geo-read"><textarea id="f-gtext" rows="2" placeholder="${esc(t('geo.autoPh'))}">${esc(geoText)}</textarea>
+    <div class="row"><button type="button" class="btn sm" data-geo="read">${icon('search')}<span>${esc(t('geo.read'))}</span></button><button type="button" class="link-btn" data-geo="readdesc">${esc(t('geo.readDesc'))}</button></div></div>`;
+  if (!s.geo) return `<div class="field geo-mk"><span>${esc(t('geo.title'))}</span><div class="row"><button type="button" class="btn sm geo-make" data-geo="make">${icon('plus')}<span>${esc(t('geo.make'))}</span></button>${(r.name || r.desc) ? `<button type="button" class="btn sm ghost" data-geo="readdesc">${esc(t('geo.readDesc'))}</button>` : ''}</div><small>${esc(t('geo.help'))}</small>
+    <span class="geo-sub">${esc(t('geo.auto'))}</span>${reader}${geoRecentRow()}</div>`;
   const g = geoFix(geoParse(s.geo));
-  const opt = (v, label, on) => `<option value="${esc(v)}" ${on ? 'selected' : ''}>${esc(label)}</option>`;
-  const groups = (cats, cur) => cats.map(([k, names]) => `<optgroup label="${esc(t('geo.c.' + k))}">${names.map(n => opt(n, geoName(n), n === cur)).join('')}</optgroup>`).join('');
   const sides = g.k === 'f' || g.k === 'd' ? ['ru', 'ua'] : ['ru', 'ua', 'civ'];
-  let rows = `<label class="field"><span>${esc(t('geo.event'))}</span><select id="f-gk">${GEO_EVENTS.map(k => opt(k, t('geo.k.' + k), k === g.k)).join('')}</select></label>`;
+  const evSpec = k => geoSpec(geoFix({ k, s: k === 'f' || k === 'd' ? (g.s === 'civ' ? 'ru' : g.s) : g.s, a: '', b: '', o: g.o }));
+  let rows = `<div class="field"><span>${esc(t('geo.event'))}</span><div class="geo-tiles ev">${GEO_EVENTS.map(k => geoThumb(evSpec(k), t('geo.k.' + k), `data-gk="${k}"`, k === g.k)).join('')}</div></div>`;
   rows += `<div class="field"><span>${esc(t('geo.side'))}</span><div class="seg light geo-seg" role="group">${sides.map(x => `<button type="button" data-gside="${x}" aria-pressed="${x === g.s}"><i style="--c:${GEO_SIDE[x]}"></i>${esc(t('geo.s.' + x))}</button>`).join('')}</div><small>${esc(t('geo.sideHelp.' + g.k))}</small></div>`;
-  if (g.k === 'h') rows += `<label class="field"><span>${esc(t('geo.target'))}</span><select id="f-ga">${groups(GEOLIB.cat[g.s], g.a)}</select></label>
-    <label class="field"><span>${esc(t('geo.weapon'))}</span><select id="f-gb">${GEO_WEAPONS.map(w => opt(w, geoWName(w), w === g.b)).join('')}</select></label>`;
-  if (g.k === 'f') rows += `<label class="field"><span>${esc(t('geo.flag'))}</span><select id="f-ga">${GEO_FLAGS.map(f => opt(f, t('geo.fl.' + f), f === g.a)).join('')}</select></label>`;
-  if (g.k === 'd') rows += `<label class="field"><span>${esc(t('geo.object'))}</span><select id="f-ga">${groups(GEOLIB.ocat[g.s], g.a)}</select></label>
-    <label class="field"><span>${esc(t('geo.by'))}</span><select id="f-gb">${GEO_INTERCEPT[GEO_OTHER[g.s]].map(b => opt(b, geoIName(b), b === g.b)).join('')}</select></label>`;
+  if (g.k === 'h' || g.k === 'd') {
+    const cats = g.k === 'd' ? GEOLIB.ocat[g.s] : GEOLIB.cat[g.s];
+    const cur = geoCat[g.k] && cats.find(c => c[0] === geoCat[g.k]) || cats.find(c => c[1].includes(g.a)) || cats[0];
+    rows += `<div class="field"><span>${esc(t(g.k === 'd' ? 'geo.object' : 'geo.target'))}: <b>${esc(geoName(g.a))}</b></span>
+      <input type="search" id="f-gq" value="${esc(geoQ)}" placeholder="${esc(t('geo.search'))}" autocomplete="off">
+      <div class="geo-cats" ${geoQ ? 'hidden' : ''}>${cats.map(c => `<button type="button" class="chip${c === cur ? ' on' : ''}" data-gcat="${c[0]}">${esc(t('geo.c.' + c[0]))}</button>`).join('')}</div>
+      <div class="geo-tiles" id="geo-grid">${geoTiles(g)}</div></div>`;
+  }
+  if (g.k === 'h') rows += `<div class="field"><span>${esc(t('geo.weapon'))}: <b>${esc(geoWName(g.b))}</b></span><div class="geo-tiles">${GEO_WEAPONS.map(w => geoThumb(geoSpec({ ...g, b: w }), geoWShort(w), `data-gw="${w}"`, w === g.b)).join('')}</div></div>`;
+  if (g.k === 'f') rows += `<div class="field"><span>${esc(t('geo.flag'))}</span><div class="geo-tiles">${GEO_FLAGS.map(f => geoThumb(geoSpec({ ...g, a: f }), t('geo.fl.' + f), `data-gpick="${f}"`, f === g.a)).join('')}</div></div>`;
+  if (g.k === 'd') rows += `<label class="field"><span>${esc(t('geo.by'))}</span><select id="f-gb">${GEO_INTERCEPT[GEO_OTHER[g.s]].map(b => `<option value="${esc(b)}" ${b === g.b ? 'selected' : ''}>${esc(geoIName(b))}</option>`).join('')}</select></label>`;
   rows += `<div class="field"><span>${esc(t('geo.age'))}</span><div class="seg light geo-seg" role="group">${GEO_AGES.map(a => `<button type="button" data-gage="${a}" aria-pressed="${a === g.o}">${esc(t('geo.o.' + (a || 'now')))}</button>`).join('')}</div><small>${esc(t('geo.ageHelp'))}</small></div>`;
   rows += `<div class="two"><label class="field"><span>${esc(t('geo.date'))}</span><input type="date" id="f-gdate" value="${esc(geoDate)}"></label><label class="field"><span>${esc(t('geo.link'))}</span><input type="url" id="f-glink" value="${esc(geoLink)}" placeholder="https://" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" id="f-gfrom" ${geoFrom ? 'checked' : ''}> ${esc(t('geo.setFrom'))}</label>
     <div class="row geo-acts"><button type="button" class="btn sm primary" data-geo="fill">${esc(t('geo.fill'))}</button><button type="button" class="link-btn danger-link" data-geo="remove">${esc(t('geo.remove'))}</button></div>`;
   return `<details class="field geo-mk" open><summary>${esc(t('geo.title'))}</summary>
     <div class="geo-top"><img class="geo-prev" src="${geoUrl(s.geo)}" alt="" width="64" height="64"><div><strong>${esc(geoTitle(s.geo))}</strong><small>${esc(t('geo.help2'))}</small></div></div>
+    <details class="geo-auto" ${geoText ? 'open' : ''}><summary>${esc(t('geo.auto'))}</summary>${reader}</details>
+    ${geoRecentRow(s.geo)}
     ${rows}
     <label class="field"><span>${esc(t('icon.size'))} <output>${s.iconSize || 42}px</output></span><input type="range" id="f-isize" min="16" max="80" step="2" value="${s.iconSize || 42}"></label></details>`;
 }
+function geoRecentRow(cur) {
+  const list = geoRecent().filter(x => x !== cur);
+  return list.length ? `<div class="field"><span>${esc(t('geo.recent'))}</span><div class="geo-tiles recent">${list.map(x => `<button type="button" class="geo-tile sm" data-grecent="${esc(x)}" title="${esc(geoTitle(x))}"><img src="${geoUrl(x)}" alt="" width="34" height="34"></button>`).join('')}</div></div>` : '';
+}
 function geoSet(fn) {
-  insUpdate(r => { const g = geoParse(r.style.geo || GEO_DEFAULT); fn(g); r.style.geo = geoSpec(geoFix(g)); delete r.style.icon; if (!r.style.iconSize) r.style.iconSize = 42; });
+  let spec = '';
+  insUpdate(r => { const g = geoParse(r.style.geo || GEO_DEFAULT); fn(g); r.style.geo = spec = geoSpec(geoFix(g)); delete r.style.icon; if (!r.style.iconSize) r.style.iconSize = 42; });
+  if (spec && selectedId) geoRemember(selectedId, spec);
   renderInspector();
+}
+function geoApplyRead(text) {
+  const res = geoRead(text);
+  if (!res.conf && !geoParse(res.spec).a) { toast(t('geo.readNone'), 'error'); return; }
+  if (res.date) geoDate = res.date;
+  if (res.link) geoLink = res.link;
+  geoQ = ''; geoCat = { h: '', d: '' };
+  geoSet(g => Object.assign(g, geoParse(res.spec)));
+  toast(t('geo.readOk', { s: geoTitle(res.spec) }));
 }
 $('#inspector').addEventListener('change', e => {
   const id = e.target.id;
-  if (id === 'f-gk') geoSet(g => { g.k = e.target.value; g.a = ''; g.b = ''; });
-  else if (id === 'f-ga') geoSet(g => { g.a = e.target.value; });
-  else if (id === 'f-gb') geoSet(g => { g.b = e.target.value; });
+  if (id === 'f-gb') geoSet(g => { g.b = e.target.value; });
   else if (id === 'f-gdate') geoDate = e.target.value;
   else if (id === 'f-glink') geoLink = e.target.value.trim();
   else if (id === 'f-gfrom') geoFrom = e.target.checked;
 });
-$('#inspector').addEventListener('input', e => { if (e.target.id === 'f-glink') geoLink = e.target.value.trim(); });
+$('#inspector').addEventListener('input', e => {
+  if (e.target.id === 'f-glink') geoLink = e.target.value.trim();
+  if (e.target.id === 'f-gtext') geoText = e.target.value;
+  if (e.target.id === 'f-gq') {   // search without redrawing the panel, so typing isn't interrupted
+    geoQ = e.target.value.trim();
+    const r = selectedId && feats.get(selectedId)?._pw; if (!r || !r.style.geo) return;
+    const g = geoFix(geoParse(r.style.geo)), grid = $('#geo-grid'), cats = $('.geo-cats');
+    if (grid) grid.innerHTML = geoTiles(g);
+    if (cats) cats.hidden = !!geoQ;
+  }
+});
+$('#inspector').addEventListener('keydown', e => { if (e.target.id === 'f-gtext' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); geoApplyRead(geoText); } });
 $('#inspector').addEventListener('click', e => {
-  const sb = e.target.closest('[data-gside]'), ab = e.target.closest('[data-gage]'), act = e.target.closest('[data-geo]');
+  const q = sel => e.target.closest(sel);
+  const sb = q('[data-gside]'), ab = q('[data-gage]'), act = q('[data-geo]'), pick = q('[data-gpick]'), kb = q('[data-gk]'), wb = q('[data-gw]'), cb = q('[data-gcat]'), rb = q('[data-grecent]');
+  if (kb) { geoQ = ''; geoSet(g => { if (g.k !== kb.dataset.gk) { g.k = kb.dataset.gk; g.a = ''; g.b = ''; } }); return; }
+  if (pick) { geoSet(g => { g.a = pick.dataset.gpick; }); return; }
+  if (wb) { geoSet(g => { g.b = wb.dataset.gw; }); return; }
+  if (cb) { const r = feats.get(selectedId)?._pw; const g = r && geoParse(r.style.geo); if (g) geoCat[g.k] = cb.dataset.gcat; geoQ = ''; renderInspector(); return; }
+  if (rb) { geoSet(g => Object.assign(g, geoParse(rb.dataset.grecent))); return; }
   if (sb) { geoSet(g => { const keep = g.k === 'h' ? geoTargets(sb.dataset.gside).includes(g.a) : true; g.s = sb.dataset.gside; if (!keep) g.a = ''; }); return; }
   if (ab) { geoSet(g => { g.o = ab.dataset.gage; }); return; }
   if (!act) return;
   const a = act.dataset.geo;
   if (a === 'make') { geoDate = ''; geoLink = ''; geoSet(() => {}); }
+  else if (a === 'read') geoApplyRead(geoText || ($('#f-gtext') || {}).value || '');
+  else if (a === 'readdesc') { const r = feats.get(selectedId)?._pw; if (r) geoApplyRead((r.name || '') + '\n' + (r.desc || '')); }
   else if (a === 'remove') { insUpdate(r => { delete r.style.geo; }); renderInspector(); }
   else if (a === 'fill') {
     const dl = t('geo.d.date', { d: '' }).trim(), vl = t('geo.d.video', { u: '' }).trim();
@@ -10665,6 +10783,420 @@ $('#inspector').addEventListener('click', e => {
   }
 });
 function fmtGeoDate(d) { try { return new Date(d + 'T12:00:00').toLocaleDateString(langInfo().locale, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } }
+
+/* =========================================================================
+   Geolocation icons from text
+   geoRead(text) reads a post or description (English, Ukrainian or Russian) and works out what the
+   footage shows: event, side, target or object, weapon, interceptor, age, plus the date and video link.
+   Used by the "Read from text" box on a point and by Auto-assign for a whole layer.
+   ========================================================================= */
+const GEO_TR = { а: 'a', б: 'b', в: 'v', г: 'g', ґ: 'g', д: 'd', е: 'e', є: 'ye', ё: 'e', ж: 'zh', з: 'z', и: 'i', і: 'i', ї: 'yi', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o',
+  п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya', '’': '', "'": '', 'ʼ': '' };
+const geoLat = s => String(s || '').toLowerCase().replace(/[а-яёіїєґ’'ʼ]/g, ch => GEO_TR[ch] ?? ch);
+// A name as a pattern that tolerates hyphens, spaces and slashes between its parts ("T-72B3", "т72б3", "T 72 B3").
+const geoPat = s => { const c = geoLat(s).replace(/[^a-z0-9]/g, ''); return c ? '(?<![a-z0-9])' + c.split('').map(x => x).join('[\\s\\-–_./]?') + '(?![a-z0-9])' : null; };
+const geoRx = (list) => new RegExp(list.join('|'));
+
+// Extra names people use (Latin or transliterated Ukrainian/Russian) → catalogue entry.
+const GEO_ALIAS = {
+  'T-72B3': ['t-72b3'], 'T-72B3M': ['t-72b3m'], 'T-90M': ['t-90m', 'proryv'], 'T-80BVM': ['t-80bvm'], 'T-62M': ['t-62', 't-62m'], 'T-64BV': ['t-64'], 'T-72': ['t-72'], 'T-80BV': ['t-80'],
+  'BMP-1': ['bmp-1'], 'BMP-2': ['bmp-2'], 'BMP-3': ['bmp-3'], 'BTR-82A': ['btr-82', 'btr-82a', 'btr-80'], 'BTR-80/82': ['btr-80', 'btr-82'], 'MT-LB': ['mt-lb', 'mtlb', 'motolyg'], 'MT-LB + ZU-23': ['zu-23'],
+  'Tigr': ['tigr', 'tiger'], 'UAZ-452': ['uaz', 'bukhank'], 'Ural-4320': ['ural'], 'KamAZ': ['kamaz'], 'Buggy / ATV': ['buggy', 'atv', 'quad bike', 'kvadrots', 'motorcycle', 'motots', 'bagi', 'baggi'],
+  '2S1 Gvozdika': ['2s1', 'gvozdik'], '2S19 Msta-S': ['2s19', 'msta'], 'D-30': ['d-30'], 'BM-21 Grad': ['bm-21', 'grad'], 'TOS-1A': ['tos-1', 'solntsepek', 'tosochk'], 'Tor-M2': ['tor-m', 'tor m2'], 'Pantsir-S1': ['pantsir', 'pantsyr'],
+  'Leopard 1A5': ['leopard 1', 'leopard-1'], 'Leopard 2A4': ['leopard 2a4', 'leopard'], 'Leopard 2A6': ['leopard 2a6', '2a6'], 'M1A1 Abrams': ['abrams'], 'Challenger 2': ['challenger', 'chelendzher'],
+  'M2A2 Bradley': ['bradley', 'bredli'], 'CV9040': ['cv90', 'cv9040'], 'Marder 1A3': ['marder'], 'M113': ['m113', 'm-113'], 'Stryker': ['stryker', 'straiker'], 'HMMWV': ['hmmwv', 'humvee', 'hummer', 'khamvi', 'khammer'],
+  'MaxxPro': ['maxxpro', 'maxpro', 'mrap', 'makspro'], 'Kozak-2': ['kozak'], 'KrAZ-6322': ['kraz'], 'M777': ['m777', 'm-777', 'tri tri'], 'PzH 2000': ['pzh 2000', 'pzh2000', 'pzh'], 'CAESAR': ['caesar', 'tsezar', 'sezar'],
+  'HIMARS': ['himars launcher'], 'Gepard': ['gepard'],
+  'Su-25SM': ['su-25'], 'Su-25': ['su-25'], 'Su-24M': ['su-24'], 'Su-34': ['su-34'], 'Su-30SM': ['su-30'], 'Su-35S': ['su-35'], 'Su-27': ['su-27'], 'MiG-31K': ['mig-31'], 'MiG-29': ['mig-29'],
+  'Tu-22M3': ['tu-22'], 'Tu-95MS': ['tu-95'], 'A-50': ['a-50'], 'F-16AM': ['f-16', 'f16'], 'Mirage 2000-5F': ['mirage', 'mirazh'],
+  'Ka-52': ['ka-52', 'alligator'], 'Mi-28N': ['mi-28'], 'Mi-24/35': ['mi-24', 'mi-35'], 'Mi-24': ['mi-24'], 'Mi-8AMTSh': ['mi-8', 'mi-17'], 'Mi-8/17': ['mi-8', 'mi-17'],
+  'Geran-2 (Shahed-136)': ['shahed', 'shakhed', 'geran-2', 'geran', 'gerань'], 'Geran-3 (jet)': ['geran-3', 'shahed-238', 'jet shahed', 'reaktivn'], 'Geran-5': ['geran-5'], 'Gerbera (decoy)': ['gerbera', 'decoy', 'imitator', 'parodiya'],
+  'Lancet': ['lancet', 'lantset'], 'Molniya-2': ['molniya', 'bliskavk'], 'Orlan-10': ['orlan'], 'ZALA 421-16E': ['zala'], 'FPV drone': ['fpv'], 'Fibre-optic FPV': ['fiber', 'fibre', 'optovolok'],
+  'Heavy bomber drone': ['baba yaga', 'baba-yaga', 'bomber drone', 'heavy drone'], 'Vampire (Baba Yaga)': ['vampire', 'vampir', 'baba yaga', 'baba-yaga'], 'Recon quad (Mavic)': ['mavic', 'mavik', 'matrice'],
+  'FP-1 / FP-2': ['fp-1', 'fp-2'], 'An-196 Liutyi': ['liutyi', 'lyutii', 'lyutyi', 'lutyi', 'an-196'], 'UJ-26 Bober': ['bober', 'beaver', 'uj-26'], 'Bayraktar TB2': ['bayraktar', 'bairaktar', 'tb2'],
+  'Kh-101': ['kh-101', 'x-101'], 'Kh-555 / Kh-55': ['kh-555', 'kh-55', 'x-555', 'x-55'], 'Kalibr': ['kalibr', 'caliber'], 'Iskander-K': ['iskander-k'], 'Iskander-M': ['iskander-m', 'iskander', '9m723'],
+  'KN-23': ['kn-23'], 'Kinzhal': ['kinzhal', 'kh-47'], 'Kh-22 / Kh-32': ['kh-22', 'kh-32', 'x-22'], 'Kh-59 / Kh-69': ['kh-59', 'kh-69', 'x-59', 'x-69'], 'Oniks': ['oniks', 'onyx', 'p-800'],
+  'S-300 / S-400 missile': ['48n6', 's-300 missile', 's-400 missile'], 'Guided bomb (KAB)': ['kab', 'umpk', 'fab-', 'aviabomb', 'glide bomb', 'kerovan', 'upravlyaem'],
+  'Storm Shadow / SCALP': ['storm shadow', 'scalp'], 'ATACMS': ['atacms'], 'Neptune': ['neptune', 'neptun'], 'FP-5 Flamingo': ['flamingo', 'fp-5'], 'GMLRS (HIMARS)': ['gmlrs'],
+  'Palianytsia / Peklo': ['palianytsia', 'palyanits', 'palyanyts', 'peklo'], 'Guided bomb (JDAM / AASM)': ['jdam', 'aasm', 'hammer bomb', 'gbu-'],
+  'Dug-out': ['dugout', 'dug-out', 'blindazh', 'bunker', 'ukrittya', 'ukrytie', 'ukritie', 'shelter', 'position', 'pozitsi', 'pozytsi', 'opornik', 'strongpoint', 'stronghold', 'firing point', 'vognev', 'ognev'],
+  'Trench': ['trench', 'okop', 'transhe', 'transhe'], 'House': ['house', 'budin', 'budyn', 'dom ', 'doma', 'domu', 'building', 'barn', 'garage', 'sarai', 'khata', 'priv'],
+  'Apartment block': ['apartment', 'block of flats', 'bagatopoverkh', 'bagatokvartirn', 'mnogoetazh', 'mnogokvartirn', 'panelk', 'khrushch', 'residential'], 'High-rise': ['high-rise', 'highrise', 'tower block', 'skyscraper', 'visotk', 'vysotk'],
+  'Comms tower': ['antenna', 'antena', 'comms tower', 'repeater', 'retranslyator', 'retranslyat', 'vezha', 'vyshka', 'mast', 'starlink', 'radar'], 'EW / jammer': ['jammer', 'electronic warfare', ' ew ', '(ew)', 'ew system', 'reb', 'rep ', 'glushil', 'pole-21', 'zhitel', 'borisoglebsk'],
+  'Locomotive / train': ['locomotive', 'lokomotiv', 'train', 'potyag', 'poezd', 'teplovoz', 'eshelon', 'wagon', 'vagon', 'freight'], 'Railway bridge': ['railway bridge', 'rail bridge', 'zaliznichn\\w* mist', 'zheleznodorozhn\\w* most'],
+  'Road bridge': ['bridge', 'mist', 'most ', 'mostu', 'mosta', 'pontoon', 'ponton', 'pereprav', 'crossing'], 'Dam': [' dam', 'dam ', 'greblya', 'grebl', 'plotin', 'damb', 'hydroelectric', 'ges', 'hpp'],
+  'Highway': ['highway', 'motorway', 'road', 'trasa', 'trassa', 'avtomagistral', 'doroga', 'logistic'], 'Nuclear power plant': ['nuclear', 'npp', 'aes', 'zaporizhzhia npp', 'atomn'],
+  'Power plant': ['power plant', 'power station', 'tes', 'tets', 'tpp', 'chp', 'thermal', 'elektrostants', 'generation'], 'Power line pylon': ['pylon', 'power line', 'lep', 'transmission line', 'opora'],
+  'Substation': ['substation', 'pidstants', 'podstants', 'transformer', 'transformator'], 'Oil refinery': ['refinery', 'npz', 'neftepererab', 'naftopererob', 'oil processing'],
+  'Fuel depot': ['oil depot', 'fuel depot', 'naftobaz', 'neftebaz', 'fuel storage', 'gsm', 'pmm', 'fuel tank', 'oil terminal', 'tank farm'], 'Ammunition depot': ['ammo depot', 'ammunition depot', 'ammunition', 'ammo', 'bk', 'sklad', 'arsenal', 'warehouse', 'depot', 'boepripas', 'boyeprypas'],
+  'Factory': ['factory', 'plant', 'zavod', 'pidpriyemstv', 'predpriyat', 'workshop', 'production', 'vyrobnits', 'proizvodstv'], 'Civilians': ['civilians', 'civilian', 'tsivil', 'mirn', 'pedestrian', 'people', 'lyudi', 'woman', 'zhinka', 'zhenshchin', 'child', 'ditin', 'rebenok', 'pensioner'],
+  'Civilian car': ['civilian car', 'car', 'avto', 'avtomobil', 'legkov', 'sedan', 'mashin'], 'Bus': ['bus', 'avtobus', 'marshrutk', 'minibus', 'evacuation vehicle', 'evakuatsiin'],
+  'Soldier': ['soldier', 'infantry', 'personnel', 'troops', 'infantryman', 'stormtrooper', 'assault group', 'pikhot', 'pekhot', 'soldat', 'boyets', 'boits', 'okupant', 'shturmovik', 'shturmov', 'manpower', 'zhiva sila', 'zhivaya sila', 'osobov', 'lichn', 'militant', 'occupier', 'fighter jet'.slice(0, 0) || 'soldiers'],
+};
+// Generic words → a default model for each side.
+const GEO_GENERIC = [
+  [['tank', 'tanka', 'tanku', 'tankom'], { ru: 'T-72B3', ua: 'T-64BV' }],
+  [['ifv', 'bmp', 'infantry fighting vehicle', 'bronetekhn', 'armored vehicle', 'armoured vehicle', 'bbm', 'apc', 'btr', 'bronemashin', 'bronevik'], { ru: 'BMP-2', ua: 'BMP-2' }],
+  [['truck', 'vantazhivk', 'gruzovik', 'gruzovoi'], { ru: 'Ural-4320', ua: 'KrAZ-6322' }],
+  [['pickup', 'pikap', 'jeep', 'dzhip', 'van', 'furgon', 'light vehicle', 'vehicle', 'avtomobil', 'mashin', 'avto'], { ru: 'UAZ-452', ua: 'HMMWV' }],
+  [['howitzer', 'gaubits', 'gaubyts', 'artillery piece', 'cannon', 'garmat', 'pushk', 'gun position', 'artilleriisk', 'artilerijsk', 'artillery'], { ru: 'D-30', ua: 'M777' }],
+  [['self-propelled', 'sau', 'spg'], { ru: '2S19 Msta-S', ua: 'PzH 2000' }],
+  [['mlrs', 'rszv', 'rszo', 'rocket launcher', 'mrls'], { ru: 'BM-21 Grad', ua: 'BM-21 Grad' }],
+  [['air defence', 'air defense', 'sam system', 'zrk', 'ppo', 'pvo', 'air-defence'], { ru: 'Tor-M2', ua: 'Gepard' }],
+  [['helicopter', 'gelikopter', 'vertolot', 'vertolet'], { ru: 'Ka-52', ua: 'Mi-8/17' }],
+  [['aircraft', 'jet', 'plane', 'litak', 'samolet', 'samolot'], { ru: 'Su-34', ua: 'Su-25' }],
+  [['drone', 'dron', 'bpla', 'bpak', 'uav'], { ru: 'Orlan-10', ua: 'FP-1 / FP-2' }],
+  [['missile', 'raket', 'cruise missile', 'krylat'], { ru: 'Kh-101', ua: 'Storm Shadow / SCALP' }],
+  [['ballistic', 'balistich', 'ballistich'], { ru: 'Iskander-M', ua: 'ATACMS' }],
+];
+const GEO_KW = {
+  flag: ['flag', 'prapor', 'stiag', 'styag', 'znamya', 'znamen', 'banner'],
+  flagDrone: ['drone', 'dron', 'bpla', 'dropped', 'skinul', 'skinut', 'sbros', 'skid'],
+  flagInfil: ['infiltrat', 'drg', 'sabotage', 'diversi', 'reconnaissance group', 'rozvidgrup', 'razvedgrup', 'sneak', 'infil', 'prosoch', 'prosach', 'proniknov', 'pronik'],
+  flagRaised: ['raised', 'hoisted', 'pole', 'flagpole', 'roof', 'building', 'budivl', 'zdani', 'kryshe', 'kryshi', 'dakh', 'vivisil', 'vyvesil', 'vyvesil', 'vivishu', 'na shpil', 'vstanov', 'ustanov', 'vodruz', 'pidnyal', 'podnyal', 'flagshtok', 'drevk', 'admin'],
+  down: ['shot down', 'shoot down', 'downed', 'intercept', 'zbito', 'zbiv', 'zbyt', 'zbili', 'sbit', 'sbil', 'perekhop', 'perekhvach', 'perekhvat', 'neutralis', 'neutraliz', 'neitraliz', 'zneshkodzh', 'ppo sprats', 'ppo rabota', 'air defence', 'air defense', 'destroyed in the air', 'v povitri', 'v vozdukhe'],
+  evac: ['evacuat', 'evakuats', 'evakuyu', 'evakuir', 'white angels', 'bili angeli', 'bilyi angel'],
+  strike: ['strike', 'struck', 'hit', 'hits', 'destroy', 'destruction', 'attack', 'explo', 'blown', 'burn', 'fire', 'hitting', 'eliminat', 'neutralis', 'znishch', 'unichtozh', 'urazh', 'porazh', 'udar', 'vlucha', 'popada', 'pidrib', 'podorv', 'atak', 'likvid', 'spalen', 'sozhzh', 'goriт', 'gori', 'vibukh', 'vzryv', 'pryl', 'prilet', 'prilit'],
+  civ: ['civilian', 'tsivil', 'mirn', 'war crime', 'voienn\\w* zlochin', 'voennoe prestuplen', 'pedestrian', 'evacuat', 'evakuats', 'children', 'ditei', 'detei', 'humanitarian', 'gumanitar', 'volunteer', 'volonter', 'ambulance', 'shvidk', 'skor'],
+  old: ['old footage', 'older footage', 'archive', 'archival', 'arkhiv', 'from last year', 'stare video', 'staroe video', 'earlier footage', 'previously', 'ranishe', 'ranee'],
+  w: {
+    fiber: ['fiber', 'fibre', 'optovolok', 'opto-fiber', 'on optic', 'kvn', 'knyaz vandal'],
+    drop: ['drop', 'dropped', 'bomber', 'baba yaga', 'baba-yaga', 'vampire', 'vampir', 'skid', 'skidan', 'sbros', 'sbrosh', 'grenade', 'granat', 'heavy drone', 'hexacopter', 'gekso', 'bombard'],
+    loiter: ['lancet', 'lantset', 'loitering', 'kub-bla', 'warmate', 'barazhuyuch', 'barrazhiruyush'],
+    midrange: ['molniya', 'bliskavk', 'fp-2', 'mid-range', 'middle strike', 'srednei dalnost', 'serednoi dalnost', 'rubaka'],
+    longrange: ['shahed', 'shakhed', 'geran', 'long-range drone', 'long range drone', 'liutyi', 'lyutii', 'lyutyi', 'fp-1', 'bober', 'dalekobiin', 'dalnobo', 'deep strike', 'kamikaze drone'],
+    arty: ['artillery', 'artiler', 'shell', 'snaryad', 'howitzer', 'gaubits', 'mortar', 'minomet', 'mina', 'krasnopol', 'excalibur', 'cluster', 'kasetn', 'kassetn', '152mm', '155mm', '122mm', '120mm'],
+    mlrs: ['himars', 'khaimars', 'mlrs', 'rszv', 'rszo', 'grad', 'uragan', 'smerch', 'tornado', 'rocket artillery', 'm270', 'gmlrs', 'vampire rocket'],
+    air: ['kab', 'glide bomb', 'aviabomb', 'fab-', 'umpk', 'jdam', 'aasm', 'gbu', 'airstrike', 'air strike', 'aviaudar', 'aviatsiin', 'aviatsionn', 'bomb'],
+    missile: ['missile', 'raket', 'iskander', 'atacms', 'storm shadow', 'scalp', 'kalibr', 'kinzhal', 'kh-101', 'neptune', 'neptun', 'flamingo', 'ballistic', 'balistich', 'tochka'],
+    atgm: ['atgm', 'ptur', 'ptrk', 'javelin', 'dzhavelin', 'stugna', 'kornet', 'nlaw', 'tow ', 'konkurs', 'metis', 'anti-tank missile', 'protitankov', 'protivotank'],
+    fpv: ['fpv', 'kamikaze', 'drone', 'dron', 'bpla', 'uav', 'strike drone', 'udarn'],
+  },
+  intercept: [['patriot', 'sam:Patriot'], ['nasams', 'sam:NASAMS'], ['iris-t', 'sam:IRIS-T'], ['iris t', 'sam:IRIS-T'], ['samp/t', 'sam:SAMP/T'], ['samp-t', 'sam:SAMP/T'], ['s-400', 'sam:S-400'],
+    ['s-300', 'sam:S-300'], ['buk', 'sam:Buk'], ['pantsir', 'sam:Pantsir'], ['pantsyr', 'sam:Pantsir'], ['tor-m', 'sam:Tor'], ['gepard', 'gun'], ['anti-aircraft gun', 'gun'], ['zenitn', 'gun'], ['skynex', 'gun'],
+    ['mobile fire group', 'mfg'], ['mobiln\\w* vognev', 'mfg'], ['mobiln\\w* ognev', 'mfg'], ['machine gun', 'mfg'], ['kulemet', 'mfg'], ['pulemet', 'mfg'], ['small arms', 'mfg'],
+    ['interceptor drone', 'drone'], ['perekhoplyuvach', 'drone'], ['dron-perekhop', 'drone'], ['perekhvatchik', 'drone'], ['sting', 'drone'], ['wild hornets', 'drone'],
+    ['f-16', 'fighter'], ['mig-29', 'fighter'], ['su-27', 'fighter'], ['su-35', 'fighter'], ['su-30', 'fighter'], ['mirage', 'fighter'], ['fighter', 'fighter'], ['vinishchuvach', 'fighter'], ['istrebitel', 'fighter'], ['aviats', 'fighter'],
+    ['helicopter', 'heli'], ['gelikopter', 'heli'], ['vertolot', 'heli'], ['vertolet', 'heli'], ['electronic warfare', 'ew'], ['reb', 'ew'], ['rep ', 'ew'], [' ew', 'ew'], ['jamm', 'ew'],
+    ['manpads', 'manpads'], ['pzrk', 'manpads'], ['igla', 'manpads'], ['stinger', 'manpads'], ['piorun', 'manpads'], ['verba', 'manpads']],
+  sideRu: ['russian', 'russia', 'rossiisk', 'rosiisk', 'rosiyan', 'rossiyan', 'rusn', 'rashist', 'okupant', 'okkupant', 'occupier', 'orc', 'kats', 'vorozh', 'zs rf', 'vs rf', 'rf ', 'moskal', 'kadyrov', 'akhmat', 'wagner', 'vagner', 'enemy'],
+  sideUa: ['ukrainian', 'ukraine', 'ukrainsk', 'vsu', 'zsu', 'afu', 'uaf', 'kievsk', 'kyivsk', 'banderov', 'natsist', 'boevik', 'neonats', 'vrazhesk', 'protivnik', 'formirovan'],
+  byUa: ['by ukrain', 'ukrainian drone', 'ukrainian fpv', 'ukrainian forces', 'ukrainian brigade', 'ukrainian unit', 'ukrainian pilot', 'ukrainian operator', 'ukrainian artillery', 'zsu', 'sbs', 'madyar', 'magyar', 'ptakhi madyar', 'brigade', 'brigada', 'brygad', 'nashi', 'nashymy', 'nashimi', 'voyin', 'voin', 'operatori', 'operatory', 'presidential brigade', 'azov', 'kraken', 'gur', 'sbu', 'nacgvard', 'natsgvard', 'national guard', 'tro', 'tro '],
+  byRu: ['by russian', 'russian drone', 'russian fpv', 'russian forces', 'russian unit', 'russian army', 'rubikon', 'minoborony', 'mo rf', 'russian mod', 'nashi voennye', 'vs rf', 'zapad', 'tsentr', 'vostok', 'yug', 'vdv', 'sever', 'gruppirovk', 'pidrozdil zs rf'],
+};
+const GEO_RX = {};
+const geoKwRx = (list) => new RegExp(list.map(w => (/^[a-z0-9]/.test(w) ? '(?<![a-z])' : '') + (w.includes('\\') ? w : w.replace(/[.*+?^${}()|[\]]/g, m => m === '|' ? '|' : '\\' + m))).join('|'));
+function geoRxs() {
+  if (GEO_RX.ready) return GEO_RX;
+  ['flag', 'flagDrone', 'flagInfil', 'flagRaised', 'down', 'evac', 'strike', 'civ', 'old', 'sideRu', 'sideUa', 'byUa', 'byRu'].forEach(k => { GEO_RX[k] = geoKwRx(GEO_KW[k].map(w => geoLat(w))); });
+  GEO_RX.w = Object.entries(GEO_KW.w).map(([k, ws]) => [k, geoKwRx(ws.map(geoLat))]);
+  GEO_RX.icpt = GEO_KW.intercept.map(([w, v]) => [geoKwRx([geoLat(w)]), v]);
+  // Every catalogue name with its aliases, longest first so "T-72B3M" wins over "T-72B3" over "T-72".
+  const names = new Set([...geoTargets('ru'), ...geoTargets('ua'), ...geoTargets('civ'), ...geoObjects('ru'), ...geoObjects('ua')]);
+  const list = [];
+  names.forEach(n => {
+    const al = new Set([n, ...(GEO_ALIAS[n] || [])]);
+    n.split(/\s*\/\s*|\s*\(|\)/).forEach(p => { if (p && p.length > 2 && /\d/.test(p)) al.add(p); });
+    al.forEach(a => {
+      const pat = /[a-z]/i.test(a) && /\d/.test(a) ? geoPat(a) : geoKwRx([geoLat(a)]).source;
+      if (pat) list.push({ n, rx: new RegExp(pat, 'g'), len: geoLat(a).replace(/[^a-z0-9]/g, '').length + (/\d/.test(a) ? 6 : 0) });
+    });
+  });
+  GEO_RX.names = list;
+  GEO_RX.generic = GEO_GENERIC.map(([ws, m]) => ({ rx: new RegExp('(?<![a-z])(' + ws.map(w => geoLat(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g'), m }));
+  GEO_RX.ready = true;
+  return GEO_RX;
+}
+const GEO_MONTHS = [['jan', 'sichn', 'yanvar', 'styczn'], ['feb', 'lyutog', 'fevral', 'luteg'], ['mar', 'berez', 'mart'], ['apr', 'kvitn', 'aprel', 'kwietn'], ['may', 'travn', 'maya', 'maj'],
+  ['jun', 'chervn', 'iyun', 'czerw'], ['jul', 'lipn', 'iyul'], ['aug', 'serpn', 'avgust', 'sierp'], ['sep', 'veresn', 'sentyabr', 'wrzes'], ['oct', 'zhovtn', 'oktyabr', 'pazdz'], ['nov', 'listopad', 'noyabr'], ['dec', 'grudn', 'dekabr']];
+function geoFindDate(raw, lat) {
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  const ok = (y, m, d) => { if (y < 100) y += 2000; if (m < 1 || m > 12 || d < 1 || d > 31 || y < 2014 || y > now.getFullYear() + 1) return ''; return `${y}-${pad(m)}-${pad(d)}`; };
+  let m = raw.match(/\b(20\d\d)-(\d{1,2})-(\d{1,2})\b/); if (m) return ok(+m[1], +m[2], +m[3]);
+  m = raw.match(/\b(\d{1,2})\.(\d{1,2})\.(\d{2,4})\b/); if (m) return ok(+m[3], +m[2], +m[1]);
+  m = raw.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/);
+  if (m) { const a = +m[1], b = +m[2]; return a > 12 ? ok(+m[3], b, a) : ok(+m[3], a, b); }    // US style unless the first number can't be a month
+  const mon = GEO_MONTHS.map(w => w.join('|')).join('|');
+  const yearOf = (mm, dd) => { let y = now.getFullYear(); if (new Date(y, mm - 1, dd) > now) y--; return y; };
+  m = lat.match(new RegExp('(?<![0-9])(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?(' + mon + ')[a-z]*\\.?,?(?:\\s+(20\\d\\d))?'));
+  if (m) { const mm = GEO_MONTHS.findIndex(w => w.some(x => m[2].startsWith(x))) + 1; return ok(m[3] ? +m[3] : yearOf(mm, +m[1]), mm, +m[1]); }
+  m = lat.match(new RegExp('(?<![a-z])(' + mon + ')[a-z]*\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?![0-9])(?:,?\\s+(20\\d\\d))?'));
+  if (m) { const mm = GEO_MONTHS.findIndex(w => w.some(x => m[1].startsWith(x))) + 1; return ok(m[3] ? +m[3] : yearOf(mm, +m[2]), mm, +m[2]); }
+  return '';
+}
+
+function geoRead(text) {
+  const raw = String(text || ''), lat = ' ' + geoLat(raw).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const R = geoRxs(), has = k => R[k].test(lat);
+  const out = { spec: '', date: geoFindDate(raw, geoLat(raw)), link: (raw.match(/https?:\/\/[^\s<>"')\]]+/) || [''])[0], conf: 0, parts: [] };
+  // where each thing is mentioned
+  const hits = [];
+  R.names.forEach(({ n, rx, len }) => { rx.lastIndex = 0; let m; while ((m = rx.exec(lat))) { hits.push({ n, i: m.index, len }); if (!m[0].length) rx.lastIndex++; } });
+  const gens = [];
+  R.generic.forEach(({ rx, m: map }) => { rx.lastIndex = 0; let m; while ((m = rx.exec(lat))) gens.push({ map, i: m.index, len: 3 }); });
+  // event
+  let k = 'h';
+  if (has('flag')) k = 'f';
+  else if (has('down')) k = 'd';
+  else if (has('evac') && !has('strike')) k = 'e';
+  // side: what's next to the target, then who did it, then the language of the post
+  const near = (i, rxs) => { const win = lat.slice(Math.max(0, i - 45), i + 18); return rxs.test(win); };
+  const lang = /[іїєґ]/i.test(raw) ? 'uk' : /[ыэъё]/i.test(raw) ? 'ru' : 'en';
+  const sideFor = i => {
+    if (i != null) { const ru = near(i, R.sideRu), ua = near(i, R.sideUa); if (ru && !ua) return 'ru'; if (ua && !ru) return 'ua'; }
+    const byUa = R.byUa.test(lat), byRu = R.byRu.test(lat);
+    if (byUa && !byRu) return 'ru'; if (byRu && !byUa) return 'ua';
+    const ru = (lat.match(new RegExp(R.sideRu.source, 'g')) || []).length, ua = (lat.match(new RegExp(R.sideUa.source, 'g')) || []).length;
+    if (ru > ua) return 'ru'; if (ua > ru) return 'ua';
+    return lang === 'ru' ? 'ua' : 'ru';
+  };
+  const owner = n => { const r = geoTargets('ru').includes(n) || geoObjects('ru').includes(n), u = geoTargets('ua').includes(n) || geoObjects('ua').includes(n); return r && !u ? 'ru' : u && !r ? 'ua' : null; };
+  // the target or object: named models first (longest name, not used as the weapon), then generic words
+  const strikeRx = /(?:on|hit|hits|struck|destroy|destroyed|eliminat|znishch|unichtozh|urazh|porazh|po |na |against)\W{0,3}(?:\w+\W+){0,3}$/;
+  const weaponCtx = i => /^\W{0,3}(?:strike|attack|udar|ataka|launch|zalp)/.test(lat.slice(i, i + 40).replace(/^[a-z0-9\- /]+?(?=\s)/, '')) || /(?:by|from|with|using|vid|ot|z |iz )\W{0,2}(?:\w+\W+){0,1}$/.test(lat.slice(Math.max(0, i - 25), i));
+  const pool = k === 'd' ? n => geoObjects('ru').includes(n) || geoObjects('ua').includes(n) : n => geoTargets('ru').includes(n) || geoTargets('ua').includes(n) || geoTargets('civ').includes(n);
+  const weaponish = new Set(['FPV drone', 'Fibre-optic FPV', 'Heavy bomber drone', 'Vampire (Baba Yaga)', 'Lancet', 'Molniya-2', 'Geran-2 (Shahed-136)', 'An-196 Liutyi', 'FP-1 / FP-2', 'UJ-26 Bober', 'Guided bomb (KAB)', 'Guided bomb (JDAM / AASM)', 'Recon quad (Mavic)']);
+  const civType = new Set(['Civilians', 'Civilian car', 'Bus']);
+  const score = h => h.len + (strikeRx.test(lat.slice(Math.max(0, h.i - 40), h.i)) ? 8 : 0) - (weaponCtx(h.i) ? 12 : 0) - (k === 'h' && weaponish.has(h.n) ? 10 : 0) + (k === 'd' && weaponish.has(h.n) ? 4 : 0);
+  const cands = hits.filter(h => pool(h.n)).sort((a, b) => score(b) - score(a) || a.i - b.i);
+  let a = '', at = null, named = false;
+  if (cands.length && (k !== 'h' || score(cands[0]) > 0 || cands.length === 1 && !weaponish.has(cands[0].n))) { a = cands[0].n; at = cands[0].i; named = true; }
+  let s = sideFor(at);
+  if (a && owner(a)) s = owner(a);
+  if (!a && gens.length) {
+    const gpool = gens.filter(gn => k === 'd' ? GEO_GENERIC.findIndex(x => x[1] === gn.map) >= 8 : GEO_GENERIC.findIndex(x => x[1] === gn.map) < 10).sort((x, y) => (strikeRx.test(lat.slice(Math.max(0, y.i - 40), y.i)) ? 1 : 0) - (strikeRx.test(lat.slice(Math.max(0, x.i - 40), x.i)) ? 1 : 0) || x.i - y.i);
+    if (gpool.length) { at = gpool[0].i; s = sideFor(at); a = gpool[0].map[s] || gpool[0].map.ru; }
+  }
+  if (k === 'h' && (has('civ') && (!a || civType.has(a) || ['House', 'Apartment block', 'High-rise', 'Bus'].includes(a)))) { s = 'civ'; if (!a) a = 'Civilians'; }
+  if (k === 'e') s = has('civ') || !R.byUa.test(lat) && !R.byRu.test(lat) ? 'civ' : sideFor(null) === 'ru' ? 'ua' : 'ru';
+  if (k === 'f') { s = near(lat.search(R.flag), R.sideUa) && !near(lat.search(R.flag), R.sideRu) ? 'ua' : near(lat.search(R.flag), R.sideRu) && !near(lat.search(R.flag), R.sideUa) ? 'ru' : (R.byUa.test(lat) || lang === 'uk' ? 'ua' : 'ru'); }
+  // weapon / interceptor / flag type
+  let b = '';
+  if (k === 'h') {
+    for (const [w, rx] of R.w) if (rx.test(lat)) { b = w; break; }
+    if (!b) b = 'none';
+    if (a && b !== 'none' && GEO_KW.w[b] && weaponish.has(a) && (b === 'fpv' && /fpv/.test(geoLat(a)) || b === 'loiter' && a === 'Lancet' || b === 'longrange' && /geran|liutyi|fp-1|bober/i.test(a))) { a = ''; }
+    if (!a) { k = b !== 'none' || has('strike') ? (has('civ') ? 'h' : 's') : 'v'; if (k === 'h') { a = 'Civilians'; s = 'civ'; } }
+  }
+  if (k === 'f') a = R.flagDrone.test(lat) ? 'drone' : R.flagInfil.test(lat) ? 'infil' : R.flagRaised.test(lat) ? 'raised' : 'soldiers';
+  if (k === 'd') {
+    if (!a) { a = s === 'ua' ? 'FP-1 / FP-2' : 'Geran-2 (Shahed-136)'; }
+    const own = owner(a); if (own) s = own;
+    const icpt = R.icpt.find(([rx]) => rx.test(lat)); b = icpt ? icpt[1] : 'unk';
+    if (!GEO_INTERCEPT[GEO_OTHER[s]].includes(b)) b = b.startsWith('sam:') ? 'unk' : b;
+  }
+  const o = has('old') ? 'faded' : '';
+  const g = geoFix({ k, s, a, b, o });
+  out.spec = geoSpec(g);
+  // how sure: an explicit event word, a named target, a weapon each count
+  out.conf = (k === 'f' || k === 'd' || k === 'e' || has('strike') ? 1 : 0) + (named ? 1 : a ? .5 : 0) + (k === 'h' && b !== 'none' || k === 'd' && b !== 'unk' || k === 'f' ? 1 : 0);
+  if (k === 'v') out.conf = 0;
+  return out;
+}
+const geoSure = r => r.conf >= 2;
+
+/* =========================================================================
+   Auto-assign geolocation icons for a whole layer (layer menu)
+   Reads every point's name and description, suggests an icon for each, and lets you tick which ones
+   get it. One undo step for the lot.
+   ========================================================================= */
+const GA = { lid: null, sub: true, skip: true, rename: false, from: true, rows: [] };
+function gaRows() {
+  const l = getLayer(GA.lid); if (!l) return [];
+  const layers = GA.sub ? subtree(l) : [l], rows = [];
+  layers.forEach(x => x.group.getLayers().forEach(f => {
+    const r = f._pw; if (!r || r.kind !== 'marker') return;
+    if (GA.skip && (r.style.geo || r.style.icon)) return;
+    const res = geoRead((r.name || '') + '\n' + (r.desc || ''));
+    rows.push({ id: r.id, name: r.name || t('kind.untitled'), res, on: geoSure(res) && canEditFeature(r), edit: canEditFeature(r) });
+  }));
+  return rows;
+}
+function openGeoAuto(l) {
+  GA.lid = l.id; GA.rows = gaRows();
+  const pop = $('#pop');
+  pop.className = 'pop wide ga-pop'; pop.dataset.kind = 'geoauto';
+  gaRender();
+  pop.hidden = false;
+  pop.style.left = Math.max(12, (innerWidth - pop.offsetWidth) / 2) + 'px';
+  pop.style.top = Math.max(50, innerHeight * 0.08) + 'px';
+}
+function gaRender() {
+  const pop = $('#pop'), l = getLayer(GA.lid); if (!l) return;
+  const n = GA.rows.filter(x => x.on).length;
+  const row = x => {
+    const g = geoParse(x.res.spec), sure = geoSure(x.res), none = !x.res.conf;
+    const bits = [geoTitle(x.res.spec), x.res.date ? fmtGeoDate(x.res.date) : ''].filter(Boolean).join(' · ');
+    return `<label class="ga-row${x.on ? ' on' : ''}${x.edit ? '' : ' off'}"><input type="checkbox" data-ga-id="${esc(x.id)}" ${x.on ? 'checked' : ''} ${x.edit ? '' : 'disabled'}>
+      <img src="${geoUrl(x.res.spec)}" alt="" width="36" height="36" loading="lazy"><span class="ga-txt"><b>${esc(x.name)}</b><small>${esc(none ? t('geo.ba.unread') : bits)}</small></span>
+      <span class="ga-conf ${sure ? 'hi' : 'lo'}">${esc(t(none ? 'geo.ba.unreadShort' : sure ? 'geo.conf.hi' : 'geo.conf.lo'))}</span></label>`;
+  };
+  pop.innerHTML = `<h2>${esc(t('geo.ba.title'))}: ${esc(l.name)}</h2><p class="help">${esc(t('geo.ba.help'))}</p>
+    <div class="ga-opts">
+      <label class="check"><input type="checkbox" data-ga-opt="skip" ${GA.skip ? 'checked' : ''}> ${esc(t('geo.ba.skip'))}</label>
+      <label class="check"><input type="checkbox" data-ga-opt="sub" ${GA.sub ? 'checked' : ''}> ${esc(t('geo.ba.sub'))}</label>
+      <label class="check"><input type="checkbox" data-ga-opt="rename" ${GA.rename ? 'checked' : ''}> ${esc(t('geo.ba.rename'))}</label>
+      <label class="check"><input type="checkbox" data-ga-opt="from" ${GA.from ? 'checked' : ''}> ${esc(t('geo.ba.from'))}</label>
+    </div>
+    ${GA.rows.length ? `<div class="row ga-sel"><span>${esc(t('geo.ba.pick'))}</span><button type="button" class="link-btn" data-ga="all">${esc(t('geo.ba.all'))}</button><button type="button" class="link-btn" data-ga="sure">${esc(t('geo.ba.sure'))}</button><button type="button" class="link-btn" data-ga="none">${esc(t('geo.ba.noneSel'))}</button></div>
+    <div class="ga-list">${GA.rows.map(row).join('')}</div>` : `<p class="help">${esc(t('geo.ba.empty'))}</p>`}
+    <div class="row ga-foot"><button type="button" class="btn primary" data-ga="apply" ${n ? '' : 'disabled'}>${esc(t('geo.ba.apply', { n: nf(n, 0) }))}</button><button type="button" class="btn ghost" data-ga="close">${esc(t('base.close'))}</button></div>`;
+}
+$('#pop').addEventListener('change', e => {
+  if ($('#pop').dataset.kind !== 'geoauto') return;
+  const id = e.target.dataset.gaId, opt = e.target.dataset.gaOpt;
+  if (id) { const x = GA.rows.find(r => r.id === id); if (x) x.on = e.target.checked; gaRender(); }
+  if (opt) { GA[opt] = e.target.checked; if (opt === 'skip' || opt === 'sub') GA.rows = gaRows(); gaRender(); }
+});
+$('#pop').addEventListener('click', e => {
+  if ($('#pop').dataset.kind !== 'geoauto') return;
+  const a = e.target.closest('[data-ga]')?.dataset.ga; if (!a) return;
+  if (a === 'close') { closePop(); return; }
+  if (a === 'all' || a === 'none' || a === 'sure') { GA.rows.forEach(x => { x.on = x.edit && (a === 'all' || a === 'sure' && geoSure(x.res)); }); gaRender(); return; }
+  if (a === 'apply') {
+    let n = 0;
+    GA.rows.forEach(x => {
+      if (!x.on) return;
+      const f = feats.get(x.id); if (!f || !canEditFeature(f._pw)) return;
+      const r = f._pw;
+      r.style.geo = x.res.spec; delete r.style.icon; if (!r.style.iconSize) r.style.iconSize = 42;
+      if (GA.rename) r.name = geoTitle(x.res.spec);
+      if (GA.from && x.res.date) r.from = x.res.date;
+      applyStyle(f); n++;
+    });
+    closePop();
+    if (!n) return;
+    commit(); refreshList(); renderInspector(); if (typeof applyTimeFilter === 'function') applyTimeFilter();
+    toast(t('geo.ba.done', { n: nf(n, 0) }), '', { label: t('toast.undo'), fn: undo });
+  }
+});
+
+/* =========================================================================
+   Point highlights
+   A glowing ring around a point and an optional plain arrow pointing at it, to show people which
+   geolocation to look at. Kept on the point as style.hl = "colour|ring radius|arrow from (deg, -1 = none)|arrow length|thickness".
+   Set on one point in its panel, or on many at once from the selection bar. Looks can be saved for reuse.
+   ========================================================================= */
+const HL_COLORS = ['#2f5bea', '#1a237e', '#a52714', '#e53935', '#ffd600', '#ff6d00', '#00c853', '#ffffff', '#111111'];
+const HL_DEFAULT = '#2f5bea|24|90|56|3';
+function hlParse(spec) {
+  const p = String(spec || HL_DEFAULT).split('|'), d = HL_DEFAULT.split('|');
+  const num = (i, lo, hi) => { const v = parseFloat(p[i]); return Number.isFinite(v) ? clamp(v, lo, hi) : +d[i]; };
+  return { c: /^#[0-9a-f]{6}$/i.test(p[0]) ? p[0] : d[0], r: num(1, 6, 140), a: p[2] === '-1' ? -1 : num(2, 0, 359), len: num(3, 8, 200), w: num(4, 1, 12) };
+}
+const hlSpec = h => [h.c, Math.round(h.r), h.a < 0 ? -1 : Math.round(h.a), Math.round(h.len), +h.w.toFixed(1)].join('|');
+// The ring and arrow, drawn behind the marker, centred on (cx, cy) inside the marker's icon box.
+function hlHtml(spec, cx, cy, k = 1) {
+  const h = hlParse(spec), r = h.r * k, w = h.w * k, len = h.len * k;
+  const tip = r + w * 3.6 + 3, S = Math.ceil(tip + (h.a < 0 ? 0 : len) + w * 3 + 6);
+  let g = `<circle r="${f2(r)}" fill="${h.c}" fill-opacity=".2" stroke="${h.c}" stroke-width="${f2(w)}"/>`
+    + `<circle r="${f2(r + w * 1.8)}" fill="none" stroke="${h.c}" stroke-opacity=".5" stroke-width="${f2(w * .9)}"/>`
+    + `<circle r="${f2(r + w * 3.3)}" fill="none" stroke="${h.c}" stroke-opacity=".22" stroke-width="${f2(w * .8)}"/>`;
+  if (h.a >= 0) {
+    const sw = Math.max(4, w * 2.3), hl = Math.min(len * .55, sw * 2.4), hw = sw * 2.5, L = len;
+    const rad = h.a * Math.PI / 180, tx = Math.cos(rad) * (tip + L), ty = Math.sin(rad) * (tip + L);
+    g += `<path d="M0 ${f2(-sw / 2)} L${f2(L - hl)} ${f2(-sw / 2)} L${f2(L - hl)} ${f2(-hw / 2)} L${f2(L)} 0 L${f2(L - hl)} ${f2(hw / 2)} L${f2(L - hl)} ${f2(sw / 2)} L0 ${f2(sw / 2)} Z" transform="translate(${f2(tx)} ${f2(ty)}) rotate(${f2(h.a + 180)})" fill="${h.c}" stroke="rgba(0,0,0,.55)" stroke-width="1.2" stroke-linejoin="round"/>`;
+  }
+  return `<svg class="pw-hl" viewBox="${-S} ${-S} ${2 * S} ${2 * S}" width="${2 * S}" height="${2 * S}" style="left:${f2(cx - S)}px;top:${f2(cy - S)}px" aria-hidden="true">${g}</svg>`;
+}
+function hlDecorate(icon, r) {
+  if (!r.style.hl) return icon;
+  const o = icon.options, [W, H] = o.iconSize, k = markerK(r), pin = /pw-pin/.test(o.className);
+  o.html += hlHtml(r.style.hl, W / 2, pin ? 15 * k : H / 2, k);
+  o.className += ' has-hl';
+  return icon;
+}
+
+// ---- saved looks (kept in this browser) and the last one used
+const hlLooks = () => { try { return JSON.parse(store.get('fa-hl-looks') || '[]').filter(x => x && x.spec).slice(0, 24); } catch (e) { return []; } };
+const hlSaveLooks = l => store.set('fa-hl-looks', JSON.stringify(l));
+const hlLast = () => store.get('fa-hl-last') || HL_DEFAULT;
+
+// ---- the editor (same controls in a point's panel and in the multi-selection popup)
+const HL_DIRS = [[225, '↘'], [270, '↓'], [315, '↙'], [180, '→'], [-1, '○'], [0, '←'], [135, '↗'], [90, '↑'], [45, '↖']];
+function hlEditor(spec) {
+  const h = hlParse(spec), looks = hlLooks();
+  return `<div class="hl-ed">
+    <div class="field"><span>${esc(t('hl.color'))}</span><div class="swatches">${HL_COLORS.map(c => `<button type="button" class="sw ${c === h.c ? 'on' : ''}" data-hlc="${c}" style="--c:${c}" aria-label="${c}"></button>`).join('')}<input type="color" data-hlcc value="${h.c}" aria-label="${esc(t('hl.color'))}"></div></div>
+    <label class="field"><span>${esc(t('hl.size'))} <output data-out="r">${Math.round(h.r)}px</output></span><input type="range" data-hlk="r" min="6" max="140" step="1" value="${h.r}"></label>
+    <div class="field hl-arrow"><span>${esc(t('hl.arrow'))}</span><div class="hl-dirs">${HL_DIRS.map(([a, g]) => `<button type="button" data-hla="${a}" aria-pressed="${a === -1 ? h.a < 0 : Math.round(h.a) === a}" title="${esc(a < 0 ? t('hl.noArrow') : t('hl.from'))}">${g}</button>`).join('')}</div>
+      <div class="hl-sl"><label class="field"><span>${esc(t('hl.len'))} <output data-out="len">${Math.round(h.len)}px</output></span><input type="range" data-hlk="len" min="8" max="200" step="1" value="${h.len}" ${h.a < 0 ? 'disabled' : ''}></label>
+      <label class="field"><span>${esc(t('hl.angle'))} <output data-out="a">${h.a < 0 ? '–' : Math.round(h.a) + '°'}</output></span><input type="range" data-hlk="a" min="0" max="359" step="1" value="${h.a < 0 ? 90 : h.a}" ${h.a < 0 ? 'disabled' : ''}></label></div></div>
+    <label class="field"><span>${esc(t('hl.width'))} <output data-out="w">${h.w}px</output></span><input type="range" data-hlk="w" min="1" max="12" step="0.5" value="${h.w}"></label>
+    <div class="field"><span>${esc(t('hl.looks'))}</span>${looks.length ? `<div class="hl-looks">${looks.map((l, i) => `<span class="chip hl-look"><button type="button" data-hlp="${i}" title="${esc(l.name)}"><i style="--c:${hlParse(l.spec).c}"></i>${esc(l.name)}</button><button type="button" class="x" data-hlpdel="${i}" aria-label="${esc(t('hl.delLook'))}">×</button></span>`).join('')}</div>` : `<small>${esc(t('hl.noLooks'))}</small>`}
+      <div class="row hl-save"><input type="text" id="hl-name" maxlength="40" placeholder="${esc(t('hl.lookName'))}" autocomplete="off"><button type="button" class="btn sm" data-hl="save">${esc(t('hl.save'))}</button></div></div>
+  </div>`;
+}
+function hlField(r) {
+  if (!r.style.hl) return `<div class="field hl-box"><span>${esc(t('hl.title'))}</span><button type="button" class="btn sm" data-hl="on">${icon('circle')}<span>${esc(t('hl.add'))}</span></button><small>${esc(t('hl.help'))}</small></div>`;
+  return `<details class="field hl-box" open><summary>${esc(t('hl.title'))}</summary>${hlEditor(r.style.hl)}<button type="button" class="link-btn danger-link" data-hl="off">${esc(t('hl.remove'))}</button></details>`;
+}
+// Apply a change to the highlight of every point in ids. later: commit soon (sliders) instead of now.
+function hlApply(ids, fn, later) {
+  let n = 0, spec = '';
+  ids.forEach(id => {
+    const f = feats.get(id); if (!f || f._pw.kind !== 'marker' || !canEditFeature(f._pw)) return;
+    const s = f._pw.style;
+    if (fn === null) delete s.hl;
+    else { const h = hlParse(s.hl || hlLast()); fn(h); s.hl = spec = hlSpec(h); }
+    applyStyle(f); n++;
+  });
+  if (spec) store.set('fa-hl-last', spec);
+  if (n) later ? scheduleCommit(450) : commit();
+  return n;
+}
+function hlTargets(root) { return root.closest('#pop') ? [...MS.ids] : selectedId ? [selectedId] : []; }
+function hlRerender(root) { if (root.closest('#pop')) hlOpenMulti(true); else renderInspector(); }
+function hlClick(e) {
+  const el = e.target; const q = s => el.closest(s);
+  const root = q('.hl-box, .hl-pop'); if (!root) return false;
+  const ids = hlTargets(root);
+  const act = q('[data-hl]')?.dataset.hl, c = q('[data-hlc]'), a = q('[data-hla]'), p = q('[data-hlp]'), pd = q('[data-hlpdel]');
+  if (act === 'on') { hlApply(ids, () => {}); hlRerender(root); return true; }
+  if (act === 'off') { hlApply(ids, null); hlRerender(root); return true; }
+  if (act === 'save') {
+    const src = ids.map(id => feats.get(id)?._pw.style.hl).find(Boolean) || hlLast();
+    const name = ($('#hl-name') || {}).value?.trim() || t('hl.lookN', { n: hlLooks().length + 1 });
+    hlSaveLooks([{ name, spec: src }, ...hlLooks().filter(l => l.name !== name)]); hlRerender(root); toast(t('hl.saved', { name })); return true;
+  }
+  if (c) { hlApply(ids, h => { h.c = c.dataset.hlc; }); hlRerender(root); return true; }
+  if (a) { const v = +a.dataset.hla; hlApply(ids, h => { h.a = v; }); hlRerender(root); return true; }
+  if (p) { const l = hlLooks()[+p.dataset.hlp]; if (l) { hlApply(ids, h => Object.assign(h, hlParse(l.spec))); hlRerender(root); } return true; }
+  if (pd) { const l = hlLooks(); l.splice(+pd.dataset.hlpdel, 1); hlSaveLooks(l); hlRerender(root); return true; }
+  return false;
+}
+function hlInput(e) {
+  const el = e.target, root = el.closest('.hl-box, .hl-pop'); if (!root) return;
+  const ids = hlTargets(root);
+  if (el.dataset.hlk) {
+    const k = el.dataset.hlk, v = +el.value;
+    hlApply(ids, h => { h[k] = v; }, true);
+    const out = root.querySelector(`[data-out="${k}"]`); if (out) out.textContent = k === 'a' ? Math.round(v) + '°' : (k === 'w' ? v : Math.round(v)) + 'px';
+  }
+  if (el.dataset.hlcc !== undefined && e.type === 'change') { hlApply(ids, h => { h.c = el.value; }); hlRerender(root); }
+}
+$('#inspector').addEventListener('click', e => { hlClick(e); });
+$('#inspector').addEventListener('input', hlInput);
+$('#inspector').addEventListener('change', hlInput);
+// The popup for a multi-selection.
+function hlOpenMulti(keep) {
+  const pop = $('#pop'), ids = [...MS.ids].filter(id => feats.get(id)?._pw.kind === 'marker');
+  const pos = keep && !pop.hidden ? { l: pop.style.left, t: pop.style.top } : null;
+  pop.className = 'pop hl-pop'; pop.dataset.kind = 'hl';
+  const cur = ids.map(id => feats.get(id)._pw.style.hl).find(Boolean) || hlLast();
+  pop.innerHTML = `<h2>${esc(t('hl.multi', { n: nf(ids.length, 0) }))}</h2>${ids.length ? `<div class="row"><button type="button" class="btn sm primary" data-hl="on">${esc(t('hl.applyAll'))}</button><button type="button" class="btn sm ghost" data-hl="off">${esc(t('hl.removeAll'))}</button></div><p class="help">${esc(t('hl.multiHelp'))}</p>${hlEditor(cur)}` : `<p class="help">${esc(t('hl.noPoints'))}</p>`}
+    <div class="row"><button type="button" class="btn ghost" data-hl="close">${esc(t('base.close'))}</button></div>`;
+  pop.hidden = false;
+  if (pos) { pop.style.left = pos.l; pop.style.top = pos.t; }
+  else { pop.style.left = Math.max(12, (innerWidth - pop.offsetWidth) / 2) + 'px'; pop.style.top = Math.max(50, innerHeight * 0.1) + 'px'; }
+}
+$('#pop').addEventListener('click', e => {
+  if ($('#pop').dataset.kind !== 'hl') return;
+  if (e.target.closest('[data-hl="close"]')) { closePop(); return; }
+  hlClick(e);
+});
+$('#pop').addEventListener('input', e => { if ($('#pop').dataset.kind === 'hl') hlInput(e); });
+$('#pop').addEventListener('change', e => { if ($('#pop').dataset.kind === 'hl') hlInput(e); });
 
 /* =========================================================================
    Tools
@@ -15178,7 +15710,7 @@ toast = function (msg, type = '', action) {
 document.addEventListener('click', e => {
   const path = e.composedPath();
   const inside = sel => path.some(n => n instanceof Element && n.matches(sel));
-  if (!inside('#pop') && !inside('[data-act="menu"]') && !inside('#fileMenu') && !inside('#addLayer')) closePop();
+  if (!inside('#pop') && !inside('[data-act="menu"]') && !inside('#fileMenu') && !inside('#addLayer') && !inside('[data-ms="hl"]')) closePop();
   if (!inside('.menu-wrap')) MENUS.forEach(m => { $('#' + m).hidden = true; $('#' + MENU_BTN[m]).setAttribute('aria-expanded', 'false'); });
   if (!inside('.search')) resEl.hidden = true;
   if (!inside('#basePanel') && !inside('#baseBtn') && !inside('#map')) $('#basePanel').hidden = true;
