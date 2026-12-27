@@ -214,6 +214,7 @@ body.mine-off #layerList{opacity:.45}
 .lyr.is-collapsed>.feat-more{padding:4px 8px 6px 30px;font-size:12.5px}
 .feat-list{display:none}
 .feat-list{list-style:none;margin:0;padding:0 4px 6px;display:flex;flex-direction:column;max-height:420px;overflow-y:auto}
+.lyr.is-collapsed>.feat-list,.lyr.is-collapsed>.lyr-active-note{display:none}
 .feat{width:100%;display:flex;align-items:center;gap:8px;border:0;background:transparent;border-radius:7px;padding:5px 8px;text-align:left}
 .feat:hover{background:var(--panel-2)}
 .feat.is-sel{background:var(--accent-weak)}
@@ -821,6 +822,11 @@ body.np-meta .desc-view:hover{background:transparent}
 .icn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));grid-auto-rows:40px;gap:4px;max-height:184px;overflow-y:auto;overscroll-behavior:contain;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);flex-shrink:0}
 .icn{width:100%;height:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);display:grid;place-items:center;padding:3px;overflow:hidden}
 .icn img{width:100%;height:100%;max-width:32px;max-height:32px;object-fit:contain;display:block}
+.omc-src{display:flex;align-items:center;gap:4px;cursor:grab}.omc-src>label{flex:1;min-width:0}.omc-grip{color:var(--muted);font-size:13px;line-height:1;padding:0 2px;cursor:grab}
+.omc-all{display:inline-flex;align-items:center;gap:4px;cursor:grab}
+.omc-pop{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.omc-pop small{color:var(--muted);font-size:11px}.omc-btn{cursor:grab;align-self:flex-start;display:inline-flex;gap:6px;align-items:center}
+body.omc-dragging #layerList{outline:2px dashed var(--accent);outline-offset:-3px;border-radius:8px}
+#layerList .lyr.omc-into{box-shadow:inset 0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px}
 .pw-img.has-hl,.pw-pin.has-hl{overflow:visible}
 .pw-hl{position:absolute;pointer-events:none;overflow:visible;z-index:-1}
 .hl-box{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--panel);gap:8px}
@@ -4255,6 +4261,15 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
   ru: {"geo.ba.skip": "Пропускать точки, у которых уже есть значок геолокации", "geo.ba.replaces": "заменит текущий значок", "geo.ba.allSkipped": "Все {n} точек здесь уже имеют значок геолокации.", "geo.ba.someSkipped": "Скрыто точек со значком геолокации: {n} (снимите первую галочку, чтобы переделать их).", "geo.ba.include": "Включить их", "geo.ba.noPoints": "В этом слое нет точек (только линии, фигуры или подписи).", "geo.ba.noPointsSub": "В самом слое нет точек; возможно, они есть в подслоях."}
 });
 
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: {"omc.notLoaded": "That map hasn’t loaded yet. Switch it on first.", "omc.empty": "Nothing to copy there.", "omc.done": "Copied {nf} into “{layer}”", "omc.doneMany": "Copied {nf} into {nl}", "omc.all": "Copy shown layers", "omc.allTip": "Copy every layer shown here into your map (drag onto one of your layers to put them all in it)", "omc.help": "Drag a layer onto one of your layers to copy it there, or onto empty space in your list for a new layer. The copy button makes it a new layer of yours.", "omc.dragTip": "Drag onto one of your layers to copy", "omc.copyLayer": "Copy this layer into my map", "omc.copyItem": "Copy to my map", "omc.itemHelp": "Click to put it in your active layer, or drag it onto one of your layers."},
+  uk: {"omc.notLoaded": "Ця мапа ще не завантажилась. Спершу увімкніть її.", "omc.empty": "Тут нічого копіювати.", "omc.done": "Скопійовано {nf} у «{layer}»", "omc.doneMany": "Скопійовано {nf} у {nl}", "omc.all": "Копіювати показані шари", "omc.allTip": "Скопіювати всі показані тут шари у вашу мапу (перетягніть на свій шар, щоб покласти все в нього)", "omc.help": "Перетягніть шар на один із ваших шарів, щоб скопіювати туди, або на порожнє місце списку для нового шару. Кнопка копіювання робить його вашим новим шаром.", "omc.dragTip": "Перетягніть на свій шар, щоб скопіювати", "omc.copyLayer": "Скопіювати цей шар у мою мапу", "omc.copyItem": "Скопіювати в мою мапу", "omc.itemHelp": "Натисніть, щоб покласти в активний шар, або перетягніть на свій шар."},
+  pl: {"omc.notLoaded": "Ta mapa jeszcze się nie wczytała. Najpierw ją włącz.", "omc.empty": "Nie ma tu nic do skopiowania.", "omc.done": "Skopiowano {nf} do „{layer}”", "omc.doneMany": "Skopiowano {nf} do {nl}", "omc.all": "Kopiuj widoczne warstwy", "omc.allTip": "Skopiuj wszystkie widoczne tu warstwy do swojej mapy (przeciągnij na swoją warstwę, by włożyć wszystko do niej)", "omc.help": "Przeciągnij warstwę na jedną ze swoich warstw, by ją tam skopiować, lub na puste miejsce listy, by utworzyć nową. Przycisk kopiowania tworzy z niej twoją nową warstwę.", "omc.dragTip": "Przeciągnij na swoją warstwę, by skopiować", "omc.copyLayer": "Skopiuj tę warstwę do mojej mapy", "omc.copyItem": "Kopiuj do mojej mapy", "omc.itemHelp": "Kliknij, by włożyć do aktywnej warstwy, lub przeciągnij na swoją warstwę."},
+  de: {"omc.notLoaded": "Diese Karte ist noch nicht geladen. Zuerst einschalten.", "omc.empty": "Hier gibt es nichts zu kopieren.", "omc.done": "{nf} nach „{layer}“ kopiert", "omc.doneMany": "{nf} in {nl} kopiert", "omc.all": "Sichtbare Ebenen kopieren", "omc.allTip": "Alle hier sichtbaren Ebenen in Ihre Karte kopieren (auf eine Ihrer Ebenen ziehen, um alles dort abzulegen)", "omc.help": "Ziehen Sie eine Ebene auf eine Ihrer Ebenen, um sie dorthin zu kopieren, oder auf freien Platz in Ihrer Liste für eine neue Ebene. Der Kopieren-Knopf macht daraus eine neue Ebene.", "omc.dragTip": "Auf eine Ihrer Ebenen ziehen zum Kopieren", "omc.copyLayer": "Diese Ebene in meine Karte kopieren", "omc.copyItem": "In meine Karte kopieren", "omc.itemHelp": "Klicken, um es in Ihre aktive Ebene zu legen, oder auf eine Ihrer Ebenen ziehen."},
+  fr: {"omc.notLoaded": "Cette carte n’est pas encore chargée. Activez-la d’abord.", "omc.empty": "Rien à copier ici.", "omc.done": "{nf} copiés dans « {layer} »", "omc.doneMany": "{nf} copiés dans {nl}", "omc.all": "Copier les calques affichés", "omc.allTip": "Copier tous les calques affichés ici dans votre carte (glissez sur un de vos calques pour tout y mettre)", "omc.help": "Glissez un calque sur un de vos calques pour l’y copier, ou sur un espace vide de votre liste pour un nouveau calque. Le bouton copier en fait un nouveau calque.", "omc.dragTip": "Glissez sur un de vos calques pour copier", "omc.copyLayer": "Copier ce calque dans ma carte", "omc.copyItem": "Copier dans ma carte", "omc.itemHelp": "Cliquez pour le mettre dans votre calque actif, ou glissez-le sur un de vos calques."},
+  ru: {"omc.notLoaded": "Эта карта ещё не загрузилась. Сначала включите её.", "omc.empty": "Здесь нечего копировать.", "omc.done": "Скопировано {nf} в «{layer}»", "omc.doneMany": "Скопировано {nf} в {nl}", "omc.all": "Копировать показанные слои", "omc.allTip": "Скопировать все показанные здесь слои в вашу карту (перетащите на свой слой, чтобы положить всё в него)", "omc.help": "Перетащите слой на один из ваших слоёв, чтобы скопировать туда, или на пустое место списка для нового слоя. Кнопка копирования делает его вашим новым слоем.", "omc.dragTip": "Перетащите на свой слой, чтобы скопировать", "omc.copyLayer": "Скопировать этот слой в мою карту", "omc.copyItem": "Скопировать в мою карту", "omc.itemHelp": "Нажмите, чтобы положить в активный слой, или перетащите на свой слой."}
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4262,7 +4277,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-27 06:26 UTC';
+const FA_BUILD = '2026-12-27 06:36 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -7194,7 +7209,8 @@ function omMarkerIcon(x, st, icons) {
 function omPopup(x, e, when) {
   const txt = formatPlain(String(x.desc || ''));
   const body = esc(txt).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
-  return `<div class="om-pop"><span class="eyebrow">${esc(e.title || t('om.untitled'))}${when ? ' · ' + esc(when) : ''}</span><b>${esc(x.name || t('kind.untitled'))}</b>${body ? `<p>${body}</p>` : ''}</div>`;
+  const cp = omcCan() ? `<div class="omc-pop"><button type="button" class="btn sm omc-btn" draggable="true" data-omcp="${omcPickId(e.id, x)}">${icon('copy')}<span>${esc(t('omc.copyItem'))}</span></button><small>${esc(t('omc.itemHelp'))}</small></div>` : '';
+  return `<div class="om-pop"><span class="eyebrow">${esc(e.title || t('om.untitled'))}${when ? ' · ' + esc(when) : ''}</span><b>${esc(x.name || t('kind.untitled'))}</b>${body ? `<p>${body}</p>` : ''}${cp}</div>`;
 }
 
 /* ---------- Drawing ---------- */
@@ -7661,8 +7677,10 @@ function layersHtml(e) {
   const res = OM.res.get(e.id) || (OM.live.get(e.mid) || {}).res;
   if (!res) return `<p class="help">${esc(t('om.loadFirst'))}</p>`;
   const ed = canOm() && !isOwn(e), names = res.layers.map(lvKey);
-  return `<div class="om-lvbar"><button type="button" class="link-btn" data-om="lvall" data-oid="${esc(e.id)}">${esc(t('om.lvAll'))}</button><button type="button" class="link-btn" data-om="lvnone" data-oid="${esc(e.id)}">${esc(t('om.lvNone'))}</button></div>
-    <ul class="om-lvs">${res.layers.map((lv, i) => `<li><label class="check"><input type="checkbox" data-omlv="${esc(names[i])}" data-oid="${esc(e.id)}" ${omLayerOn(e, names[i], lv) ? 'checked' : ''}><span>${esc(names[i] || t('om.untitled'))}<small>${esc(tn('n.features', lv.features.length))}${lv.visible === false ? ' · ' + esc(t('om.lvMmHidden')) : ''}${ed && (e.hl || []).includes(names[i]) ? ' · ' + esc(t('om.lvOffDef')) : ''}</small></span></label></li>`).join('')}</ul>
+  const cp = omcCan();
+  return `<div class="om-lvbar"><button type="button" class="link-btn" data-om="lvall" data-oid="${esc(e.id)}">${esc(t('om.lvAll'))}</button><button type="button" class="link-btn" data-om="lvnone" data-oid="${esc(e.id)}">${esc(t('om.lvNone'))}</button>${cp ? `<button type="button" class="link-btn omc-all" data-omc="${esc(e.id)}|*" draggable="true" data-omdrag="${esc(e.id)}|*" title="${esc(t('omc.allTip'))}">${icon('copy')} ${esc(t('omc.all'))}</button>` : ''}</div>
+    ${cp ? `<small class="help">${esc(t('omc.help'))}</small>` : ''}
+    <ul class="om-lvs">${res.layers.map((lv, i) => `<li ${cp ? `class="omc-src" draggable="true" data-omdrag="${esc(e.id)}|${esc(names[i])}" title="${esc(t('omc.dragTip'))}"` : ''}>${cp ? `<span class="omc-grip" aria-hidden="true">⠿</span>` : ''}<label class="check"><input type="checkbox" data-omlv="${esc(names[i])}" data-oid="${esc(e.id)}" ${omLayerOn(e, names[i], lv) ? 'checked' : ''}><span>${esc(names[i] || t('om.untitled'))}<small>${esc(tn('n.features', lv.features.length))}${lv.visible === false ? ' · ' + esc(t('om.lvMmHidden')) : ''}${ed && (e.hl || []).includes(names[i]) ? ' · ' + esc(t('om.lvOffDef')) : ''}</small></span></label>${cp ? `<button type="button" class="icon-btn sm" data-omc="${esc(e.id)}|${esc(names[i])}" title="${esc(t('omc.copyLayer'))}" aria-label="${esc(t('omc.copyLayer'))}">${icon('copy')}</button>` : ''}</li>`).join('')}</ul>
     ${ed && (e.hl || []).some(n => !names.includes(n)) ? `<small class="help">${esc(t('om.lvGone', { list: (e.hl || []).filter(n => !names.includes(n)).join(', ') }))}</small>` : ''}
     ${ed ? `<button type="button" class="btn sm" data-om="lvdef" data-oid="${esc(e.id)}">${esc(t('om.lvDef'))}</button><small class="help">${esc(t('om.lvDefHelp'))}</small>` : ''}`;
 }
@@ -7817,6 +7835,96 @@ if (SITE.mymapsProxy) setInterval(() => { if (document.hidden) return; omEntries
 
 $('#mineEye').addEventListener('click', () => { setMineOff(!S.mineOff); renderOm(); });
 syncMineEye();
+
+/* =========================================================================
+   Copy from Other maps into your own map
+   Drag a layer from an other map's layer list, or a point / shape from its popup, onto one of your
+   layers in the list (or onto empty space in the list for a new layer). The copy button does the same
+   without dragging: a layer becomes a new layer of yours, a single item goes into your active layer.
+   Copies are ordinary shapes of yours: later changes on the other map don't touch them.
+   ========================================================================= */
+const OMC_TYPE = 'application/x-fa-om';
+const OMC_PICK = new Map(); let omcN = 0;
+const omcRes = oid => { const e = omGet(oid); return e ? OM.res.get(oid) || (OM.live.get(e.mid) || {}).res || null : null; };
+const omcPerm = k => k === 'line' ? 'lines' : k === 'polygon' || k === 'circle' ? 'shapes' : 'points';
+const omcCan = () => !S.readOnly;
+function omcPickId(oid, x) {
+  const id = 'p' + (++omcN); OMC_PICK.set(id, { oid, x });
+  if (OMC_PICK.size > 400) OMC_PICK.delete(OMC_PICK.keys().next().value);
+  return id;
+}
+// What a drag or button refers to: { oid, lv } for a layer ('*' = every layer shown), { oid, x } for one item.
+function omcSource(str) {
+  if (!str) return null;
+  if (str.startsWith('p') && OMC_PICK.has(str)) return OMC_PICK.get(str);
+  const i = str.indexOf('|'); return i > 0 ? { oid: str.slice(0, i), lv: str.slice(i + 1) } : null;
+}
+function omcCopy(src, lid) {
+  if (!src || !omcCan()) return;
+  const e = omGet(src.oid), res = omcRes(src.oid);
+  if (!e || (!res && !src.x)) { toast(t('omc.notLoaded'), 'error'); return; }
+  let groups;
+  if (src.x) groups = [{ name: src.x.name, feats: [src.x] }];
+  else {
+    const lvs = res.layers.filter(lv => src.lv === '*' ? omLayerOn(e, lvKey(lv), lv) : lvKey(lv) === src.lv);
+    groups = lvs.map(lv => ({ name: lvKey(lv) || lv.name || e.title, feats: lv.features.filter(x => !x.hidden) }));
+  }
+  if (!groups.length || !groups.some(g => g.feats.length)) { toast(t('omc.empty'), 'error'); return; }
+  const icons = Object.fromEntries(((res && res.icons) || []).map(i => [i.key, i])), keyMap = {};
+  const target = lid ? getLayer(lid) : null, made = [];
+  let n = 0, refused = 0, into = target;
+  groups.forEach(gp => {
+    let l = target;
+    if (!l) {
+      if (src.x || !can('layers')) l = activeLayer();
+      else { l = addLayer({ name: gp.name || t('om.untitled'), color: (gp.feats.find(x => x.style && x.style.color) || { style: {} }).style.color || null }); made.push(l); }
+    }
+    into = into || l;
+    gp.feats.forEach(x => {
+      if (!can(omcPerm(x.kind))) { refused++; return; }
+      try {
+        // Icons come across as one-off icons: used by these points, not added to your icon library.
+        const k = x.style && x.style.iconKey;
+        if (k && !(k in keyMap)) { const ic = icons[k]; keyMap[k] = ic ? addIcon(ic.src, ic.name, ic.glyph, true) : null; }
+        const { pwId, pwParent, id, hidden, cb, ...rest } = prepImported(JSON.parse(JSON.stringify(x)), keyMap);
+        createFeature({ ...rest, layerId: l.id }, x.geom); n++;
+      } catch (err) { console.warn('Skipped a shape', err); }
+    });
+  });
+  if (made.length) { syncLayerOrder(); revealLayer(made[made.length - 1]); }
+  if (!n) { if (refused) toast(t('perm.notYours'), 'error'); return; }
+  commit(); renderLayers();
+  toast(t(made.length > 1 ? 'omc.doneMany' : 'omc.done', { nf: tn('n.features', n), layer: (made.length > 1 ? '' : (into && into.name) || ''), nl: tn('n.layers', made.length) }), '', { label: t('toast.undo'), fn: undo });
+}
+// Start dragging: from the layer list of an other map, or from the copy button in a popup.
+document.addEventListener('dragstart', e => {
+  const el = e.target.closest && e.target.closest('[data-omdrag], [data-omcp]'); if (!el || !omcCan()) return;
+  e.dataTransfer.setData(OMC_TYPE, el.dataset.omdrag || el.dataset.omcp);
+  e.dataTransfer.setData('text/plain', el.textContent.trim().slice(0, 80));
+  e.dataTransfer.effectAllowed = 'copy';
+  document.body.classList.add('omc-dragging');
+});
+document.addEventListener('dragend', () => { document.body.classList.remove('omc-dragging'); omcMark(null); });
+const omcList = $('#layerList');
+function omcMark(sec) { $$('#layerList .lyr.omc-into').forEach(x => { if (x !== sec) x.classList.remove('omc-into'); }); if (sec) sec.classList.add('omc-into'); omcList.classList.toggle('omc-new', !sec && document.body.classList.contains('omc-dragging')); }
+omcList.addEventListener('dragover', e => {
+  if (![...(e.dataTransfer?.types || [])].includes(OMC_TYPE)) return;
+  e.preventDefault(); e.dataTransfer.dropEffect = 'copy';
+  const sec = e.target.closest('.lyr'); omcMark(sec ? sec : null);
+});
+omcList.addEventListener('dragleave', e => { if (!omcList.contains(e.relatedTarget)) omcMark(null), omcList.classList.remove('omc-new'); });
+omcList.addEventListener('drop', e => {
+  const raw = e.dataTransfer?.getData(OMC_TYPE); if (!raw) return;
+  e.preventDefault(); e.stopPropagation();
+  const sec = e.target.closest('.lyr'); omcMark(null); omcList.classList.remove('omc-new'); document.body.classList.remove('omc-dragging');
+  omcCopy(omcSource(raw), sec ? sec.dataset.lid : null);
+});
+// The copy buttons (no dragging needed).
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-omc], [data-omcp]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  omcCopy(omcSource(b.dataset.omc || b.dataset.omcp), null);
+}, true);
 
 /* =========================================================================
    Feature model
