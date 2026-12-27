@@ -4262,7 +4262,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-27 06:20 UTC';
+const FA_BUILD = '2026-12-27 06:26 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -10847,12 +10847,13 @@ const GEO_ALIAS = {
   'Fuel depot': ['oil depot', 'fuel depot', 'naftobaz', 'neftebaz', 'fuel storage', 'gsm', 'pmm', 'fuel tank', 'oil terminal', 'tank farm'], 'Ammunition depot': ['ammo depot', 'ammunition depot', 'ammunition', 'ammo', 'bk', 'sklad', 'arsenal', 'warehouse', 'depot', 'boepripas', 'boyeprypas'],
   'Factory': ['factory', 'plant', 'zavod', 'pidpriyemstv', 'predpriyat', 'workshop', 'production', 'vyrobnits', 'proizvodstv'], 'Civilians': ['civilians', 'civilian', 'tsivil', 'mirn', 'pedestrian', 'people', 'lyudi', 'woman', 'zhinka', 'zhenshchin', 'child', 'ditin', 'rebenok', 'pensioner'],
   'Civilian car': ['civilian car', 'car', 'avto', 'avtomobil', 'legkov', 'sedan', 'mashin'], 'Bus': ['bus', 'avtobus', 'marshrutk', 'minibus', 'evacuation vehicle', 'evakuatsiin'],
-  'Soldier': ['soldier', 'infantry', 'personnel', 'troops', 'infantryman', 'stormtrooper', 'assault group', 'pikhot', 'pekhot', 'soldat', 'boyets', 'boits', 'okupant', 'shturmovik', 'shturmov', 'manpower', 'zhiva sila', 'zhivaya sila', 'osobov', 'lichn', 'militant', 'occupier', 'fighter jet'.slice(0, 0) || 'soldiers'],
+  'Soldier': ['soldier', 'infantry', 'personnel', 'troops', 'forces', 'military', 'servicemen', 'serviceman', 'manpower', 'sily', 'syly', 'voyak', 'voiak', 'boiovik', 'voennosluzh', 'viiskov', 'okupant', 'okkupant', 'infantryman', 'stormtrooper', 'assault group', 'pikhot', 'pekhot', 'soldat', 'boyets', 'boits', 'okupant', 'shturmovik', 'shturmov', 'manpower', 'zhiva sila', 'zhivaya sila', 'osobov', 'lichn', 'militant', 'occupier', 'fighter jet'.slice(0, 0) || 'soldiers'],
 };
 // Generic words → a default model for each side.
 const GEO_GENERIC = [
   [['tank', 'tanka', 'tanku', 'tankom'], { ru: 'T-72B3', ua: 'T-64BV' }],
-  [['ifv', 'bmp', 'infantry fighting vehicle', 'bronetekhn', 'armored vehicle', 'armoured vehicle', 'bbm', 'apc', 'btr', 'bronemashin', 'bronevik'], { ru: 'BMP-2', ua: 'BMP-2' }],
+  [['apc', 'btr', 'bronetransport', 'armoured personnel carrier', 'armored personnel carrier'], { ru: 'BTR-82A', ua: 'BTR-80/82' }],
+  [['ifv', 'bmp', 'infantry fighting vehicle', 'bronetekhn', 'armored vehicle', 'armoured vehicle', 'bbm', 'bronemashin', 'bronevik'], { ru: 'BMP-2', ua: 'BMP-2' }],
   [['truck', 'vantazhivk', 'gruzovik', 'gruzovoi'], { ru: 'Ural-4320', ua: 'KrAZ-6322' }],
   [['pickup', 'pikap', 'jeep', 'dzhip', 'van', 'furgon', 'light vehicle', 'vehicle', 'avtomobil', 'mashin', 'avto'], { ru: 'UAZ-452', ua: 'HMMWV' }],
   [['howitzer', 'gaubits', 'gaubyts', 'artillery piece', 'cannon', 'garmat', 'pushk', 'gun position', 'artilleriisk', 'artilerijsk', 'artillery'], { ru: 'D-30', ua: 'M777' }],
@@ -10886,7 +10887,7 @@ const GEO_KW = {
     air: ['kab', 'glide bomb', 'aviabomb', 'fab-', 'umpk', 'jdam', 'aasm', 'gbu', 'airstrike', 'air strike', 'aviaudar', 'aviatsiin', 'aviatsionn', 'bomb'],
     missile: ['missile', 'raket', 'iskander', 'atacms', 'storm shadow', 'scalp', 'kalibr', 'kinzhal', 'kh-101', 'neptune', 'neptun', 'flamingo', 'ballistic', 'balistich', 'tochka'],
     atgm: ['atgm', 'ptur', 'ptrk', 'javelin', 'dzhavelin', 'stugna', 'kornet', 'nlaw', 'tow ', 'konkurs', 'metis', 'anti-tank missile', 'protitankov', 'protivotank'],
-    fpv: ['fpv', 'kamikaze', 'drone', 'dron', 'bpla', 'uav', 'strike drone', 'udarn'],
+    fpv: ['fpv', 'kamikaze', 'drone', 'dron', 'bpla', 'uav', 'strike drone', 'udarn', 'unmanned', 'bezpilot', 'bespilot', 'usf', 'sbs', 'drone unit', 'drone operator', 'operatori bpla', 'operatory bpla', 'aerorozvid', 'birds of madyar', 'ptakhi madyar', 'madyar', 'magyar'],
   },
   intercept: [['patriot', 'sam:Patriot'], ['nasams', 'sam:NASAMS'], ['iris-t', 'sam:IRIS-T'], ['iris t', 'sam:IRIS-T'], ['samp/t', 'sam:SAMP/T'], ['samp-t', 'sam:SAMP/T'], ['s-400', 'sam:S-400'],
     ['s-300', 'sam:S-300'], ['buk', 'sam:Buk'], ['pantsir', 'sam:Pantsir'], ['pantsyr', 'sam:Pantsir'], ['tor-m', 'sam:Tor'], ['gepard', 'gun'], ['anti-aircraft gun', 'gun'], ['zenitn', 'gun'], ['skynex', 'gun'],
@@ -10898,13 +10899,15 @@ const GEO_KW = {
   sideRu: ['russian', 'russia', 'rossiisk', 'rosiisk', 'rosiyan', 'rossiyan', 'rusn', 'rashist', 'okupant', 'okkupant', 'occupier', 'orc', 'kats', 'vorozh', 'zs rf', 'vs rf', 'rf ', 'moskal', 'kadyrov', 'akhmat', 'wagner', 'vagner', 'enemy'],
   sideUa: ['ukrainian', 'ukraine', 'ukrainsk', 'vsu', 'zsu', 'afu', 'uaf', 'kievsk', 'kyivsk', 'banderov', 'natsist', 'boevik', 'neonats', 'vrazhesk', 'protivnik', 'formirovan'],
   byUa: ['by ukrain', 'ukrainian drone', 'ukrainian fpv', 'ukrainian forces', 'ukrainian brigade', 'ukrainian unit', 'ukrainian pilot', 'ukrainian operator', 'ukrainian artillery', 'zsu', 'sbs', 'madyar', 'magyar', 'ptakhi madyar', 'brigade', 'brigada', 'brygad', 'nashi', 'nashymy', 'nashimi', 'voyin', 'voin', 'operatori', 'operatory', 'presidential brigade', 'azov', 'kraken', 'gur', 'sbu', 'nacgvard', 'natsgvard', 'national guard', 'tro', 'tro '],
+  unitUa: ['unmanned systems', 'usf', 'sbs', 'madyar', 'magyar', 'brigade', 'brigada', 'brygad', 'ombr', 'oshbr', 'odshbr', 'omphr', 'ompbr', 'obr ', 'battalion', 'batalion', 'regiment', 'polk', 'azov', 'kraken', 'gur', 'hur', 'sbu', 'national guard', 'natsgvard', 'nacgvard', 'tro', 'fenix', 'phoenix', 'feniks', 'achilles', 'akhilles', 'nemesis', 'rarog', 'magura', 'presidential', 'border guard', 'prykordon', 'operatori', 'pilots of', 'piloty', 'piloti'],
+  unitRu: ['rubikon', 'rosgvard', 'vdv', 'motor rifle', 'motostrelk', 'msp', 'msd', 'omsbr', 'gruppirovk', 'group of forces', 'gruppa voisk', 'tsentr', 'vostok', 'zapad', 'dnr', 'lnr', 'akhmat', 'wagner', 'vagner', 'storm-z', 'storm z', 'shtorm', 'bars', 'sparta', 'pyatnashk', 'somali', 'vs rf', 'zs rf', 'mo rf', 'minoborony', 'russian mod', 'russian army'],
   byRu: ['by russian', 'russian drone', 'russian fpv', 'russian forces', 'russian unit', 'russian army', 'rubikon', 'minoborony', 'mo rf', 'russian mod', 'nashi voennye', 'vs rf', 'zapad', 'tsentr', 'vostok', 'yug', 'vdv', 'sever', 'gruppirovk', 'pidrozdil zs rf'],
 };
 const GEO_RX = {};
 const geoKwRx = (list) => new RegExp(list.map(w => (/^[a-z0-9]/.test(w) ? '(?<![a-z])' : '') + (w.includes('\\') ? w : w.replace(/[.*+?^${}()|[\]]/g, m => m === '|' ? '|' : '\\' + m))).join('|'));
 function geoRxs() {
   if (GEO_RX.ready) return GEO_RX;
-  ['flag', 'flagDrone', 'flagInfil', 'flagRaised', 'down', 'evac', 'strike', 'civ', 'old', 'sideRu', 'sideUa', 'byUa', 'byRu'].forEach(k => { GEO_RX[k] = geoKwRx(GEO_KW[k].map(w => geoLat(w))); });
+  ['flag', 'flagDrone', 'flagInfil', 'flagRaised', 'down', 'evac', 'strike', 'civ', 'old', 'sideRu', 'sideUa', 'byUa', 'byRu', 'unitUa', 'unitRu'].forEach(k => { GEO_RX[k] = geoKwRx(GEO_KW[k].map(w => geoLat(w))); });
   GEO_RX.w = Object.entries(GEO_KW.w).map(([k, ws]) => [k, geoKwRx(ws.map(geoLat))]);
   GEO_RX.icpt = GEO_KW.intercept.map(([w, v]) => [geoKwRx([geoLat(w)]), v]);
   // Every catalogue name with its aliases, longest first so "T-72B3M" wins over "T-72B3" over "T-72".
@@ -10956,15 +10959,42 @@ function geoRead(text) {
   else if (has('down')) k = 'd';
   else if (has('evac') && !has('strike')) k = 'e';
   // side: what's next to the target, then who did it, then the language of the post
-  const near = (i, rxs) => { const win = lat.slice(Math.max(0, i - 45), i + 18); return rxs.test(win); };
+  const near = (i, rxs) => { const win = lat.slice(Math.max(0, i - 24), i + 14); return rxs.test(win); };
   const lang = /[іїєґ]/i.test(raw) ? 'uk' : /[ыэъё]/i.test(raw) ? 'ru' : 'en';
+  // Who was hit: weigh every clue. The side named right next to the target counts most; otherwise sides
+  // named after the verb are the target and before it the attacker (the other way round in passive
+  // sentences: "destroyed by", "znishcheno", "unichtozhen"); unit names are attackers.
+  const allAt = rx => { const g = new RegExp(rx.source, 'g'), out = []; let m; while ((m = g.exec(lat))) { out.push(m.index); if (!m[0].length) g.lastIndex++; } return out; };
+  const vm = new RegExp(R.strike.source, 'g').exec(lat) || /(?<![a-z])(?:strik|hit|destroy|eliminat|target|attack|ambush|knock)/.exec(lat);
+  const v = vm ? vm.index : -1, vEnd = vm ? v + vm[0].length + 12 : -1;
+  const verbWord = vm ? (lat.slice(v).match(/^[a-z\-]+/) || [''])[0] : '';
+  const passive = !!vm && (/(?:znishchen|urazhen|porazhen|unichtozhen|podbit|pidbit|likvidovan|spalen|sozhzhen|zbit|sbit)/.test(verbWord)
+    || /^[a-z\-]*(?:ed|en)\b/.test(verbWord) && /^\W*[a-z\-]*\W+(?:\w+\W+){0,4}?(?:by|vid|ot)\W/.test(lat.slice(v))
+    || /^[a-z\-]+\W+(?:\w+\W+)?by\W/.test(lat.slice(v))
+    || /(?:was|were|is|are|been|being|got|gets)\W+(?:\w+\W+)?$/.test(lat.slice(Math.max(0, v - 20), v)));
+  const byAt = vm ? lat.slice(v).search(/(?<![a-z])(?:by|vid|ot|from)\s/) : -1, byPos = byAt >= 0 ? v + byAt : -1;
   const sideFor = i => {
-    if (i != null) { const ru = near(i, R.sideRu), ua = near(i, R.sideUa); if (ru && !ua) return 'ru'; if (ua && !ru) return 'ua'; }
-    const byUa = R.byUa.test(lat), byRu = R.byRu.test(lat);
-    if (byUa && !byRu) return 'ru'; if (byRu && !byUa) return 'ua';
-    const ru = (lat.match(new RegExp(R.sideRu.source, 'g')) || []).length, ua = (lat.match(new RegExp(R.sideUa.source, 'g')) || []).length;
-    if (ru > ua) return 'ru'; if (ua > ru) return 'ua';
+    const vote = { ru: 0, ua: 0 }, other = x => x === 'ru' ? 'ua' : 'ru';
+    if (i != null) { const ru = near(i, R.sideRu), ua = near(i, R.sideUa); if (ru && !ua) vote.ru += 6; if (ua && !ru) vote.ua += 6; }
+    const mention = (pos, side) => {
+      if (v < 0) { vote[side] += .5; return; }
+      if (passive) { if (byPos >= 0 && pos > byPos) vote[other(side)] += 2.5; else if (pos < v) vote[side] += 3; else vote[side] += 1.5; }
+      else { if (pos < v) vote[other(side)] += 2.5; else if (byPos >= 0 && pos > byPos && byPos > vEnd) vote[other(side)] += 2; else vote[side] += 3; }
+    };
+    allAt(R.sideRu).forEach(p => mention(p, 'ru'));
+    allAt(R.sideUa).forEach(p => mention(p, 'ua'));
+    allAt(R.unitUa).forEach(() => { vote.ru += 2.5; });
+    allAt(R.unitRu).forEach(() => { vote.ua += 2.5; });
+    sideMargin = Math.abs(vote.ru - vote.ua);
+    if (vote.ru > vote.ua) return 'ru'; if (vote.ua > vote.ru) return 'ua';
     return lang === 'ru' ? 'ua' : 'ru';
+  };
+  let sideMargin = 0;
+  // A model both armies use but that the catalogue lists under one side ("T-72"): if the text clearly says
+  // it's the other side's, use that side's version of it ("T-72B3") instead of forcing the side.
+  const twin = (n, side) => {
+    const c = geoLat(n).replace(/[^a-z0-9]/g, ''), list = geoTargets(side).concat(geoObjects(side));
+    return list.find(x => geoLat(x).replace(/[^a-z0-9]/g, '').startsWith(c)) || list.find(x => c.startsWith(geoLat(x).replace(/[^a-z0-9]/g, '').slice(0, 4)) && /\d/.test(x) && geoLat(x).replace(/[^a-z0-9]/g, '').slice(0, 4) === c.slice(0, 4)) || null;
   };
   const owner = n => { const r = geoTargets('ru').includes(n) || geoObjects('ru').includes(n), u = geoTargets('ua').includes(n) || geoObjects('ua').includes(n); return r && !u ? 'ru' : u && !r ? 'ua' : null; };
   // the target or object: named models first (longest name, not used as the weapon), then generic words
@@ -10973,19 +11003,23 @@ function geoRead(text) {
   const pool = k === 'd' ? n => geoObjects('ru').includes(n) || geoObjects('ua').includes(n) : n => geoTargets('ru').includes(n) || geoTargets('ua').includes(n) || geoTargets('civ').includes(n);
   const weaponish = new Set(['FPV drone', 'Fibre-optic FPV', 'Heavy bomber drone', 'Vampire (Baba Yaga)', 'Lancet', 'Molniya-2', 'Geran-2 (Shahed-136)', 'An-196 Liutyi', 'FP-1 / FP-2', 'UJ-26 Bober', 'Guided bomb (KAB)', 'Guided bomb (JDAM / AASM)', 'Recon quad (Mavic)']);
   const civType = new Set(['Civilians', 'Civilian car', 'Bus']);
-  const score = h => h.len + (strikeRx.test(lat.slice(Math.max(0, h.i - 40), h.i)) ? 8 : 0) - (weaponCtx(h.i) ? 12 : 0) - (k === 'h' && weaponish.has(h.n) ? 10 : 0) + (k === 'd' && weaponish.has(h.n) ? 4 : 0);
+  const score = h => h.len + (strikeRx.test(lat.slice(Math.max(0, h.i - 40), h.i)) ? 8 : 0) + (v >= 0 && (passive ? h.i < v : h.i > v) ? 5 : 0) - (passive && byPos >= 0 && h.i > byPos ? 6 : 0) - (weaponCtx(h.i) ? 12 : 0) - (k === 'h' && weaponish.has(h.n) ? 10 : 0) + (k === 'd' && weaponish.has(h.n) ? 4 : 0);
   const cands = hits.filter(h => pool(h.n)).sort((a, b) => score(b) - score(a) || a.i - b.i);
   let a = '', at = null, named = false;
   if (cands.length && (k !== 'h' || score(cands[0]) > 0 || cands.length === 1 && !weaponish.has(cands[0].n))) { a = cands[0].n; at = cands[0].i; named = true; }
   let s = sideFor(at);
-  if (a && owner(a)) s = owner(a);
+  if (a && owner(a) && owner(a) !== s) { const tw = sideMargin >= 2 ? twin(a, s) : null; if (tw) a = tw; else s = owner(a); }
   if (!a && gens.length) {
     const gpool = gens.filter(gn => k === 'd' ? GEO_GENERIC.findIndex(x => x[1] === gn.map) >= 8 : GEO_GENERIC.findIndex(x => x[1] === gn.map) < 10).sort((x, y) => (strikeRx.test(lat.slice(Math.max(0, y.i - 40), y.i)) ? 1 : 0) - (strikeRx.test(lat.slice(Math.max(0, x.i - 40), x.i)) ? 1 : 0) || x.i - y.i);
     if (gpool.length) { at = gpool[0].i; s = sideFor(at); a = gpool[0].map[s] || gpool[0].map.ru; }
   }
   if (k === 'h' && (has('civ') && (!a || civType.has(a) || ['House', 'Apartment block', 'High-rise', 'Bus'].includes(a)))) { s = 'civ'; if (!a) a = 'Civilians'; }
   if (k === 'e') s = has('civ') || !R.byUa.test(lat) && !R.byRu.test(lat) ? 'civ' : sideFor(null) === 'ru' ? 'ua' : 'ru';
-  if (k === 'f') { s = near(lat.search(R.flag), R.sideUa) && !near(lat.search(R.flag), R.sideRu) ? 'ua' : near(lat.search(R.flag), R.sideRu) && !near(lat.search(R.flag), R.sideUa) ? 'ru' : (R.byUa.test(lat) || lang === 'uk' ? 'ua' : 'ru'); }
+  if (k === 'f') {
+    const nRu = (lat.match(new RegExp(R.sideRu.source, 'g')) || []).length + (lat.match(new RegExp(R.unitRu.source, 'g')) || []).length;
+    const nUa = (lat.match(new RegExp(R.sideUa.source, 'g')) || []).length + (lat.match(new RegExp(R.unitUa.source, 'g')) || []).length;
+    s = nRu > nUa ? 'ru' : nUa > nRu ? 'ua' : (R.byUa.test(lat) || lang === 'uk' ? 'ua' : 'ru');
+  }
   // weapon / interceptor / flag type
   let b = '';
   if (k === 'h') {
