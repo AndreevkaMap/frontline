@@ -4246,6 +4246,15 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
   ru: {"geo.auto": "Прочитать из текста", "geo.autoPh": "Вставьте пост или опишите видео на любом языке. Напр. «Украинский FPV поражает российский Т-72Б3 у Покровска, 19.11.2026 https://t.me/…»", "geo.read": "Прочитать", "geo.readDesc": "Прочитать название и описание этой точки", "geo.readNone": "Не удалось понять, что произошло, из этого текста", "geo.readOk": "Установлено из текста: {s}", "geo.search": "Поиск (название или модель)", "geo.recent": "Недавние", "geo.noMatch": "Ничего не найдено", "geo.lm": "Автоназначение значков геолокации…", "geo.ba.title": "Автоназначение значков геолокации", "geo.ba.help": "Читает название и описание каждой точки и предлагает значок. Отметьте нужные точки и назначьте. Одна отмена вернёт всё.", "geo.ba.skip": "Пропускать точки, у которых уже есть значок", "geo.ba.sub": "Включая подслои", "geo.ba.rename": "Переименовать точки соответственно (напр. «FPV-дрон: Т-72Б3 (Российский)»)", "geo.ba.from": "Показывать каждую на шкале времени с найденной даты", "geo.ba.pick": "Выбрать:", "geo.ba.all": "Все", "geo.ba.sure": "Только уверенные", "geo.ba.noneSel": "Ни одной", "geo.ba.apply": "Назначить значки ({n})", "geo.ba.unread": "Не удалось понять (получит значок видео)", "geo.ba.unreadShort": "?", "geo.ba.empty": "В этом слое нет точек для назначения.", "geo.ba.done": "Значки назначены точкам: {n}", "geo.conf.hi": "Уверенно", "geo.conf.lo": "Догадка", "hl.title": "Выделение", "hl.add": "Выделить эту точку", "hl.help": "Светящееся кольцо и стрелка, чтобы показать, на какую геолокацию смотреть.", "hl.remove": "Убрать выделение", "hl.color": "Цвет", "hl.size": "Размер кольца", "hl.arrow": "Стрелка (нажмите, откуда она идёт)", "hl.noArrow": "Без стрелки", "hl.from": "Стрелка идёт отсюда", "hl.len": "Длина стрелки", "hl.angle": "Угол стрелки", "hl.width": "Толщина", "hl.looks": "Сохранённые виды", "hl.noLooks": "Сохранённых видов пока нет.", "hl.lookName": "Название вида", "hl.save": "Сохранить вид", "hl.delLook": "Удалить вид", "hl.lookN": "Вид {n}", "hl.saved": "Сохранено «{name}»", "hl.multi": "Выделить выбранные точки: {n}", "hl.multiTip": "Выделить выбранные точки", "hl.multiHelp": "Изменения применяются к каждой выбранной точке.", "hl.applyAll": "Выделить все", "hl.removeAll": "Убрать у всех", "hl.noPoints": "Среди выбранного нет точек."}
 });
 
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: {"geo.ba.skip": "Skip points that already have a geolocation icon", "geo.ba.replaces": "replaces its current icon", "geo.ba.allSkipped": "All {n} points here already have a geolocation icon.", "geo.ba.someSkipped": "{n} points with a geolocation icon are hidden (untick the first option to redo them).", "geo.ba.include": "Include them", "geo.ba.noPoints": "This layer has no points (only lines, shapes or labels).", "geo.ba.noPointsSub": "No points in this layer itself; its sub-layers may have some."},
+  uk: {"geo.ba.skip": "Пропускати точки, які вже мають значок геолокації", "geo.ba.replaces": "замінить поточний значок", "geo.ba.allSkipped": "Усі {n} точок тут уже мають значок геолокації.", "geo.ba.someSkipped": "Приховано точок зі значком геолокації: {n} (зніміть першу позначку, щоб переробити їх).", "geo.ba.include": "Включити їх", "geo.ba.noPoints": "У цьому шарі немає точок (лише лінії, фігури чи підписи).", "geo.ba.noPointsSub": "У самому шарі немає точок; можливо, вони є в підшарах."},
+  pl: {"geo.ba.skip": "Pomiń punkty, które mają już ikonę geolokalizacji", "geo.ba.replaces": "zastąpi obecną ikonę", "geo.ba.allSkipped": "Wszystkie punkty tutaj ({n}) mają już ikonę geolokalizacji.", "geo.ba.someSkipped": "Ukryto punkty z ikoną geolokalizacji: {n} (odznacz pierwszą opcję, by je przerobić).", "geo.ba.include": "Uwzględnij je", "geo.ba.noPoints": "Ta warstwa nie ma punktów (tylko linie, kształty lub etykiety).", "geo.ba.noPointsSub": "Sama warstwa nie ma punktów; mogą być w podwarstwach."},
+  de: {"geo.ba.skip": "Punkte mit Geolokalisierungs-Symbol überspringen", "geo.ba.replaces": "ersetzt das aktuelle Symbol", "geo.ba.allSkipped": "Alle {n} Punkte hier haben schon ein Geolokalisierungs-Symbol.", "geo.ba.someSkipped": "{n} Punkte mit Geolokalisierungs-Symbol ausgeblendet (erste Option abwählen, um sie neu zu machen).", "geo.ba.include": "Einbeziehen", "geo.ba.noPoints": "Diese Ebene hat keine Punkte (nur Linien, Formen oder Beschriftungen).", "geo.ba.noPointsSub": "Die Ebene selbst hat keine Punkte; ihre Unterebenen vielleicht schon."},
+  fr: {"geo.ba.skip": "Ignorer les points qui ont déjà une icône de géolocalisation", "geo.ba.replaces": "remplace son icône actuelle", "geo.ba.allSkipped": "Les {n} points ici ont déjà une icône de géolocalisation.", "geo.ba.someSkipped": "{n} points avec une icône de géolocalisation sont masqués (décochez la première option pour les refaire).", "geo.ba.include": "Les inclure", "geo.ba.noPoints": "Ce calque n’a pas de points (seulement des lignes, formes ou étiquettes).", "geo.ba.noPointsSub": "Ce calque lui-même n’a pas de points ; ses sous-calques en ont peut-être."},
+  ru: {"geo.ba.skip": "Пропускать точки, у которых уже есть значок геолокации", "geo.ba.replaces": "заменит текущий значок", "geo.ba.allSkipped": "Все {n} точек здесь уже имеют значок геолокации.", "geo.ba.someSkipped": "Скрыто точек со значком геолокации: {n} (снимите первую галочку, чтобы переделать их).", "geo.ba.include": "Включить их", "geo.ba.noPoints": "В этом слое нет точек (только линии, фигуры или подписи).", "geo.ba.noPointsSub": "В самом слое нет точек; возможно, они есть в подслоях."}
+});
+
 </script>
 <script>
 /* Frontline in Ukraine by Andreevka Mapping (https://linktr.ee/AndreevkaMapping)
@@ -4253,7 +4262,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-27 06:12 UTC';
+const FA_BUILD = '2026-12-27 06:20 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -10656,6 +10665,13 @@ function geoTitle(spec) {
 }
 
 // ------------------------------------------------------------------ the template maker (in the marker panel)
+// Open / closed state of the panel's fold-out sections, kept across redraws (and visits).
+const GEO_FOLD = (() => { try { return JSON.parse(store.get('fa-folds') || '{}'); } catch (e) { return {}; } })();
+const geoFold = (k, def) => k in GEO_FOLD ? !!GEO_FOLD[k] : def;
+$('#inspector').addEventListener('toggle', e => {
+  const k = e.target.dataset && e.target.dataset.fold; if (!k) return;
+  GEO_FOLD[k] = e.target.open; store.set('fa-folds', JSON.stringify(GEO_FOLD));
+}, true);
 let geoDate = '', geoLink = '', geoFrom = true, geoText = '', geoCat = { h: '', d: '' }, geoQ = '', geoFid = null;
 const geoThumb = (spec, label, attrs, on) => `<button type="button" class="geo-tile${on ? ' on' : ''}" ${attrs} title="${esc(label)}" aria-pressed="${!!on}"><img src="${geoUrl(spec)}" alt="" width="40" height="40" loading="lazy"><span>${esc(label)}</span></button>`;
 const geoRecent = () => { try { return JSON.parse(store.get('fa-geo-recent') || '[]').filter(x => typeof x === 'string').slice(0, 8); } catch (e) { return []; } };
@@ -10708,9 +10724,9 @@ function geoField(r) {
   rows += `<div class="two"><label class="field"><span>${esc(t('geo.date'))}</span><input type="date" id="f-gdate" value="${esc(geoDate)}"></label><label class="field"><span>${esc(t('geo.link'))}</span><input type="url" id="f-glink" value="${esc(geoLink)}" placeholder="https://" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" id="f-gfrom" ${geoFrom ? 'checked' : ''}> ${esc(t('geo.setFrom'))}</label>
     <div class="row geo-acts"><button type="button" class="btn sm primary" data-geo="fill">${esc(t('geo.fill'))}</button><button type="button" class="link-btn danger-link" data-geo="remove">${esc(t('geo.remove'))}</button></div>`;
-  return `<details class="field geo-mk" open><summary>${esc(t('geo.title'))}</summary>
+  return `<details class="field geo-mk" data-fold="geo" ${geoFold('geo', true) ? 'open' : ''}><summary>${esc(t('geo.title'))}</summary>
     <div class="geo-top"><img class="geo-prev" src="${geoUrl(s.geo)}" alt="" width="64" height="64"><div><strong>${esc(geoTitle(s.geo))}</strong><small>${esc(t('geo.help2'))}</small></div></div>
-    <details class="geo-auto" ${geoText ? 'open' : ''}><summary>${esc(t('geo.auto'))}</summary>${reader}</details>
+    <details class="geo-auto" data-fold="read" ${geoFold('read', !!geoText) ? 'open' : ''}><summary>${esc(t('geo.auto'))}</summary>${reader}</details>
     ${geoRecentRow(s.geo)}
     ${rows}
     <label class="field"><span>${esc(t('icon.size'))} <output>${s.iconSize || 42}px</output></span><input type="range" id="f-isize" min="16" max="80" step="2" value="${s.iconSize || 42}"></label></details>`;
@@ -11000,15 +11016,17 @@ const geoSure = r => r.conf >= 2;
    Reads every point's name and description, suggests an icon for each, and lets you tick which ones
    get it. One undo step for the lot.
    ========================================================================= */
-const GA = { lid: null, sub: true, skip: true, rename: false, from: true, rows: [] };
+const GA = { lid: null, sub: true, skip: true, rename: false, from: true, rows: [], skipped: 0, total: 0 };
 function gaRows() {
   const l = getLayer(GA.lid); if (!l) return [];
   const layers = GA.sub ? subtree(l) : [l], rows = [];
+  GA.skipped = 0; GA.total = 0;
   layers.forEach(x => x.group.getLayers().forEach(f => {
     const r = f._pw; if (!r || r.kind !== 'marker') return;
-    if (GA.skip && (r.style.geo || r.style.icon)) return;
+    GA.total++;
+    if (GA.skip && r.style.geo) { GA.skipped++; return; }   // only points that already have a geolocation icon
     const res = geoRead((r.name || '') + '\n' + (r.desc || ''));
-    rows.push({ id: r.id, name: r.name || t('kind.untitled'), res, on: geoSure(res) && canEditFeature(r), edit: canEditFeature(r) });
+    rows.push({ id: r.id, name: r.name || t('kind.untitled'), res, on: geoSure(res) && canEditFeature(r), edit: canEditFeature(r), had: !!(r.style.icon || r.style.geo) });
   }));
   return rows;
 }
@@ -11028,7 +11046,7 @@ function gaRender() {
     const g = geoParse(x.res.spec), sure = geoSure(x.res), none = !x.res.conf;
     const bits = [geoTitle(x.res.spec), x.res.date ? fmtGeoDate(x.res.date) : ''].filter(Boolean).join(' · ');
     return `<label class="ga-row${x.on ? ' on' : ''}${x.edit ? '' : ' off'}"><input type="checkbox" data-ga-id="${esc(x.id)}" ${x.on ? 'checked' : ''} ${x.edit ? '' : 'disabled'}>
-      <img src="${geoUrl(x.res.spec)}" alt="" width="36" height="36" loading="lazy"><span class="ga-txt"><b>${esc(x.name)}</b><small>${esc(none ? t('geo.ba.unread') : bits)}</small></span>
+      <img src="${geoUrl(x.res.spec)}" alt="" width="36" height="36" loading="lazy"><span class="ga-txt"><b>${esc(x.name)}</b><small>${esc(none ? t('geo.ba.unread') : bits)}${x.had ? ' · ' + esc(t('geo.ba.replaces')) : ''}</small></span>
       <span class="ga-conf ${sure ? 'hi' : 'lo'}">${esc(t(none ? 'geo.ba.unreadShort' : sure ? 'geo.conf.hi' : 'geo.conf.lo'))}</span></label>`;
   };
   pop.innerHTML = `<h2>${esc(t('geo.ba.title'))}: ${esc(l.name)}</h2><p class="help">${esc(t('geo.ba.help'))}</p>
@@ -11039,7 +11057,8 @@ function gaRender() {
       <label class="check"><input type="checkbox" data-ga-opt="from" ${GA.from ? 'checked' : ''}> ${esc(t('geo.ba.from'))}</label>
     </div>
     ${GA.rows.length ? `<div class="row ga-sel"><span>${esc(t('geo.ba.pick'))}</span><button type="button" class="link-btn" data-ga="all">${esc(t('geo.ba.all'))}</button><button type="button" class="link-btn" data-ga="sure">${esc(t('geo.ba.sure'))}</button><button type="button" class="link-btn" data-ga="none">${esc(t('geo.ba.noneSel'))}</button></div>
-    <div class="ga-list">${GA.rows.map(row).join('')}</div>` : `<p class="help">${esc(t('geo.ba.empty'))}</p>`}
+    <div class="ga-list">${GA.rows.map(row).join('')}</div>` : `<p class="help">${esc(GA.skipped ? t('geo.ba.allSkipped', { n: nf(GA.skipped, 0) }) : GA.total ? t('geo.ba.empty') : t(GA.sub ? 'geo.ba.noPoints' : 'geo.ba.noPointsSub'))}</p>${GA.skipped ? `<button type="button" class="btn sm" data-ga="unskip">${esc(t('geo.ba.include'))}</button>` : !GA.sub ? `<button type="button" class="btn sm" data-ga="sub">${esc(t('geo.ba.sub'))}</button>` : ''}`}
+    ${GA.rows.length && GA.skipped ? `<p class="help">${esc(t('geo.ba.someSkipped', { n: nf(GA.skipped, 0) }))}</p>` : ''}
     <div class="row ga-foot"><button type="button" class="btn primary" data-ga="apply" ${n ? '' : 'disabled'}>${esc(t('geo.ba.apply', { n: nf(n, 0) }))}</button><button type="button" class="btn ghost" data-ga="close">${esc(t('base.close'))}</button></div>`;
 }
 $('#pop').addEventListener('change', e => {
@@ -11052,6 +11071,8 @@ $('#pop').addEventListener('click', e => {
   if ($('#pop').dataset.kind !== 'geoauto') return;
   const a = e.target.closest('[data-ga]')?.dataset.ga; if (!a) return;
   if (a === 'close') { closePop(); return; }
+  if (a === 'unskip') { GA.skip = false; GA.rows = gaRows(); gaRender(); return; }
+  if (a === 'sub') { GA.sub = true; GA.rows = gaRows(); gaRender(); return; }
   if (a === 'all' || a === 'none' || a === 'sure') { GA.rows.forEach(x => { x.on = x.edit && (a === 'all' || a === 'sure' && geoSure(x.res)); }); gaRender(); return; }
   if (a === 'apply') {
     let n = 0;
@@ -11129,7 +11150,7 @@ function hlEditor(spec) {
 }
 function hlField(r) {
   if (!r.style.hl) return `<div class="field hl-box"><span>${esc(t('hl.title'))}</span><button type="button" class="btn sm" data-hl="on">${icon('circle')}<span>${esc(t('hl.add'))}</span></button><small>${esc(t('hl.help'))}</small></div>`;
-  return `<details class="field hl-box" open><summary>${esc(t('hl.title'))}</summary>${hlEditor(r.style.hl)}<button type="button" class="link-btn danger-link" data-hl="off">${esc(t('hl.remove'))}</button></details>`;
+  return `<details class="field hl-box" data-fold="hl" ${geoFold('hl', true) ? 'open' : ''}><summary>${esc(t('hl.title'))}</summary>${hlEditor(r.style.hl)}<button type="button" class="link-btn danger-link" data-hl="off">${esc(t('hl.remove'))}</button></details>`;
 }
 // Apply a change to the highlight of every point in ids. later: commit soon (sliders) instead of now.
 function hlApply(ids, fn, later) {
