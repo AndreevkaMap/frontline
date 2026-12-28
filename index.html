@@ -63,7 +63,25 @@ a{color:var(--accent)}
 /* Floating "islands" instead of full-width bars, so the map runs edge to edge (DeepState-style). */
 .isl{display:flex;align-items:center;gap:4px;padding:5px;min-width:0;background:color-mix(in srgb, var(--ink) 93%, transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.06);border-radius:12px;box-shadow:var(--shadow);pointer-events:auto}
 .isl-brand{flex:none;padding-right:10px}
-.isl-tools{flex:0 1 auto}
+.isl-tools{flex:0 1 auto;margin-left:auto}
+.isl-maps{flex:0 1 auto;min-width:0;max-width:min(720px,52vw);gap:2px}
+.sm-tabs{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}.sm-tabs::-webkit-scrollbar{display:none}
+.sm-tab{flex:none;height:34px;max-width:200px;display:inline-flex;align-items:center;gap:5px;padding:0 11px;border:0;border-radius:8px;background:transparent;color:color-mix(in srgb,var(--on-ink) 78%,transparent);font:inherit;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.sm-tab>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.sm-tab:hover{background:rgba(255,255,255,.08);color:var(--on-ink)}
+.sm-tab.is-cur{background:var(--on-ink);color:var(--ink)}.sm-tab.is-off{font-style:italic;cursor:default}.sm-tab.is-draft{background:rgba(255,255,255,.16);color:var(--on-ink)}
+.sm-home svg{width:13px;height:13px;display:block}
+.sm-arrow svg{transform:rotate(90deg);width:15px;height:15px}.sm-arrow.sm-next svg{transform:rotate(-90deg)}
+.sm-wrap{position:relative;flex:none}.sm-more{gap:4px}.sm-count{font-size:12px;font-weight:700;opacity:.8}.sm-more.is-busy{opacity:.6}
+.sm-menu{left:auto;right:0;min-width:300px}
+.sm-row{display:flex;align-items:center;gap:2px;border-radius:7px}.sm-row.is-cur{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.sm-go{flex:1;min-width:0;display:flex;align-items:center;gap:9px;border:0;background:transparent;color:var(--fg);padding:8px 8px;border-radius:7px;text-align:left;font:inherit;cursor:pointer}.sm-go:hover{background:var(--hover,rgba(0,0,0,.05))}
+.sm-go svg{width:15px;height:15px;flex:none;color:var(--accent)}.sm-dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none;margin:0 4px}
+.sm-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sm-go small{color:var(--accent);font-size:11px;font-weight:600}
+.sm-acts{display:flex;gap:0;flex:none}.sm-acts .icon-btn svg{width:14px;height:14px}.sm-acts [data-sm="up"] svg{transform:rotate(180deg)}.sm-acts .is-on{color:var(--accent);opacity:1}
+.sm-ren{flex:1;min-width:0;margin:4px}.sm-form{display:flex;flex-direction:column;gap:6px;padding:6px 8px 8px}.sm-pad{padding:4px 10px;display:block}
+@media (max-width:760px){.isl-maps{max-width:calc(100vw - 20px);order:3;flex-basis:100%}.topbar{flex-wrap:wrap}.isl-maps .sm-arrow{display:none}}
+
 .tb-btn{height:34px;min-width:34px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;background:transparent;color:var(--on-ink);white-space:nowrap}
 .tb-btn:hover{background:var(--ink-2)}
 a.tb-btn{text-decoration:none}
@@ -824,6 +842,11 @@ body.np-meta .desc-view:hover{background:transparent}
 .icn img{width:100%;height:100%;max-width:32px;max-height:32px;object-fit:contain;display:block}
 .omc-src{display:flex;align-items:center;gap:4px;cursor:grab}.omc-src>label{flex:1;min-width:0}.omc-grip{color:var(--muted);font-size:13px;line-height:1;padding:0 2px;cursor:grab}
 .omc-all{display:inline-flex;align-items:center;gap:4px;cursor:grab}
+#pop.omc-choose{width:min(340px,calc(100vw - 16px))}.omc-dest{display:flex;flex-direction:column;max-height:min(52vh,380px);overflow:auto;margin:4px 0 8px;border:1px solid var(--line);border-radius:8px;padding:3px}
+.omc-to{display:flex!important;align-items:center;gap:7px;padding-left:calc(8px + var(--d,0) * 14px)!important}.omc-to .lyr-dot{width:10px;height:10px;flex:none;pointer-events:none}.omc-ln{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.omc-to small{color:var(--muted)}
+.omc-tag{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:999px;padding:1px 6px}.omc-tag svg{width:11px;height:11px}
+.ol-pull{color:var(--accent)}.ol-pull.is-busy svg{animation:olspin 1s linear infinite}@keyframes olspin{to{transform:rotate(360deg)}}
+.ol-box .ol-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}.ol-box .ol-row span{font-size:12.5px}.ol-box .ol-row small{color:var(--muted);font-size:11px}.ol-all{color:var(--accent)}
 .omc-pop{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.omc-pop small{color:var(--muted);font-size:11px}.omc-btn{cursor:grab;align-self:flex-start;display:inline-flex;gap:6px;align-items:center}
 body.omc-dragging #layerList{outline:2px dashed var(--accent);outline-offset:-3px;border-radius:8px}
 #layerList .lyr.omc-into{box-shadow:inset 0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px}
@@ -861,6 +884,11 @@ body.omc-dragging #layerList{outline:2px dashed var(--accent);outline-offset:-3p
 .ga-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid var(--line);cursor:pointer}.ga-row:last-child{border-bottom:0}.ga-row.off{opacity:.5}
 .ga-row:not(.on) img{opacity:.55}.ga-txt{flex:1;min-width:0;display:flex;flex-direction:column}.ga-txt b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ga-txt small{font-size:11.5px;color:var(--muted)}
 .ga-conf{font-size:10.5px;padding:2px 6px;border-radius:999px;white-space:nowrap}.ga-conf.hi{background:color-mix(in srgb,#2e7d32 22%,transparent)}.ga-conf.lo{background:color-mix(in srgb,#f9a825 25%,transparent)}
+.ga-fix{display:flex;align-items:center;gap:6px;flex:none}.ga-fix select{font-size:11.5px;padding:2px 4px;max-width:150px}
+.ga-sides{display:inline-flex;gap:3px}.ga-sides button{width:18px;height:18px;border-radius:50%;background:var(--c);border:2px solid transparent;cursor:pointer;padding:0;opacity:.45}
+.ga-sides button[aria-pressed=true]{opacity:1;border-color:#fff;box-shadow:0 0 0 1.5px var(--c)}
+#pop.ga-pop{width:min(640px,calc(100vw - 24px));max-width:none}
+.ga-row{flex-wrap:wrap}.ga-fix{order:5;width:100%;padding:2px 0 2px 70px}.ga-txt{flex:1 1 200px}
 .ga-foot{gap:8px;margin-top:6px}
 @media (max-width:560px){.ga-opts{grid-template-columns:1fr}}
 .geo-mk{border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--panel);gap:8px}
@@ -1118,6 +1146,7 @@ body.clean .clean-date:not([hidden]){display:block;position:absolute;top:12px;le
   <div class="presence" id="presence" hidden></div>
   <a class="tb-btn wide embed-only" id="openFull" target="_blank" rel="noopener" data-icon="fit"><span data-i18n="sync.openFull"></span></a>
  </div>
+ <div class="isl isl-maps" id="siteMaps" hidden></div>
  <div class="isl isl-tools">
   <div class="search">
     <span data-icon="search"></span>
@@ -4262,12 +4291,37 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 });
 
 (function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
-  en: {"omc.notLoaded": "That map hasn’t loaded yet. Switch it on first.", "omc.empty": "Nothing to copy there.", "omc.done": "Copied {nf} into “{layer}”", "omc.doneMany": "Copied {nf} into {nl}", "omc.all": "Copy shown layers", "omc.allTip": "Copy every layer shown here into your map (drag onto one of your layers to put them all in it)", "omc.help": "Drag a layer onto one of your layers to copy it there, or onto empty space in your list for a new layer. The copy button makes it a new layer of yours.", "omc.dragTip": "Drag onto one of your layers to copy", "omc.copyLayer": "Copy this layer into my map", "omc.copyItem": "Copy to my map", "omc.itemHelp": "Click to put it in your active layer, or drag it onto one of your layers."},
-  uk: {"omc.notLoaded": "Ця мапа ще не завантажилась. Спершу увімкніть її.", "omc.empty": "Тут нічого копіювати.", "omc.done": "Скопійовано {nf} у «{layer}»", "omc.doneMany": "Скопійовано {nf} у {nl}", "omc.all": "Копіювати показані шари", "omc.allTip": "Скопіювати всі показані тут шари у вашу мапу (перетягніть на свій шар, щоб покласти все в нього)", "omc.help": "Перетягніть шар на один із ваших шарів, щоб скопіювати туди, або на порожнє місце списку для нового шару. Кнопка копіювання робить його вашим новим шаром.", "omc.dragTip": "Перетягніть на свій шар, щоб скопіювати", "omc.copyLayer": "Скопіювати цей шар у мою мапу", "omc.copyItem": "Скопіювати в мою мапу", "omc.itemHelp": "Натисніть, щоб покласти в активний шар, або перетягніть на свій шар."},
-  pl: {"omc.notLoaded": "Ta mapa jeszcze się nie wczytała. Najpierw ją włącz.", "omc.empty": "Nie ma tu nic do skopiowania.", "omc.done": "Skopiowano {nf} do „{layer}”", "omc.doneMany": "Skopiowano {nf} do {nl}", "omc.all": "Kopiuj widoczne warstwy", "omc.allTip": "Skopiuj wszystkie widoczne tu warstwy do swojej mapy (przeciągnij na swoją warstwę, by włożyć wszystko do niej)", "omc.help": "Przeciągnij warstwę na jedną ze swoich warstw, by ją tam skopiować, lub na puste miejsce listy, by utworzyć nową. Przycisk kopiowania tworzy z niej twoją nową warstwę.", "omc.dragTip": "Przeciągnij na swoją warstwę, by skopiować", "omc.copyLayer": "Skopiuj tę warstwę do mojej mapy", "omc.copyItem": "Kopiuj do mojej mapy", "omc.itemHelp": "Kliknij, by włożyć do aktywnej warstwy, lub przeciągnij na swoją warstwę."},
-  de: {"omc.notLoaded": "Diese Karte ist noch nicht geladen. Zuerst einschalten.", "omc.empty": "Hier gibt es nichts zu kopieren.", "omc.done": "{nf} nach „{layer}“ kopiert", "omc.doneMany": "{nf} in {nl} kopiert", "omc.all": "Sichtbare Ebenen kopieren", "omc.allTip": "Alle hier sichtbaren Ebenen in Ihre Karte kopieren (auf eine Ihrer Ebenen ziehen, um alles dort abzulegen)", "omc.help": "Ziehen Sie eine Ebene auf eine Ihrer Ebenen, um sie dorthin zu kopieren, oder auf freien Platz in Ihrer Liste für eine neue Ebene. Der Kopieren-Knopf macht daraus eine neue Ebene.", "omc.dragTip": "Auf eine Ihrer Ebenen ziehen zum Kopieren", "omc.copyLayer": "Diese Ebene in meine Karte kopieren", "omc.copyItem": "In meine Karte kopieren", "omc.itemHelp": "Klicken, um es in Ihre aktive Ebene zu legen, oder auf eine Ihrer Ebenen ziehen."},
-  fr: {"omc.notLoaded": "Cette carte n’est pas encore chargée. Activez-la d’abord.", "omc.empty": "Rien à copier ici.", "omc.done": "{nf} copiés dans « {layer} »", "omc.doneMany": "{nf} copiés dans {nl}", "omc.all": "Copier les calques affichés", "omc.allTip": "Copier tous les calques affichés ici dans votre carte (glissez sur un de vos calques pour tout y mettre)", "omc.help": "Glissez un calque sur un de vos calques pour l’y copier, ou sur un espace vide de votre liste pour un nouveau calque. Le bouton copier en fait un nouveau calque.", "omc.dragTip": "Glissez sur un de vos calques pour copier", "omc.copyLayer": "Copier ce calque dans ma carte", "omc.copyItem": "Copier dans ma carte", "omc.itemHelp": "Cliquez pour le mettre dans votre calque actif, ou glissez-le sur un de vos calques."},
-  ru: {"omc.notLoaded": "Эта карта ещё не загрузилась. Сначала включите её.", "omc.empty": "Здесь нечего копировать.", "omc.done": "Скопировано {nf} в «{layer}»", "omc.doneMany": "Скопировано {nf} в {nl}", "omc.all": "Копировать показанные слои", "omc.allTip": "Скопировать все показанные здесь слои в вашу карту (перетащите на свой слой, чтобы положить всё в него)", "omc.help": "Перетащите слой на один из ваших слоёв, чтобы скопировать туда, или на пустое место списка для нового слоя. Кнопка копирования делает его вашим новым слоем.", "omc.dragTip": "Перетащите на свой слой, чтобы скопировать", "omc.copyLayer": "Скопировать этот слой в мою карту", "omc.copyItem": "Скопировать в мою карту", "omc.itemHelp": "Нажмите, чтобы положить в активный слой, или перетащите на свой слой."}
+  en: {"omc.notLoaded": "That map hasn’t loaded yet. Switch it on first.", "omc.empty": "Nothing to copy there.", "omc.done": "Copied {nf} into “{layer}”", "omc.doneMany": "Copied {nf} into {nl}", "omc.all": "Copy shown layers", "omc.allTip": "Copy every layer shown here into your map (drag onto one of your layers to put them all in it)", "omc.help": "Drag a layer onto one of your layers to copy it there, or onto empty space in your list for a new layer. The copy button lets you pick one of your layers or a new one.", "omc.dragTip": "Drag onto one of your layers to copy", "omc.copyLayer": "Copy this layer into my map", "omc.copyItem": "Copy to my map", "omc.itemHelp": "Click to put it in your active layer, or drag it onto one of your layers."},
+  uk: {"omc.notLoaded": "Ця мапа ще не завантажилась. Спершу увімкніть її.", "omc.empty": "Тут нічого копіювати.", "omc.done": "Скопійовано {nf} у «{layer}»", "omc.doneMany": "Скопійовано {nf} у {nl}", "omc.all": "Копіювати показані шари", "omc.allTip": "Скопіювати всі показані тут шари у вашу мапу (перетягніть на свій шар, щоб покласти все в нього)", "omc.help": "Перетягніть шар на один із ваших шарів, щоб скопіювати туди, або на порожнє місце списку для нового шару. Кнопка копіювання дає вибрати ваш шар або новий.", "omc.dragTip": "Перетягніть на свій шар, щоб скопіювати", "omc.copyLayer": "Скопіювати цей шар у мою мапу", "omc.copyItem": "Скопіювати в мою мапу", "omc.itemHelp": "Натисніть, щоб покласти в активний шар, або перетягніть на свій шар."},
+  pl: {"omc.notLoaded": "Ta mapa jeszcze się nie wczytała. Najpierw ją włącz.", "omc.empty": "Nie ma tu nic do skopiowania.", "omc.done": "Skopiowano {nf} do „{layer}”", "omc.doneMany": "Skopiowano {nf} do {nl}", "omc.all": "Kopiuj widoczne warstwy", "omc.allTip": "Skopiuj wszystkie widoczne tu warstwy do swojej mapy (przeciągnij na swoją warstwę, by włożyć wszystko do niej)", "omc.help": "Przeciągnij warstwę na jedną ze swoich warstw, by ją tam skopiować, lub na puste miejsce listy, by utworzyć nową. Przycisk kopiowania pozwala wybrać twoją warstwę lub nową.", "omc.dragTip": "Przeciągnij na swoją warstwę, by skopiować", "omc.copyLayer": "Skopiuj tę warstwę do mojej mapy", "omc.copyItem": "Kopiuj do mojej mapy", "omc.itemHelp": "Kliknij, by włożyć do aktywnej warstwy, lub przeciągnij na swoją warstwę."},
+  de: {"omc.notLoaded": "Diese Karte ist noch nicht geladen. Zuerst einschalten.", "omc.empty": "Hier gibt es nichts zu kopieren.", "omc.done": "{nf} nach „{layer}“ kopiert", "omc.doneMany": "{nf} in {nl} kopiert", "omc.all": "Sichtbare Ebenen kopieren", "omc.allTip": "Alle hier sichtbaren Ebenen in Ihre Karte kopieren (auf eine Ihrer Ebenen ziehen, um alles dort abzulegen)", "omc.help": "Ziehen Sie eine Ebene auf eine Ihrer Ebenen, um sie dorthin zu kopieren, oder auf freien Platz in Ihrer Liste für eine neue Ebene. Mit dem Kopieren-Knopf wählen Sie eine Ihrer Ebenen oder eine neue.", "omc.dragTip": "Auf eine Ihrer Ebenen ziehen zum Kopieren", "omc.copyLayer": "Diese Ebene in meine Karte kopieren", "omc.copyItem": "In meine Karte kopieren", "omc.itemHelp": "Klicken, um es in Ihre aktive Ebene zu legen, oder auf eine Ihrer Ebenen ziehen."},
+  fr: {"omc.notLoaded": "Cette carte n’est pas encore chargée. Activez-la d’abord.", "omc.empty": "Rien à copier ici.", "omc.done": "{nf} copiés dans « {layer} »", "omc.doneMany": "{nf} copiés dans {nl}", "omc.all": "Copier les calques affichés", "omc.allTip": "Copier tous les calques affichés ici dans votre carte (glissez sur un de vos calques pour tout y mettre)", "omc.help": "Glissez un calque sur un de vos calques pour l’y copier, ou sur un espace vide de votre liste pour un nouveau calque. Le bouton copier permet de choisir un de vos calques ou un nouveau.", "omc.dragTip": "Glissez sur un de vos calques pour copier", "omc.copyLayer": "Copier ce calque dans ma carte", "omc.copyItem": "Copier dans ma carte", "omc.itemHelp": "Cliquez pour le mettre dans votre calque actif, ou glissez-le sur un de vos calques."},
+  ru: {"omc.notLoaded": "Эта карта ещё не загрузилась. Сначала включите её.", "omc.empty": "Здесь нечего копировать.", "omc.done": "Скопировано {nf} в «{layer}»", "omc.doneMany": "Скопировано {nf} в {nl}", "omc.all": "Копировать показанные слои", "omc.allTip": "Скопировать все показанные здесь слои в вашу карту (перетащите на свой слой, чтобы положить всё в него)", "omc.help": "Перетащите слой на один из ваших слоёв, чтобы скопировать туда, или на пустое место списка для нового слоя. Кнопка копирования даёт выбрать ваш слой или новый.", "omc.dragTip": "Перетащите на свой слой, чтобы скопировать", "omc.copyLayer": "Скопировать этот слой в мою карту", "omc.copyItem": "Скопировать в мою карту", "omc.itemHelp": "Нажмите, чтобы положить в активный слой, или перетащите на свой слой."}
+});
+
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: {"geo.ba.edited": "Edited"},
+  uk: {"geo.ba.edited": "Змінено"},
+  pl: {"geo.ba.edited": "Zmienione"},
+  de: {"geo.ba.edited": "Geändert"},
+  fr: {"geo.ba.edited": "Modifié"},
+  ru: {"geo.ba.edited": "Изменено"}
+});
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: {"omc.into": "Copy “{name}” into…", "omc.allLayers": "all shown layers", "omc.newLayer": "A new layer", "omc.newLayers": "New layers (one per layer)", "omc.linked": "linked", "omc.keepLinked": "Keep linked so I can pull new items later", "omc.keepHelp": "Pulling only adds what’s new on that map. Anything already in your layer, or anything you deleted from it, is skipped.", "omc.skipped": "{n} already there", "omc.allThere": "Everything is already in “{layer}”", "omc.linkedNote": "linked", "omc.pull": "Pull new items", "omc.pullTip": "Pull new items from {src}", "omc.pullHelp": "Adds only what was added on that map since. No doubles.", "omc.follows": "Follows", "omc.lastPull": "last pulled {time}", "omc.pulled": "Pulled {nf} into {layer}", "omc.nothingNew": "Nothing new on that map", "omc.pullFail": "{n} map(s) couldn’t be loaded", "omc.pullGone": "{n} source layer(s) not found (renamed or removed)", "omc.pullMid": "Pull new into my linked layers ({n})", "omc.pullMidTip": "Pull new items into {nl}"},
+  uk: {"omc.into": "Скопіювати «{name}» у…", "omc.allLayers": "усі показані шари", "omc.newLayer": "Новий шар", "omc.newLayers": "Нові шари (по одному на шар)", "omc.linked": "пов’язаний", "omc.keepLinked": "Залишити зв’язок, щоб потім підтягувати нове", "omc.keepHelp": "Оновлення додає лише нове з тієї мапи. Те, що вже є у вашому шарі, або що ви з нього видалили, пропускається.", "omc.skipped": "{n} вже є", "omc.allThere": "Усе вже є в «{layer}»", "omc.linkedNote": "пов’язано", "omc.pull": "Підтягнути нове", "omc.pullTip": "Підтягнути нове з {src}", "omc.pullHelp": "Додає лише те, що з’явилось на тій мапі відтоді. Без дублів.", "omc.follows": "Стежить за", "omc.lastPull": "востаннє {time}", "omc.pulled": "Підтягнуто {nf} у {layer}", "omc.nothingNew": "На тій мапі нічого нового", "omc.pullFail": "Не вдалося завантажити мап: {n}", "omc.pullGone": "Не знайдено шарів-джерел: {n} (перейменовані чи видалені)", "omc.pullMid": "Підтягнути нове в мої пов’язані шари ({n})", "omc.pullMidTip": "Підтягнути нове в {nl}"},
+  pl: {"omc.into": "Skopiuj „{name}” do…", "omc.allLayers": "wszystkie widoczne warstwy", "omc.newLayer": "Nowa warstwa", "omc.newLayers": "Nowe warstwy (po jednej na warstwę)", "omc.linked": "połączona", "omc.keepLinked": "Zachowaj połączenie, by później pobierać nowe", "omc.keepHelp": "Pobieranie dodaje tylko to, co nowe na tamtej mapie. To, co już jest w twojej warstwie lub co z niej usunąłeś, jest pomijane.", "omc.skipped": "{n} już jest", "omc.allThere": "Wszystko już jest w „{layer}”", "omc.linkedNote": "połączono", "omc.pull": "Pobierz nowe", "omc.pullTip": "Pobierz nowe z {src}", "omc.pullHelp": "Dodaje tylko to, co pojawiło się tam od tego czasu. Bez duplikatów.", "omc.follows": "Śledzi", "omc.lastPull": "ostatnio {time}", "omc.pulled": "Pobrano {nf} do {layer}", "omc.nothingNew": "Na tamtej mapie nic nowego", "omc.pullFail": "Nie udało się wczytać map: {n}", "omc.pullGone": "Nie znaleziono warstw źródłowych: {n} (zmienione lub usunięte)", "omc.pullMid": "Pobierz nowe do moich połączonych warstw ({n})", "omc.pullMidTip": "Pobierz nowe do {nl}"},
+  de: {"omc.into": "„{name}“ kopieren nach…", "omc.allLayers": "alle sichtbaren Ebenen", "omc.newLayer": "Neue Ebene", "omc.newLayers": "Neue Ebenen (je Ebene eine)", "omc.linked": "verknüpft", "omc.keepLinked": "Verknüpft lassen, um später Neues zu holen", "omc.keepHelp": "Beim Aktualisieren kommt nur Neues von dieser Karte dazu. Was schon in Ihrer Ebene ist oder was Sie daraus gelöscht haben, wird übersprungen.", "omc.skipped": "{n} schon vorhanden", "omc.allThere": "Alles ist schon in „{layer}“", "omc.linkedNote": "verknüpft", "omc.pull": "Neues holen", "omc.pullTip": "Neues holen von {src}", "omc.pullHelp": "Fügt nur hinzu, was dort seitdem dazukam. Keine Doppelten.", "omc.follows": "Folgt", "omc.lastPull": "zuletzt {time}", "omc.pulled": "{nf} nach {layer} geholt", "omc.nothingNew": "Nichts Neues auf dieser Karte", "omc.pullFail": "{n} Karte(n) nicht ladbar", "omc.pullGone": "{n} Quellebene(n) nicht gefunden (umbenannt oder entfernt)", "omc.pullMid": "Neues in meine verknüpften Ebenen holen ({n})", "omc.pullMidTip": "Neues holen in {nl}"},
+  fr: {"omc.into": "Copier « {name} » dans…", "omc.allLayers": "tous les calques affichés", "omc.newLayer": "Un nouveau calque", "omc.newLayers": "Nouveaux calques (un par calque)", "omc.linked": "lié", "omc.keepLinked": "Garder le lien pour récupérer les nouveautés plus tard", "omc.keepHelp": "La mise à jour n’ajoute que ce qui est nouveau sur cette carte. Ce qui est déjà dans votre calque, ou que vous en avez supprimé, est ignoré.", "omc.skipped": "{n} déjà présents", "omc.allThere": "Tout est déjà dans « {layer} »", "omc.linkedNote": "lié", "omc.pull": "Récupérer les nouveautés", "omc.pullTip": "Récupérer les nouveautés de {src}", "omc.pullHelp": "N’ajoute que ce qui est apparu là-bas depuis. Sans doublons.", "omc.follows": "Suit", "omc.lastPull": "dernière fois {time}", "omc.pulled": "{nf} récupérés dans {layer}", "omc.nothingNew": "Rien de nouveau sur cette carte", "omc.pullFail": "{n} carte(s) impossible(s) à charger", "omc.pullGone": "{n} calque(s) source introuvable(s) (renommé ou supprimé)", "omc.pullMid": "Récupérer les nouveautés dans mes calques liés ({n})", "omc.pullMidTip": "Récupérer les nouveautés dans {nl}"},
+  ru: {"omc.into": "Скопировать «{name}» в…", "omc.allLayers": "все показанные слои", "omc.newLayer": "Новый слой", "omc.newLayers": "Новые слои (по одному на слой)", "omc.linked": "связан", "omc.keepLinked": "Сохранить связь, чтобы потом подтягивать новое", "omc.keepHelp": "Обновление добавляет только новое с той карты. То, что уже есть в вашем слое или что вы из него удалили, пропускается.", "omc.skipped": "{n} уже есть", "omc.allThere": "Всё уже есть в «{layer}»", "omc.linkedNote": "связано", "omc.pull": "Подтянуть новое", "omc.pullTip": "Подтянуть новое из {src}", "omc.pullHelp": "Добавляет только то, что появилось там с тех пор. Без дублей.", "omc.follows": "Следит за", "omc.lastPull": "последний раз {time}", "omc.pulled": "Подтянуто {nf} в {layer}", "omc.nothingNew": "На той карте ничего нового", "omc.pullFail": "Не удалось загрузить карт: {n}", "omc.pullGone": "Не найдено слоёв-источников: {n} (переименованы или удалены)", "omc.pullMid": "Подтянуть новое в мои связанные слои ({n})", "omc.pullMidTip": "Подтянуть новое в {nl}"}
+});
+(function (add) { Object.keys(add).forEach(function (l) { Object.assign(window.FA_STRINGS[l], add[l]); }); })({
+  en: {"sm.maps": "Maps on this site", "sm.prev": "Previous map ({)", "sm.next": "Next map (})", "sm.here": "open", "sm.local": "My local draft", "sm.localShort": "Draft", "sm.notListed": "This map isn’t on the site’s list", "sm.empty": "No maps on the list yet.", "sm.up": "Move up", "sm.down": "Move down", "sm.rename": "Rename on the list", "sm.save": "Save", "sm.setHome": "Make this the main map (opens at the site’s address)", "sm.isHome": "Main map: opens at the site’s address", "sm.remove": "Take off the list (the map itself stays)", "sm.add": "Add this map to the list", "sm.new": "New map on this site…", "sm.newName": "Name", "sm.newPh": "e.g. Kursk, Pokrovsk", "sm.copyOthers": "Show the same Other maps as this one ({n})", "sm.copyStyles": "Bring my saved styles and icons", "sm.create": "Create and open", "sm.newHelp": "A new published map with its own layers, people and Other maps. Change any of them later without touching the others.", "sm.byLink": "Add a map by its link", "sm.help": "Visitors see these as tabs at the top and switch instantly, without reloading. Each map keeps its own layers, people and Other maps.", "sm.claim": "Manage this site’s maps", "sm.signInClaim": "Sign in to manage this site’s maps", "sm.claimHelp": "Makes you the site’s manager: you choose which maps visitors can switch between. Only you can change the list.", "sm.claimed": "You now manage this site’s maps", "sm.managedBy": "This site’s maps are managed by {name}", "sm.notOwner": "Only the site’s manager can change this list", "sm.already": "That map is already on the list", "sm.badLink": "That isn’t a map link from this site", "sm.added": "Added to the site’s maps", "sm.removed": "Taken off the list", "sm.homeSet": "That map now opens at the site’s address", "sm.created": "Created “{name}”", "sm.creating": "Creating the map…", "sm.switchErr": "Couldn’t open that map", "sm.private": "it’s private"},
+  uk: {"sm.maps": "Мапи на цьому сайті", "sm.prev": "Попередня мапа ({)", "sm.next": "Наступна мапа (})", "sm.here": "відкрита", "sm.local": "Моя локальна чернетка", "sm.localShort": "Чернетка", "sm.notListed": "Цієї мапи немає у списку сайту", "sm.empty": "У списку ще немає мап.", "sm.up": "Вище", "sm.down": "Нижче", "sm.rename": "Перейменувати у списку", "sm.save": "Зберегти", "sm.setHome": "Зробити головною (відкривається за адресою сайту)", "sm.isHome": "Головна мапа: відкривається за адресою сайту", "sm.remove": "Прибрати зі списку (сама мапа лишається)", "sm.add": "Додати цю мапу до списку", "sm.new": "Нова мапа на цьому сайті…", "sm.newName": "Назва", "sm.newPh": "напр. Курськ, Покровськ", "sm.copyOthers": "Показувати ті самі інші мапи, що й тут ({n})", "sm.copyStyles": "Взяти мої збережені стилі та іконки", "sm.create": "Створити й відкрити", "sm.newHelp": "Нова опублікована мапа зі своїми шарами, людьми та іншими мапами. Будь-що з цього можна змінити окремо від інших.", "sm.byLink": "Додати мапу за посиланням", "sm.help": "Відвідувачі бачать їх як вкладки вгорі й перемикаються миттєво, без перезавантаження. Кожна мапа має свої шари, людей та інші мапи.", "sm.claim": "Керувати мапами цього сайту", "sm.signInClaim": "Увійти, щоб керувати мапами сайту", "sm.claimHelp": "Робить вас керівником сайту: ви вибираєте, між якими мапами перемикаються відвідувачі. Змінювати список можете лише ви.", "sm.claimed": "Тепер ви керуєте мапами цього сайту", "sm.managedBy": "Мапами цього сайту керує {name}", "sm.notOwner": "Змінювати цей список може лише керівник сайту", "sm.already": "Ця мапа вже у списку", "sm.badLink": "Це не посилання на мапу з цього сайту", "sm.added": "Додано до мап сайту", "sm.removed": "Прибрано зі списку", "sm.homeSet": "Тепер ця мапа відкривається за адресою сайту", "sm.created": "Створено «{name}»", "sm.creating": "Створюю мапу…", "sm.switchErr": "Не вдалося відкрити цю мапу", "sm.private": "вона приватна"},
+  pl: {"sm.maps": "Mapy na tej stronie", "sm.prev": "Poprzednia mapa ({)", "sm.next": "Następna mapa (})", "sm.here": "otwarta", "sm.local": "Mój lokalny szkic", "sm.localShort": "Szkic", "sm.notListed": "Tej mapy nie ma na liście strony", "sm.empty": "Na liście nie ma jeszcze map.", "sm.up": "W górę", "sm.down": "W dół", "sm.rename": "Zmień nazwę na liście", "sm.save": "Zapisz", "sm.setHome": "Ustaw jako główną (otwiera się pod adresem strony)", "sm.isHome": "Mapa główna: otwiera się pod adresem strony", "sm.remove": "Usuń z listy (sama mapa zostaje)", "sm.add": "Dodaj tę mapę do listy", "sm.new": "Nowa mapa na tej stronie…", "sm.newName": "Nazwa", "sm.newPh": "np. Kursk, Pokrowsk", "sm.copyOthers": "Pokazuj te same inne mapy co tutaj ({n})", "sm.copyStyles": "Weź moje zapisane style i ikony", "sm.create": "Utwórz i otwórz", "sm.newHelp": "Nowa opublikowana mapa z własnymi warstwami, osobami i innymi mapami. Każdą z tych rzeczy zmienisz później niezależnie.", "sm.byLink": "Dodaj mapę przez link", "sm.help": "Odwiedzający widzą je jako karty u góry i przełączają się natychmiast, bez przeładowania. Każda mapa ma własne warstwy, osoby i inne mapy.", "sm.claim": "Zarządzaj mapami tej strony", "sm.signInClaim": "Zaloguj się, by zarządzać mapami strony", "sm.claimHelp": "Czyni cię zarządcą strony: wybierasz, między którymi mapami przełączają się odwiedzający. Tylko ty możesz zmieniać listę.", "sm.claimed": "Zarządzasz teraz mapami tej strony", "sm.managedBy": "Mapami tej strony zarządza {name}", "sm.notOwner": "Tylko zarządca strony może zmieniać tę listę", "sm.already": "Ta mapa już jest na liście", "sm.badLink": "To nie jest link do mapy z tej strony", "sm.added": "Dodano do map strony", "sm.removed": "Usunięto z listy", "sm.homeSet": "Ta mapa otwiera się teraz pod adresem strony", "sm.created": "Utworzono „{name}”", "sm.creating": "Tworzę mapę…", "sm.switchErr": "Nie udało się otworzyć tej mapy", "sm.private": "jest prywatna"},
+  de: {"sm.maps": "Karten auf dieser Seite", "sm.prev": "Vorige Karte ({)", "sm.next": "Nächste Karte (})", "sm.here": "offen", "sm.local": "Mein lokaler Entwurf", "sm.localShort": "Entwurf", "sm.notListed": "Diese Karte steht nicht auf der Liste der Seite", "sm.empty": "Noch keine Karten auf der Liste.", "sm.up": "Nach oben", "sm.down": "Nach unten", "sm.rename": "Auf der Liste umbenennen", "sm.save": "Speichern", "sm.setHome": "Zur Hauptkarte machen (öffnet unter der Adresse der Seite)", "sm.isHome": "Hauptkarte: öffnet unter der Adresse der Seite", "sm.remove": "Von der Liste nehmen (die Karte selbst bleibt)", "sm.add": "Diese Karte zur Liste hinzufügen", "sm.new": "Neue Karte auf dieser Seite…", "sm.newName": "Name", "sm.newPh": "z. B. Kursk, Pokrowsk", "sm.copyOthers": "Dieselben anderen Karten zeigen wie hier ({n})", "sm.copyStyles": "Meine gespeicherten Stile und Symbole mitnehmen", "sm.create": "Erstellen und öffnen", "sm.newHelp": "Eine neue veröffentlichte Karte mit eigenen Ebenen, Personen und anderen Karten. Alles davon lässt sich später getrennt ändern.", "sm.byLink": "Karte über ihren Link hinzufügen", "sm.help": "Besucher sehen sie als Reiter oben und wechseln sofort, ohne Neuladen. Jede Karte hat ihre eigenen Ebenen, Personen und anderen Karten.", "sm.claim": "Karten dieser Seite verwalten", "sm.signInClaim": "Anmelden, um die Karten der Seite zu verwalten", "sm.claimHelp": "Macht Sie zum Verwalter der Seite: Sie bestimmen, zwischen welchen Karten Besucher wechseln. Nur Sie können die Liste ändern.", "sm.claimed": "Sie verwalten jetzt die Karten dieser Seite", "sm.managedBy": "Die Karten dieser Seite verwaltet {name}", "sm.notOwner": "Nur der Verwalter der Seite kann diese Liste ändern", "sm.already": "Diese Karte ist schon auf der Liste", "sm.badLink": "Das ist kein Kartenlink dieser Seite", "sm.added": "Zu den Karten der Seite hinzugefügt", "sm.removed": "Von der Liste genommen", "sm.homeSet": "Diese Karte öffnet jetzt unter der Adresse der Seite", "sm.created": "„{name}“ erstellt", "sm.creating": "Karte wird erstellt…", "sm.switchErr": "Diese Karte ließ sich nicht öffnen", "sm.private": "sie ist privat"},
+  fr: {"sm.maps": "Cartes de ce site", "sm.prev": "Carte précédente ({)", "sm.next": "Carte suivante (})", "sm.here": "ouverte", "sm.local": "Mon brouillon local", "sm.localShort": "Brouillon", "sm.notListed": "Cette carte n’est pas dans la liste du site", "sm.empty": "Aucune carte dans la liste pour l’instant.", "sm.up": "Monter", "sm.down": "Descendre", "sm.rename": "Renommer dans la liste", "sm.save": "Enregistrer", "sm.setHome": "En faire la carte principale (s’ouvre à l’adresse du site)", "sm.isHome": "Carte principale : s’ouvre à l’adresse du site", "sm.remove": "Retirer de la liste (la carte reste)", "sm.add": "Ajouter cette carte à la liste", "sm.new": "Nouvelle carte sur ce site…", "sm.newName": "Nom", "sm.newPh": "ex. Koursk, Pokrovsk", "sm.copyOthers": "Afficher les mêmes autres cartes qu’ici ({n})", "sm.copyStyles": "Reprendre mes styles et icônes enregistrés", "sm.create": "Créer et ouvrir", "sm.newHelp": "Une nouvelle carte publiée avec ses propres calques, personnes et autres cartes. Chacun se modifie ensuite séparément.", "sm.byLink": "Ajouter une carte par son lien", "sm.help": "Les visiteurs les voient comme des onglets en haut et passent de l’une à l’autre instantanément, sans recharger. Chaque carte garde ses calques, ses personnes et ses autres cartes.", "sm.claim": "Gérer les cartes de ce site", "sm.signInClaim": "Se connecter pour gérer les cartes du site", "sm.claimHelp": "Fait de vous le gestionnaire du site : vous choisissez entre quelles cartes les visiteurs passent. Vous seul pouvez modifier la liste.", "sm.claimed": "Vous gérez maintenant les cartes de ce site", "sm.managedBy": "Les cartes de ce site sont gérées par {name}", "sm.notOwner": "Seul le gestionnaire du site peut modifier cette liste", "sm.already": "Cette carte est déjà dans la liste", "sm.badLink": "Ce n’est pas un lien de carte de ce site", "sm.added": "Ajoutée aux cartes du site", "sm.removed": "Retirée de la liste", "sm.homeSet": "Cette carte s’ouvre maintenant à l’adresse du site", "sm.created": "« {name} » créée", "sm.creating": "Création de la carte…", "sm.switchErr": "Impossible d’ouvrir cette carte", "sm.private": "elle est privée"},
+  ru: {"sm.maps": "Карты на этом сайте", "sm.prev": "Предыдущая карта ({)", "sm.next": "Следующая карта (})", "sm.here": "открыта", "sm.local": "Мой локальный черновик", "sm.localShort": "Черновик", "sm.notListed": "Этой карты нет в списке сайта", "sm.empty": "В списке пока нет карт.", "sm.up": "Выше", "sm.down": "Ниже", "sm.rename": "Переименовать в списке", "sm.save": "Сохранить", "sm.setHome": "Сделать главной (открывается по адресу сайта)", "sm.isHome": "Главная карта: открывается по адресу сайта", "sm.remove": "Убрать из списка (сама карта остаётся)", "sm.add": "Добавить эту карту в список", "sm.new": "Новая карта на этом сайте…", "sm.newName": "Название", "sm.newPh": "напр. Курск, Покровск", "sm.copyOthers": "Показывать те же другие карты, что и здесь ({n})", "sm.copyStyles": "Взять мои сохранённые стили и иконки", "sm.create": "Создать и открыть", "sm.newHelp": "Новая опубликованная карта со своими слоями, людьми и другими картами. Любое из этого потом меняется отдельно.", "sm.byLink": "Добавить карту по ссылке", "sm.help": "Посетители видят их как вкладки сверху и переключаются мгновенно, без перезагрузки. У каждой карты свои слои, люди и другие карты.", "sm.claim": "Управлять картами этого сайта", "sm.signInClaim": "Войти, чтобы управлять картами сайта", "sm.claimHelp": "Делает вас управляющим сайта: вы выбираете, между какими картами переключаются посетители. Менять список можете только вы.", "sm.claimed": "Теперь вы управляете картами этого сайта", "sm.managedBy": "Картами этого сайта управляет {name}", "sm.notOwner": "Менять этот список может только управляющий сайта", "sm.already": "Эта карта уже в списке", "sm.badLink": "Это не ссылка на карту с этого сайта", "sm.added": "Добавлено в карты сайта", "sm.removed": "Убрано из списка", "sm.homeSet": "Теперь эта карта открывается по адресу сайта", "sm.created": "Создано «{name}»", "sm.creating": "Создаю карту…", "sm.switchErr": "Не удалось открыть эту карту", "sm.private": "она приватная"}
 });
 
 </script>
@@ -4277,7 +4331,7 @@ ru: {"om.yours": "Добавлены вами", "om.ownTag": "ваша", "om.add
 (() => {
 'use strict';
 /* Build stamp, filled in by build.py: shown at the bottom of the settings menu. */
-const FA_BUILD = '2026-12-27 06:36 UTC';
+const FA_BUILD = '2026-12-28 08:17 UTC';
 try { console.info('Frontline in Ukraine build ' + FA_BUILD); } catch (e) { /* no console */ }
 
 if (typeof L === 'undefined' || !L.PM) {
@@ -4505,6 +4559,8 @@ const IC = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   send: '<path d="M21 3.5L3 11l7 2.5L12.5 21z"/><path d="M10 13.5l11-10"/>',
   at: '<circle cx="12" cy="12" r="3.6"/><path d="M15.6 12v1.6a2.4 2.4 0 0 0 4.8 0V12a8.4 8.4 0 1 0-3.3 6.7"/>',
+  home: '<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V19.5h11V9.5"/><path d="M10.5 19.5v-5h3v5"/>',
+  lock: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   map: '<path d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5L15 20l-6-2.5-5.5 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
@@ -7678,7 +7734,7 @@ function layersHtml(e) {
   if (!res) return `<p class="help">${esc(t('om.loadFirst'))}</p>`;
   const ed = canOm() && !isOwn(e), names = res.layers.map(lvKey);
   const cp = omcCan();
-  return `<div class="om-lvbar"><button type="button" class="link-btn" data-om="lvall" data-oid="${esc(e.id)}">${esc(t('om.lvAll'))}</button><button type="button" class="link-btn" data-om="lvnone" data-oid="${esc(e.id)}">${esc(t('om.lvNone'))}</button>${cp ? `<button type="button" class="link-btn omc-all" data-omc="${esc(e.id)}|*" draggable="true" data-omdrag="${esc(e.id)}|*" title="${esc(t('omc.allTip'))}">${icon('copy')} ${esc(t('omc.all'))}</button>` : ''}</div>
+  return `<div class="om-lvbar"><button type="button" class="link-btn" data-om="lvall" data-oid="${esc(e.id)}">${esc(t('om.lvAll'))}</button><button type="button" class="link-btn" data-om="lvnone" data-oid="${esc(e.id)}">${esc(t('om.lvNone'))}</button>${cp && olLinkedTo(e.mid).length ? `<button type="button" class="link-btn ol-all" data-olpull="mid:${esc(e.mid)}" title="${esc(t('omc.pullMidTip', { nl: olLinkedTo(e.mid).map(l => l.name).join(', ') }))}">${icon('refresh')} ${esc(t('omc.pullMid', { n: olLinkedTo(e.mid).length }))}</button>` : ''}${cp ? `<button type="button" class="link-btn omc-all" data-omc="${esc(e.id)}|*" draggable="true" data-omdrag="${esc(e.id)}|*" title="${esc(t('omc.allTip'))}">${icon('copy')} ${esc(t('omc.all'))}</button>` : ''}</div>
     ${cp ? `<small class="help">${esc(t('omc.help'))}</small>` : ''}
     <ul class="om-lvs">${res.layers.map((lv, i) => `<li ${cp ? `class="omc-src" draggable="true" data-omdrag="${esc(e.id)}|${esc(names[i])}" title="${esc(t('omc.dragTip'))}"` : ''}>${cp ? `<span class="omc-grip" aria-hidden="true">⠿</span>` : ''}<label class="check"><input type="checkbox" data-omlv="${esc(names[i])}" data-oid="${esc(e.id)}" ${omLayerOn(e, names[i], lv) ? 'checked' : ''}><span>${esc(names[i] || t('om.untitled'))}<small>${esc(tn('n.features', lv.features.length))}${lv.visible === false ? ' · ' + esc(t('om.lvMmHidden')) : ''}${ed && (e.hl || []).includes(names[i]) ? ' · ' + esc(t('om.lvOffDef')) : ''}</small></span></label>${cp ? `<button type="button" class="icon-btn sm" data-omc="${esc(e.id)}|${esc(names[i])}" title="${esc(t('omc.copyLayer'))}" aria-label="${esc(t('omc.copyLayer'))}">${icon('copy')}</button>` : ''}</li>`).join('')}</ul>
     ${ed && (e.hl || []).some(n => !names.includes(n)) ? `<small class="help">${esc(t('om.lvGone', { list: (e.hl || []).filter(n => !names.includes(n)).join(', ') }))}</small>` : ''}
@@ -7842,6 +7898,8 @@ syncMineEye();
    layers in the list (or onto empty space in the list for a new layer). The copy button does the same
    without dragging: a layer becomes a new layer of yours, a single item goes into your active layer.
    Copies are ordinary shapes of yours: later changes on the other map don't touch them.
+   A copied layer stays linked (unless you untick it): "Pull new" brings across only what was added
+   there since, and never what is already in your layer or what you deleted from it.
    ========================================================================= */
 const OMC_TYPE = 'application/x-fa-om';
 const OMC_PICK = new Map(); let omcN = 0;
@@ -7859,20 +7917,63 @@ function omcSource(str) {
   if (str.startsWith('p') && OMC_PICK.has(str)) return OMC_PICK.get(str);
   const i = str.indexOf('|'); return i > 0 ? { oid: str.slice(0, i), lv: str.slice(i + 1) } : null;
 }
-function omcCopy(src, lid) {
+// The same thing twice: same kind of shape at the same place (to about a metre). Used so copying into a
+// layer that already has some of it, and pulling updates later, never makes doubles.
+const omcRound = a => Array.isArray(a) ? a.map(omcRound) : typeof a === 'number' ? Math.round(a * 1e5) : a;
+const omcFp = (kind, geom) => hashStr((kind || '') + ':' + JSON.stringify(kind === 'circle' && geom && geom.c ? [omcRound(geom.c), Math.round(+geom.r || 0)] : omcRound(geom)));
+function omcHave(l) { const set = new Set(); subtree(l).forEach(x => x.group.getLayers().forEach(f => { if (f._pw) { try { set.add(omcFp(f._pw.kind, getGeom(f))); } catch (e) {} } })); return set; }
+// Links: a layer of yours can follow layers of other maps. { mid, lv ('*' = every layer shown there), name, seen, at }
+// `seen` holds every item already brought across, so things you deleted on purpose don't come back.
+const OMC_SEEN_MAX = 30000;
+const olList = l => Array.isArray(l && l.ol) ? l.ol.filter(x => x && x.mid) : [];
+const olSeen = ln => new Set(String(ln.seen || '').split(',').filter(Boolean));
+function olLink(l, mid, lv, name, fps) {
+  const list = olList(l); let ln = list.find(x => x.mid === mid && x.lv === lv);
+  if (!ln) { ln = { mid, lv, name: name || '' }; list.push(ln); }
+  const seen = olSeen(ln); fps.forEach(f => seen.add(f));
+  ln.seen = [...seen].slice(-OMC_SEEN_MAX).join(','); ln.at = Date.now(); if (name) ln.name = name;
+  l.ol = list;
+}
+const olLinkedTo = mid => S.layers.filter(l => olList(l).some(x => x.mid === mid));
+// Put items into layer l: skips anything already in it (or in `seen`). Returns counts.
+function omcAdd(l, feats, res, keyMap, have, seen) {
+  const icons = Object.fromEntries(((res && res.icons) || []).map(i => [i.key, i]));
+  let n = 0, dup = 0, refused = 0; const fps = [];
+  feats.forEach(x => {
+    let fp = null; try { fp = omcFp(x.kind, x.geom); } catch (e) {}
+    if (fp) fps.push(fp);
+    if (fp && (have.has(fp) || seen && seen.has(fp))) { dup++; return; }
+    if (!can(omcPerm(x.kind))) { refused++; return; }
+    try {
+      // Icons come across as one-off icons: used by these points, not added to your icon library.
+      const k = x.style && x.style.iconKey;
+      if (k && !(k in keyMap)) { const ic = icons[k]; keyMap[k] = ic ? addIcon(ic.src, ic.name, ic.glyph, true) : null; }
+      const { pwId, pwParent, id, hidden, cb, ...rest } = prepImported(JSON.parse(JSON.stringify(x)), keyMap);
+      createFeature({ ...rest, layerId: l.id }, x.geom); n++; if (fp) have.add(fp);
+    } catch (err) { console.warn('Skipped a shape', err); }
+  });
+  return { n, dup, refused, fps };
+}
+const omcLvName = (e, key) => [e.title, key === '*' ? t('omc.allLayers') : key || t('om.untitled')].filter(Boolean).join(' · ');
+// opts.link: keep the layer(s) linked so "Pull new" can bring across what's added there later.
+function omcCopy(src, lid, opts = {}) {
   if (!src || !omcCan()) return;
+  const link = opts.link !== false && !src.x;
   const e = omGet(src.oid), res = omcRes(src.oid);
   if (!e || (!res && !src.x)) { toast(t('omc.notLoaded'), 'error'); return; }
   let groups;
-  if (src.x) groups = [{ name: src.x.name, feats: [src.x] }];
+  if (src.x) groups = [{ name: src.x.name, key: '', feats: [src.x] }];
   else {
     const lvs = res.layers.filter(lv => src.lv === '*' ? omLayerOn(e, lvKey(lv), lv) : lvKey(lv) === src.lv);
-    groups = lvs.map(lv => ({ name: lvKey(lv) || lv.name || e.title, feats: lv.features.filter(x => !x.hidden) }));
+    groups = lvs.map(lv => ({ name: lvKey(lv) || lv.name || e.title, key: lvKey(lv), feats: lv.features.filter(x => !x.hidden) }));
   }
   if (!groups.length || !groups.some(g => g.feats.length)) { toast(t('omc.empty'), 'error'); return; }
-  const icons = Object.fromEntries(((res && res.icons) || []).map(i => [i.key, i])), keyMap = {};
+  const keyMap = {};
   const target = lid ? getLayer(lid) : null, made = [];
-  let n = 0, refused = 0, into = target;
+  let n = 0, dup = 0, refused = 0, into = target;
+  const have = new Map();   // layer id → fingerprints already in it
+  const haveOf = l => { if (!have.has(l.id)) have.set(l.id, omcHave(l)); return have.get(l.id); };
+  const allFps = [];
   groups.forEach(gp => {
     let l = target;
     if (!l) {
@@ -7880,22 +7981,69 @@ function omcCopy(src, lid) {
       else { l = addLayer({ name: gp.name || t('om.untitled'), color: (gp.feats.find(x => x.style && x.style.color) || { style: {} }).style.color || null }); made.push(l); }
     }
     into = into || l;
-    gp.feats.forEach(x => {
-      if (!can(omcPerm(x.kind))) { refused++; return; }
-      try {
-        // Icons come across as one-off icons: used by these points, not added to your icon library.
-        const k = x.style && x.style.iconKey;
-        if (k && !(k in keyMap)) { const ic = icons[k]; keyMap[k] = ic ? addIcon(ic.src, ic.name, ic.glyph, true) : null; }
-        const { pwId, pwParent, id, hidden, cb, ...rest } = prepImported(JSON.parse(JSON.stringify(x)), keyMap);
-        createFeature({ ...rest, layerId: l.id }, x.geom); n++;
-      } catch (err) { console.warn('Skipped a shape', err); }
-    });
+    const r = omcAdd(l, gp.feats, res, keyMap, haveOf(l), null);
+    n += r.n; dup += r.dup; refused += r.refused;
+    if (link && e.mid) { if (target) allFps.push(...r.fps); else olLink(l, e.mid, gp.key, omcLvName(e, gp.key), r.fps); }
   });
+  if (link && e.mid && target) olLink(target, e.mid, src.lv, omcLvName(e, src.lv), allFps);
   if (made.length) { syncLayerOrder(); revealLayer(made[made.length - 1]); }
-  if (!n) { if (refused) toast(t('perm.notYours'), 'error'); return; }
+  if (!n && !(link && dup)) { if (refused) toast(t('perm.notYours'), 'error'); else if (dup) toast(t('omc.allThere', { layer: (into && into.name) || '' })); return; }
   commit(); renderLayers();
-  toast(t(made.length > 1 ? 'omc.doneMany' : 'omc.done', { nf: tn('n.features', n), layer: (made.length > 1 ? '' : (into && into.name) || ''), nl: tn('n.layers', made.length) }), '', { label: t('toast.undo'), fn: undo });
+  const dupNote = dup ? ' · ' + t('omc.skipped', { n: nf(dup, 0) }) : '';
+  toast(t(made.length > 1 ? 'omc.doneMany' : 'omc.done', { nf: tn('n.features', n), layer: (made.length > 1 ? '' : (into && into.name) || ''), nl: tn('n.layers', made.length) }) + dupNote + (link ? ' · ' + t('omc.linkedNote') : ''), '', { label: t('toast.undo'), fn: undo });
 }
+// Pull what's new from every map a layer follows (fresh from the source, not the cached copy).
+const OMC_BUSY = new Set();
+async function olPull(layers, quiet) {
+  layers = layers.filter(l => olList(l).length && !OMC_BUSY.has(l.id));
+  if (!layers.length || !omcCan()) return;
+  layers.forEach(l => OMC_BUSY.add(l.id)); renderLayers();
+  let n = 0, dup = 0, refused = 0, fail = 0, gone = 0, changed = false; const into = [];
+  try {
+    const fresh = new Map();
+    for (const l of layers) {
+      if (!getLayer(l.id)) continue;
+      const have = omcHave(l); let ln0 = 0;
+      for (const ln of olList(l)) {
+        if (!fresh.has(ln.mid)) { const rec = await omLive(ln.mid, true); fresh.set(ln.mid, rec && rec.res || null); }
+        const res = fresh.get(ln.mid); if (!res) { fail++; continue; }
+        const e = omEntries().find(x => x.mid === ln.mid);
+        const lvs = res.layers.filter(lv => ln.lv === '*' ? !e || omLayerOn(e, lvKey(lv), lv) : lvKey(lv) === ln.lv);
+        if (!lvs.length) { gone++; continue; }
+        const r = omcAdd(l, lvs.flatMap(lv => lv.features.filter(x => !x.hidden)), res, {}, have, olSeen(ln));
+        n += r.n; ln0 += r.n; dup += r.dup; refused += r.refused;
+        const seen0 = olSeen(ln);
+        if (r.n || r.fps.some(f => !seen0.has(f))) { olLink(l, ln.mid, ln.lv, ln.name, r.fps); changed = true; }
+      }
+      if (ln0) into.push(l);
+    }
+  } finally { layers.forEach(l => OMC_BUSY.delete(l.id)); }
+  if (changed) commit(); renderLayers(); renderOm();
+  const where = into.length === 1 ? into[0].name : tn('n.layers', into.length);
+  const tail = [dup ? t('omc.skipped', { n: nf(dup, 0) }) : '', fail ? t('omc.pullFail', { n: fail }) : '', gone ? t('omc.pullGone', { n: gone }) : ''].filter(Boolean).join(' · ');
+  if (n) toast(t('omc.pulled', { nf: tn('n.features', n), layer: where }) + (tail ? ' · ' + tail : ''), '', { label: t('toast.undo'), fn: undo });
+  else if (!quiet || fail || refused) toast((refused && !n ? t('perm.notYours') : t('omc.nothingNew')) + (tail ? ' · ' + tail : ''), fail && !dup ? 'error' : '');
+}
+// "Copy into…": pick a layer of yours (or a new one) for a whole layer of an other map.
+function omcChoose(srcStr, anchor) {
+  const src = omcSource(srcStr); if (!src || src.x) { omcCopy(src, null); return; }
+  const e = omGet(src.oid); if (!e) return;
+  const pop = $('#pop'); pop.className = 'pop omc-choose'; pop.dataset.kind = 'omc'; pop.dataset.src = srcStr;
+  const mine = S.layers.filter(l => l.role !== 'changes'), depth = l => ancestors(l).length;
+  const linked = l => olList(l).some(x => x.mid === e.mid && (x.lv === src.lv || x.lv === '*'));
+  pop.innerHTML = `<div class="pop-title">${esc(t('omc.into', { name: src.lv === '*' ? t('omc.allLayers') : src.lv || t('om.untitled') }))}</div>
+    <div class="omc-dest">${can('layers') ? `<button type="button" class="pi" data-omcto="">${icon('plus')} ${esc(t(src.lv === '*' ? 'omc.newLayers' : 'omc.newLayer'))}</button>` : ''}
+    ${mine.map(l => `<button type="button" class="pi omc-to" data-omcto="${l.id}" style="--d:${depth(l)}"><span class="lyr-dot" style="--c:${l.color}"></span><span class="omc-ln">${esc(l.name)}</span>${linked(l) ? `<span class="omc-tag">${icon('link')} ${esc(t('omc.linked'))}</span>` : ''}<small>${nf(l.group.getLayers().length, 0)}</small></button>`).join('')}</div>
+    <label class="check"><input type="checkbox" id="omc-link" checked> ${esc(t('omc.keepLinked'))}</label>
+    <small class="help">${esc(t('omc.keepHelp'))}</small>`;
+  pop.hidden = false; placePop(anchor);
+}
+$('#pop').addEventListener('click', e => {
+  const pop = $('#pop'); if (pop.dataset.kind !== 'omc') return;
+  const b = e.target.closest('[data-omcto]'); if (!b) return;
+  const link = !!$('#omc-link')?.checked, src = omcSource(pop.dataset.src);
+  closePop(); omcCopy(src, b.dataset.omcto || null, { link });
+});
 // Start dragging: from the layer list of an other map, or from the copy button in a popup.
 document.addEventListener('dragstart', e => {
   const el = e.target.closest && e.target.closest('[data-omdrag], [data-omcp]'); if (!el || !omcCan()) return;
@@ -7917,13 +8065,15 @@ omcList.addEventListener('drop', e => {
   const raw = e.dataTransfer?.getData(OMC_TYPE); if (!raw) return;
   e.preventDefault(); e.stopPropagation();
   const sec = e.target.closest('.lyr'); omcMark(null); omcList.classList.remove('omc-new'); document.body.classList.remove('omc-dragging');
-  omcCopy(omcSource(raw), sec ? sec.dataset.lid : null);
+  omcCopy(omcSource(raw), sec ? sec.dataset.lid : null, { link: true });
 });
 // The copy buttons (no dragging needed).
 document.addEventListener('click', e => {
+  const p = e.target.closest && e.target.closest('[data-olpull]');
+  if (p) { e.preventDefault(); e.stopPropagation(); olPull(p.dataset.olpull === '*' ? S.layers.filter(l => olList(l).length) : p.dataset.olpull.startsWith('mid:') ? olLinkedTo(p.dataset.olpull.slice(4)) : [getLayer(p.dataset.olpull)].filter(Boolean)); return; }
   const b = e.target.closest && e.target.closest('[data-omc], [data-omcp]'); if (!b) return;
   e.preventDefault(); e.stopPropagation();
-  omcCopy(omcSource(b.dataset.omc || b.dataset.omcp), null);
+  if (b.dataset.omc) omcChoose(b.dataset.omc, b); else omcCopy(omcSource(b.dataset.omcp), null);
 }, true);
 
 /* =========================================================================
@@ -7935,11 +8085,13 @@ const getLayer = id => S.layers.find(l => l.id === id);
 const activeLayer = () => getLayer(S.activeLayerId) || S.layers[0];
 function nextColor() { const used = new Set(S.layers.map(l => l.color)); return PALETTE.find(c => !used.has(c)) || PALETTE[S.layers.length % PALETTE.length]; }
 
+// Links to other maps' layers (see 15-omcopy.js). Firebase may hand arrays back as objects.
+const olNorm = v => { const a = Array.isArray(v) ? v : v && typeof v === 'object' ? Object.values(v) : []; const out = a.filter(x => x && typeof x.mid === 'string').map(x => ({ mid: x.mid, lv: typeof x.lv === 'string' ? x.lv : '*', name: String(x.name || ''), seen: String(x.seen || ''), at: +x.at || 0 })); return out.length ? out : null; };
 function addLayer(props = {}) {
   const l = {
     id: props.id || uid(), name: props.name || t('lyr.default', { n: S.layers.length + 1 }), visible: props.visible !== false,
     color: normHex(props.color) || nextColor(), from: normDate(props.from), until: normDate(props.until), source: props.source || null,
-    role: props.role === 'changes' ? 'changes' : null, defHidden: !!props.defHidden, mscale: msNorm(props.mscale), parent: props.parent || null, collapsed: false, group: new LodGroup()
+    role: props.role === 'changes' ? 'changes' : null, defHidden: !!props.defHidden, mscale: msNorm(props.mscale), parent: props.parent || null, ol: olNorm(props.ol), collapsed: false, group: new LodGroup()
   };
   S.layers.push(l);
   if (l.visible) l.group.addTo(map);
@@ -8509,7 +8661,7 @@ function serialize() {
   return {
     app: 'frontline-atlas', v: 3, title: S.title, desc: S.desc, mscale: S.mscale !== 1 ? S.mscale : undefined, wm: S.wm || undefined, units: S.units, sample: S.sample || undefined,
     activeLayerId: S.activeLayerId,
-    layers: S.layers.map(l => clean({ id: l.id, name: l.name, visible: l.visible, color: l.color, from: l.from, until: l.until, source: l.source, role: l.role, defHidden: l.defHidden || undefined, mscale: l.mscale !== 1 ? l.mscale : undefined, parent: l.parent || undefined })),
+    layers: S.layers.map(l => clean({ id: l.id, name: l.name, visible: l.visible, color: l.color, from: l.from, until: l.until, source: l.source, role: l.role, defHidden: l.defHidden || undefined, mscale: l.mscale !== 1 ? l.mscale : undefined, parent: l.parent || undefined, ol: olList(l).length ? olList(l).map(x => clean({ ...x })) : undefined, })),
     features: S.layers.flatMap(l => l.group.getLayers().filter(f => f._pw).map(f => ({ ...f._pw, layerId: l.id, geom: getGeom(f) }))),
     icons: [...S.icons.values()].map(i => clean({ id: i.id, name: i.name, src: i.src, glyph: i.glyph || undefined, one: i.one || undefined })),
     styles: [...S.styles.values()].map(st => clean({ ...st })),
@@ -8520,7 +8672,7 @@ function serialize() {
 function projectToSnap(p) {
   const snap = { meta: clean({ title: p.title || '', desc: p.desc || '', mscale: p.mscale && msNorm(p.mscale) !== 1 ? msNorm(p.mscale) : undefined, wm: p.wm ? true : undefined }), layers: {}, features: {}, icons: {}, styles: {}, others: {} };
   (p.others || []).forEach(o => { if (o && o.id) { const { id, ...v } = o; snap.others[id] = clean(v); } });
-  (p.layers || []).forEach((l, i) => { snap.layers[l.id] = clean({ name: l.name, color: l.color, order: i, from: l.from, until: l.until, source: l.source, role: l.role, defHidden: l.defHidden || undefined, mscale: l.mscale && msNorm(l.mscale) !== 1 ? msNorm(l.mscale) : undefined, parent: l.parent || undefined }); });
+  (p.layers || []).forEach((l, i) => { snap.layers[l.id] = clean({ name: l.name, color: l.color, order: i, from: l.from, until: l.until, source: l.source, role: l.role, defHidden: l.defHidden || undefined, mscale: l.mscale && msNorm(l.mscale) !== 1 ? msNorm(l.mscale) : undefined, parent: l.parent || undefined, ol: Array.isArray(l.ol) && l.ol.length ? l.ol : undefined }); });
   (p.styles || []).forEach(st => { if (st && st.id) { const { id, ...v } = st; snap.styles[id] = clean(v); } });
   (p.features || []).forEach(f => { snap.features[f.id] = clean({ ...f, style: clean(f.style || {}) }); });
   (p.icons || []).forEach(i => { snap.icons[i.id] = clean({ name: i.name, src: i.src, glyph: i.glyph || undefined, one: i.one || undefined }); });
@@ -8625,7 +8777,7 @@ function applyEntity(kind, id, val) {
     }
     if (!l) l = addLayer({ id, ...val });
     const oldMs = l.mscale;
-    Object.assign(l, { name: val.name || '', color: normHex(val.color) || l.color, from: normDate(val.from), until: normDate(val.until), source: val.source || null, role: val.role === 'changes' ? 'changes' : null, defHidden: !!val.defHidden, mscale: msNorm(val.mscale), parent: val.parent || null, order: val.order ?? l.order });
+    Object.assign(l, { name: val.name || '', color: normHex(val.color) || l.color, from: normDate(val.from), until: normDate(val.until), source: val.source || null, role: val.role === 'changes' ? 'changes' : null, defHidden: !!val.defHidden, mscale: msNorm(val.mscale), parent: val.parent || null, ol: olNorm(val.ol), order: val.order ?? l.order });
     if (l.mscale !== oldMs) l.group.getLayers().forEach(f => { if (f._pw && f._pw.kind === 'marker') applyStyle(f); });
     if (S.mode === 'online') { const o = visOverrides(); l.visible = l.id in o ? !!o[l.id] : !l.defHidden; }
     return;
@@ -8907,7 +9059,10 @@ const fbBackend = {
     const r = await fetch(`${String(SITE.firebase.databaseURL).replace(/\/$/, '')}/maps/${encodeURIComponent(id)}/stats/views.json`, { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) });
     return r.ok ? +(await r.json()) || 0 : null;
   },
-  watchViews(id, cb) { const r = this.db.ref(`maps/${id}/stats/views`), h = s => cb(+s.val() || 0); r.on('value', h, () => {}); return () => r.off('value', h); }
+  watchViews(id, cb) { const r = this.db.ref(`maps/${id}/stats/views`), h = s => cb(+s.val() || 0); r.on('value', h, () => {}); return () => r.off('value', h); },
+  // The site's list of maps (see 37-sitemaps.js).
+  async fetchSite() { const s = await this.db.ref('site').once('value'); return s.val(); },
+  writeSite(up) { return this.db.ref('site').update(up); }
 };
 
 /* ---------- Same-browser stand-in (used for testing: ?backend=mock) ---------- */
@@ -8959,7 +9114,14 @@ const mockBackend = {
   async setEditor(id, key, val) { const tr = this.tree(); this.setPath(tr, `mapEditors/${id}/${key}`, val || null); this.save(tr); this.ch.postMessage({ type: 'editor', id, key, val: val || null }); },
   watchEditor(id, email, cb) { const k = emailKey(email), h = d => { if (d.type === 'editor' && d.id === id && d.key === k) cb(d.val); }; this.handlers.push(h); return () => { this.handlers = this.handlers.filter(x => x !== h); }; },
   async countView(id) { const tr = this.tree(), v = (+this.getPath(tr, `maps/${id}/stats/views`) || 0) + 1; this.setPath(tr, `maps/${id}/stats/views`, v); this.save(tr); this.ch.postMessage({ type: 'views', id, val: v }); return v; },
-  watchViews(id, cb) { const h = d => { if (d.type === 'views' && d.id === id) cb(d.val); }; this.handlers.push(h); return () => { this.handlers = this.handlers.filter(x => x !== h); }; }
+  watchViews(id, cb) { const h = d => { if (d.type === 'views' && d.id === id) cb(d.val); }; this.handlers.push(h); return () => { this.handlers = this.handlers.filter(x => x !== h); }; },
+  async fetchSite() { const v = this.getPath(this.tree(), 'site'); return v ? JSON.parse(JSON.stringify(v)) : null; },
+  async writeSite(up) {
+    const tr = this.tree(), me = this.user(), cur = this.getPath(tr, 'site/owner');
+    if (cur && (!me || cur !== me.uid)) throw new SyncError('denied');   // same rule as the database
+    if (!cur && up.owner !== (me && me.uid)) throw new SyncError('denied');
+    Object.entries(up).forEach(([p, v]) => this.setPath(tr, 'site/' + p, v)); this.save(tr);
+  }
 };
 const syncConfigured = () => !!SITE.firebase || Q.get('backend') === 'mock';
 async function getBackend() {
@@ -9057,16 +9219,18 @@ function renderPresence() {
 /* ---------- Opening a shared map ---------- */
 function showLoading(msg) { const el = $('#loading'); el.querySelector('span').textContent = msg; el.hidden = false; }
 function hideLoading() { $('#loading').hidden = true; }
-async function openShared(id) {
-  showLoading(t('sync.loading'));
+// pre: the map's data already fetched (switching between site maps), so nothing is loaded here.
+async function openShared(id, pre) {
+  if (!pre) showLoading(t('sync.loading'));
   try {
     const be = await getBackend();
     S.mode = 'online'; S.mapId = id;
     // A preview acts as someone who has never signed in; a private map still opens for its own people.
     const signed = be.user(), user = S.preview ? null : signed;
     sync.me = user;
-    let raw;
-    if (user && !S.embed) { try { raw = await be.fetch(id); } catch (e) { raw = await be.fetchPublic(id); } }
+    let raw = pre;
+    if (raw) { /* already here */ }
+    else if (user && !S.embed) { try { raw = await be.fetch(id); } catch (e) { raw = await be.fetchPublic(id); } }
     else if (S.preview && signed) { try { raw = await be.fetchPublic(id); } catch (e) { raw = await be.fetch(id); } }
     else raw = await be.fetchPublic(id);
     sync.meta = raw.meta || {};
@@ -9081,6 +9245,8 @@ async function openShared(id) {
     countView(be, id);
     if (S.readOnly) startViewerRefresh(); else startLive();
     renderPresence(); hideLoading();
+    if (typeof smPut === 'function' && !pre) smPut(id, raw);
+    if (typeof renderSiteMaps === 'function') renderSiteMaps();
     return true;
   } catch (err) {
     hideLoading();
@@ -9183,7 +9349,7 @@ async function publishMap() {
   sync.meta = { owner: user.uid, ownerName: user.name, public: true, title: S.title };
   S.perms = { ...ALL_PERMS }; setReadOnly(false); applyPerms(); resetHistory(); startLive(); renderPresence();
   toast(t('sync.published'));
-  renderShare();
+  renderShare(); renderSiteMaps();
 }
 
 /* ---------- Share dialog ---------- */
@@ -9200,7 +9366,7 @@ function openShare() {
 function openNotice(msg, offerSignIn) {
   const pop = $('#pop');
   pop.className = 'pop wide'; pop.dataset.kind = 'share';
-  pop.innerHTML = `<h2>${esc(t('sync.title'))}</h2><p>${esc(msg)}</p><div class="row">${offerSignIn && syncConfigured() ? `<button class="btn primary" data-sh="signin-reload">${esc(t('sync.signIn'))}</button>` : ''}<a class="btn" href="${shareBase()}">${esc(t('sync.backLocal'))}</a></div>`;
+  pop.innerHTML = `<h2>${esc(t('sync.title'))}</h2><p>${esc(msg)}</p><div class="row">${offerSignIn && syncConfigured() ? `<button class="btn primary" data-sh="signin-reload">${esc(t('sync.signIn'))}</button>` : ''}<a class="btn" href="${smUrl(null)}">${esc(t('sync.backLocal'))}</a></div>`;
   pop.hidden = false;
   pop.style.left = Math.max(12, (innerWidth - pop.offsetWidth) / 2) + 'px';
   pop.style.top = Math.max(56, innerHeight * 0.18) + 'px';
@@ -9243,7 +9409,7 @@ async function renderShare() {
         <small>${esc(t('perm.addHelp'))}</small>
       </div>` : `<p class="help">${esc(S.role === 'editor' ? t('perm.youEdit', { p: permSummary(S.perms) }) : t('sync.youView'))}</p>`}
       ${acct}
-      <p class="help"><a href="${shareBase()}">${esc(t('sync.backLocal'))}</a></p>`;
+      <p class="help"><a href="${smUrl(null)}">${esc(t('sync.backLocal'))}</a></p>`;
   }
   pop.innerHTML = `<div class="row" style="justify-content:space-between"><h2>${esc(t('sync.title'))}</h2><button class="icon-btn" data-sh="close" aria-label="${esc(t('base.close'))}">${icon('close')}</button></div>${body}`;
   if (user && S.mode !== 'online') {
@@ -9414,6 +9580,322 @@ async function savePerson(key, val) {
 function entryFor(key) { const e = (sync.editors || []).find(([k]) => k === key); return e ? permsFromEntry(e[1]) : null; }
 // Only permissions the current person may grant are kept switched on.
 function limitGrant(p) { const o = { ...p }; PERM_KEYS.forEach(k => { if (!canGrant(k)) o[k] = false; }); return o; }
+
+/* =========================================================================
+   Site maps: several maps on one site, switched in place
+   The site keeps a public list of maps (site/maps in the database) that every visitor sees as tabs
+   at the top. Clicking a tab swaps the map without reloading the page; the others are fetched in
+   the background so the switch is instant. Each map is an ordinary published map, with its own
+   layers, styles, people and Other maps.
+   One person manages the list (site/owner): the first signed-in person who sets it up, normally you.
+   site/home is the map that opens at the site's bare address; ?local=1 opens your local draft.
+   ========================================================================= */
+const SM = { site: null, loaded: false, cache: new Map(), switching: false, open: false, form: null, prefetching: false };
+const SM_CACHE_MAX = 12;
+const smUrl = id => {
+  const u = new URLSearchParams();
+  if (id) u.set('map', id); else u.set('local', '1');
+  if (Q.get('backend')) u.set('backend', Q.get('backend'));
+  return `${location.pathname}?${u.toString()}`;
+};
+const smList = () => Object.entries((SM.site && SM.site.maps) || {}).filter(([, v]) => v && typeof v === 'object')
+  .map(([id, v]) => ({ id, title: String(v.title || ''), order: +v.order || 0 })).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+const smMe = () => (sync.backend && sync.backend.user && sync.backend.user()) || sync.me || null;
+const smIsManager = () => { const me = smMe(); return !!(me && SM.site && SM.site.owner && SM.site.owner === me.uid); };
+const smUnclaimed = () => !!SM.site && !SM.site.owner || SM.loaded && !SM.site;
+const smCur = () => S.mode === 'online' ? S.mapId : null;
+// Paste a share link, an embed code or a bare id.
+function smParseId(s) {
+  s = String(s || '').trim(); if (!s) return null;
+  const m = s.match(/[?&]map=([^&"'\s#]+)/); if (m) return decodeURIComponent(m[1]);
+  return /^[A-Za-z0-9_\-]{4,64}$/.test(s) ? s : null;
+}
+
+/* ---------- Loading the list ---------- */
+async function smLoad() {
+  if (!syncConfigured()) return null;
+  try {
+    if (Q.get('backend') === 'mock') { const be = await getBackend(); SM.site = await be.fetchSite(); }
+    else {
+      // Plain HTTPS: the list (and the main map's id) is known before Firebase itself has loaded.
+      const r = await fetch(`${String(SITE.firebase.databaseURL).replace(/\/$/, '')}/site.json`);
+      SM.site = r.ok ? await r.json() : null;
+    }
+  } catch (e) { SM.site = null; }
+  SM.loaded = true;
+  return SM.site;
+}
+async function smWrite(up) {
+  const be = await getBackend();
+  await be.writeSite(up);
+  SM.site = await be.fetchSite() || SM.site;
+  renderSiteMaps();
+}
+
+/* ---------- Switching ---------- */
+// The map's data, from the background copy when there is a fresh one.
+async function smFetch(id, fresh) {
+  const c = SM.cache.get(id);
+  if (!fresh && c && c.raw) return c.raw;
+  const be = await getBackend(), signed = be.user(), user = S.preview ? null : signed;
+  let raw;
+  if (user && !S.embed) { try { raw = await be.fetch(id); } catch (e) { raw = await be.fetchPublic(id); } }
+  else raw = await be.fetchPublic(id);
+  smPut(id, raw);
+  return raw;
+}
+function smPut(id, raw) {
+  SM.cache.delete(id); SM.cache.set(id, { raw, at: Date.now() });
+  while (SM.cache.size > SM_CACHE_MAX) SM.cache.delete(SM.cache.keys().next().value);
+}
+// Remember the map we're leaving exactly as it is on screen, so switching back is instant too.
+function smKeepCurrent() {
+  if (S.mode !== 'online' || !S.mapId) return;
+  try {
+    const snap = snapshot(), raw = { meta: { ...sync.meta, title: S.title, desc: S.desc }, stats: { views: +($('#viewCount')?.dataset.n) || 0 } };
+    KINDS.forEach(k => { raw[k] = {}; Object.entries(snap[k]).forEach(([id, v]) => { raw[k][id] = k === 'features' ? { j: stable(v), k: v.kind, cb: v.cb || '' } : { j: stable(v) }; }); });
+    smPut(S.mapId, raw);
+  } catch (e) { /* only a speed-up */ }
+}
+// id null = your local draft.
+async function switchMap(id, opts = {}) {
+  if (SM.switching || id === smCur() && !(id == null && S.mode === 'online')) return false;
+  if (id && !syncConfigured()) return false;
+  SM.switching = true; renderSiteMaps();
+  const keepView = !!opts.keepView;
+  try {
+    flushCommit();
+    let raw = null;
+    if (id) {
+      const cached = SM.cache.has(id);
+      if (!cached) showLoading(t('sync.loading'));
+      try { raw = await smFetch(id); }
+      catch (err) { hideLoading(); toast(t('sm.switchErr') + (err instanceof SyncError && err.message === 'denied' ? ' · ' + t('sm.private') : ''), 'error'); return false; }
+    }
+    smKeepCurrent();
+    // Leave the current map: live connection, presence, viewer refresh, open panels.
+    stopLive(); clearInterval(sync.viewerTimer); sync.viewerTimer = null;
+    sync.editors = []; sync.editorsLoaded = false; sync.access = null; sync.openPerson = null; sync.error = ''; sync.pending = 0;
+    closePop(); smClose(); if (typeof deselect === 'function') deselect(); setTool('select'); map.closePopup();
+    if (!opts.fromHistory) history.pushState({ faMap: id || null }, '', smUrl(id));
+    let ok;
+    if (id) ok = await openShared(id, raw);
+    else {
+      S.mode = 'local'; S.mapId = null; S.role = 'owner'; S.perms = { ...ALL_PERMS }; sync.meta = {};
+      let proj = await loadLocalProject();
+      if (!proj || !APP_IDS.has(proj.app)) proj = sampleProject();
+      H.lock = true; try { loadProject(proj); } finally { H.lock = false; }
+      resetHistory(); setReadOnly(false); applyPerms(); showViews(null); renderPresence(); renderSaveState();
+      ok = true;
+    }
+    if (!ok) return false;
+    syncSocialLink(); renderSaveState();
+    if (!keepView) smFit();
+    // Fresh data straight after an instant switch from the background copy.
+    if (id && SM.cache.has(id) && Date.now() - SM.cache.get(id).at > 1500) smRefreshNow(id);
+    if (id && SITE.mymapsProxy && !S.readOnly) setTimeout(() => { if (S.mapId === id) linkedMids().forEach(m => refreshLinked(m, false)); }, 2500);
+    return true;
+  } finally { SM.switching = false; hideLoading(); renderSiteMaps(); smPrefetchSoon(); }
+}
+function smFit() {
+  const b = L.latLngBounds([]);
+  S.layers.forEach(l => { if (layerShown(l) && l.group.getLayers().length) b.extend(l.group.getBounds()); });
+  if (b.isValid()) map.fitBounds(b, { padding: [60, 60], maxZoom: 16, animate: false });
+}
+async function smRefreshNow(id) {
+  try {
+    const raw = await smFetch(id, true);
+    if (S.mapId !== id || S.mode !== 'online') return;
+    sync.meta = raw.meta || sync.meta;
+    applyRemoteSnap(projectToSnap(rawToProject(raw)));
+    if (!S.readOnly) resetHistory();
+  } catch (e) { /* the live connection or the next refresh will catch up */ }
+}
+addEventListener('popstate', () => {
+  const p = new URLSearchParams(location.search), id = p.get('map') || (p.get('local') ? null : SM.site && SM.site.home) || null;
+  if (id !== smCur() || (id == null && S.mode === 'online')) switchMap(id, { fromHistory: true });
+});
+// Fetch the other maps in the background, one at a time, while nothing else is going on.
+const smPrefetchSoon = debounce(() => smPrefetch(), 2500);
+async function smPrefetch() {
+  if (SM.prefetching || !syncConfigured() || S.embed) return;
+  SM.prefetching = true;
+  try {
+    for (const m of smList()) {
+      if (m.id === smCur()) continue;
+      const c = SM.cache.get(m.id);
+      if (c && Date.now() - c.at < 5 * 60000) continue;
+      if (document.hidden) break;
+      try { await smFetch(m.id, true); } catch (e) { SM.cache.delete(m.id); }
+      await new Promise(r => setTimeout(r, 300));
+    }
+  } finally { SM.prefetching = false; }
+}
+setInterval(() => { if (!document.hidden && smList().length) smPrefetch(); }, 5 * 60000);
+
+/* ---------- Managing the list ---------- */
+async function smClaim() {
+  const be = await getBackend(), me = be.user() || await signIn(); if (!me) return;
+  try { await smWrite({ owner: me.uid, ownerName: me.name || me.email || '' }); toast(t('sm.claimed')); }
+  catch (e) { console.error(e); toast(t('sm.notOwner'), 'error'); }
+}
+function smNextOrder() { return smList().reduce((m, x) => Math.max(m, x.order), 0) + 1; }
+async function smAdd(id, title) {
+  if (!id) return;
+  if (smList().some(m => m.id === id)) { toast(t('sm.already')); return; }
+  if (!title) { try { const raw = await smFetch(id, true); title = (raw.meta && raw.meta.title) || ''; } catch (e) { toast(t('sm.badLink'), 'error'); return; } }
+  const up = { [`maps/${id}`]: { title: String(title || t('map.untitled')).slice(0, 120), order: smNextOrder() } };
+  if (!SM.site || !SM.site.home) up.home = id;
+  try { await smWrite(up); toast(t('sm.added')); } catch (e) { console.error(e); toast(t('sm.notOwner'), 'error'); }
+}
+async function smCreate(title, copyOthers, copyStyles) {
+  const be = await getBackend(), user = be.user() || await signIn(); if (!user) return;
+  flushCommit();
+  title = String(title || '').trim() || t('map.untitled');
+  const cur = serialize();
+  const p = {
+    title, desc: '', layers: [{ id: uid(), name: t('lyr.untitled'), color: PALETTE[5] }], features: [],
+    others: copyOthers ? (cur.others || []) : [],
+    styles: copyStyles ? (cur.styles || []) : [],
+    icons: copyStyles ? (cur.icons || []).filter(i => !i.one) : []
+  };
+  const id = be.newId(), snap = projectToSnap(p), up = {};
+  up[`maps/${id}/meta`] = { owner: user.uid, ownerName: user.name, title, desc: '', public: true, created: be.stamp() };
+  KINDS.forEach(k => Object.entries(snap[k]).forEach(([eid, v]) => { up[`maps/${id}/${k}/${eid}`] = encodeVal(be, v, k); }));
+  showLoading(t('sm.creating'));
+  try {
+    await be.create(up);
+    await be.addMine(user.uid, id, title);
+    if (smIsManager()) await smWrite({ [`maps/${id}`]: { title: title.slice(0, 120), order: smNextOrder() }, ...(SM.site && SM.site.home ? {} : { home: id }) });
+  } catch (err) { hideLoading(); console.error(err); toast(t('sync.publishErr'), 'error'); return; }
+  hideLoading();
+  SM.cache.delete(id);
+  toast(t('sm.created', { name: title }));
+  await switchMap(id, { keepView: true });
+}
+async function smMove(id, dir) {
+  const list = smList(), i = list.findIndex(m => m.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  const up = {}; list.forEach((m, k) => { up[`maps/${m.id}/order`] = k + 1; });
+  try { await smWrite(up); } catch (e) { toast(t('sm.notOwner'), 'error'); }
+}
+async function smRename(id, title) {
+  title = String(title || '').trim().slice(0, 120); if (!title) return;
+  try { await smWrite({ [`maps/${id}/title`]: title }); } catch (e) { toast(t('sm.notOwner'), 'error'); }
+}
+async function smRemove(id) {
+  const up = { [`maps/${id}`]: null };
+  if (SM.site && SM.site.home === id) { const next = smList().find(m => m.id !== id); up.home = next ? next.id : null; }
+  try { await smWrite(up); toast(t('sm.removed')); } catch (e) { toast(t('sm.notOwner'), 'error'); }
+}
+async function smSetHome(id) { try { await smWrite({ home: id }); toast(t('sm.homeSet')); } catch (e) { toast(t('sm.notOwner'), 'error'); } }
+
+/* ---------- The tabs and the list ---------- */
+function renderSiteMaps() {
+  const isl = $('#siteMaps'); if (!isl) return;
+  const list = smList(), cur = smCur(), mgr = smIsManager(), me = smMe();
+  const inList = list.some(m => m.id === cur);
+  // Visitors see the tabs when there are maps to switch between; you also see them on your draft or an unlisted map.
+  const show = !S.embed && syncConfigured() && (list.length > 1 || (list.length === 1 && !inList && (mgr || S.role === 'owner')) || mgr || (S.role === 'owner' && S.mode === 'online' && smUnclaimed()) || (S.mode === 'local' && list.length > 0));
+  isl.hidden = !show;
+  if (!show) return;
+  const home = SM.site && SM.site.home;
+  const tabs = list.map(m => `<button type="button" class="sm-tab ${m.id === cur ? 'is-cur' : ''}" data-smgo="${esc(m.id)}" title="${esc(m.title)}" ${m.id === cur ? 'aria-current="page"' : ''}>${m.id === home ? `<span class="sm-home" aria-hidden="true">${icon('home')}</span>` : ''}<span>${esc(m.title || t('map.untitled'))}</span></button>`).join('');
+  const extra = S.mode === 'local' ? `<button type="button" class="sm-tab is-cur is-draft" data-smgo="" title="${esc(t('sm.local'))}"><span>${esc(t('sm.localShort'))}</span></button>`
+    : !inList && cur ? `<button type="button" class="sm-tab is-cur is-off" title="${esc(t('sm.notListed'))}"><span>${esc(S.title || t('map.untitled'))}</span></button>` : '';
+  isl.innerHTML = `${list.length > 1 ? `<button type="button" class="tb-btn sm-arrow" data-smstep="-1" aria-label="${esc(t('sm.prev'))}" title="${esc(t('sm.prev'))}">${icon('chevron')}</button>` : ''}
+    <div class="sm-tabs" role="tablist" aria-label="${esc(t('sm.maps'))}">${tabs}${extra}</div>
+    ${list.length > 1 ? `<button type="button" class="tb-btn sm-arrow sm-next" data-smstep="1" aria-label="${esc(t('sm.next'))}" title="${esc(t('sm.next'))}">${icon('chevron')}</button>` : ''}
+    <div class="sm-wrap"><button type="button" class="tb-btn sm-more ${SM.switching ? 'is-busy' : ''}" id="smBtn" aria-haspopup="true" aria-expanded="${SM.open}" aria-label="${esc(t('sm.maps'))}" title="${esc(t('sm.maps'))}">${icon('map')}<span class="sm-count">${nf(list.length, 0)}</span></button>
+    <div class="menu sm-menu" id="smMenu" ${SM.open ? '' : 'hidden'}>${SM.open ? smMenuHtml() : ''}</div></div>`;
+  const c = $('.sm-tab.is-cur', isl); if (c) c.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (!me && SM.open) { /* list only */ }
+}
+function smMenuHtml() {
+  const list = smList(), cur = smCur(), mgr = smIsManager(), me = smMe(), home = SM.site && SM.site.home;
+  const inList = list.some(m => m.id === cur);
+  const rows = list.map((m, i) => `<div class="sm-row ${m.id === cur ? 'is-cur' : ''}">
+      <button type="button" class="sm-go" data-smgo="${esc(m.id)}">${m.id === home ? icon('home') : '<span class="sm-dot"></span>'}<span class="sm-t">${esc(m.title || t('map.untitled'))}</span>${m.id === cur ? `<small>${esc(t('sm.here'))}</small>` : ''}</button>
+      ${mgr ? `<span class="sm-acts">
+        <button type="button" class="icon-btn sm" data-sm="up" data-id="${esc(m.id)}" ${i ? '' : 'disabled'} title="${esc(t('sm.up'))}" aria-label="${esc(t('sm.up'))}">${icon('chevron')}</button>
+        <button type="button" class="icon-btn sm sm-dn" data-sm="down" data-id="${esc(m.id)}" ${i < list.length - 1 ? '' : 'disabled'} title="${esc(t('sm.down'))}" aria-label="${esc(t('sm.down'))}">${icon('chevron')}</button>
+        <button type="button" class="icon-btn sm" data-sm="rename" data-id="${esc(m.id)}" title="${esc(t('sm.rename'))}" aria-label="${esc(t('sm.rename'))}">${icon('skPen')}</button>
+        <button type="button" class="icon-btn sm ${m.id === home ? 'is-on' : ''}" data-sm="home" data-id="${esc(m.id)}" title="${esc(t(m.id === home ? 'sm.isHome' : 'sm.setHome'))}" aria-label="${esc(t('sm.setHome'))}" ${m.id === home ? 'disabled' : ''}>${icon('home')}</button>
+        <button type="button" class="icon-btn sm" data-sm="remove" data-id="${esc(m.id)}" title="${esc(t('sm.remove'))}" aria-label="${esc(t('sm.remove'))}">${icon('close')}</button>
+      </span>` : ''}</div>`).join('') || `<p class="help sm-pad">${esc(t('sm.empty'))}</p>`;
+  let manage = '';
+  if (mgr) {
+    const f = SM.form;
+    manage = `<div class="sep"></div>
+      ${S.mode === 'online' && cur && !inList ? `<button type="button" class="mi" data-sm="add-cur">${icon('plus')}<span>${esc(t('sm.add'))}</span></button>` : ''}
+      ${f === 'new' ? `<div class="sm-form">
+          <label class="field"><span>${esc(t('sm.newName'))}</span><input type="text" id="sm-name" maxlength="120" placeholder="${esc(t('sm.newPh'))}" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" id="sm-others" ${S.others && S.others.size ? 'checked' : ''}> ${esc(t('sm.copyOthers', { n: (S.others && S.others.size) || 0 }))}</label>
+          <label class="check"><input type="checkbox" id="sm-styles" ${S.styles.size ? 'checked' : ''}> ${esc(t('sm.copyStyles'))}</label>
+          <div class="row"><button type="button" class="btn sm primary" data-sm="create">${esc(t('sm.create'))}</button><button type="button" class="btn sm ghost" data-sm="cancel">${esc(t('nm.cancel'))}</button></div>
+          <small class="help">${esc(t('sm.newHelp'))}</small></div>`
+        : `<button type="button" class="mi" data-sm="new">${icon('plus')}<span>${esc(t('sm.new'))}</span></button>`}
+      ${f === 'link' ? `<div class="sm-form"><label class="field"><span>${esc(t('sm.byLink'))}</span><input type="text" id="sm-link" placeholder="…?map=…" autocomplete="off"></label>
+          <div class="row"><button type="button" class="btn sm primary" data-sm="add-link">${esc(t('sync.add'))}</button><button type="button" class="btn sm ghost" data-sm="cancel">${esc(t('nm.cancel'))}</button></div></div>`
+        : `<button type="button" class="mi" data-sm="link">${icon('link')}<span>${esc(t('sm.byLink'))}</span></button>`}
+      ${S.mode === 'online' ? `<button type="button" class="mi" data-smgo="">${icon('file')}<span>${esc(t('sm.local'))}</span></button>` : ''}
+      <small class="help sm-pad">${esc(t('sm.help'))}</small>`;
+  } else if (smUnclaimed()) {
+    manage = `<div class="sep"></div><button type="button" class="mi" data-sm="claim">${icon('lock')}<span>${esc(t(me ? 'sm.claim' : 'sm.signInClaim'))}</span></button><small class="help sm-pad">${esc(t('sm.claimHelp'))}</small>`;
+  } else if (SM.site && SM.site.ownerName && me) {
+    manage = `<small class="help sm-pad">${esc(t('sm.managedBy', { name: SM.site.ownerName }))}</small>`;
+  }
+  return `<div class="menu-label eyebrow">${esc(t('sm.maps'))}</div>${rows}${manage}`;
+}
+function smToggle(on) {
+  SM.open = on == null ? !SM.open : on;
+  if (!SM.open) SM.form = null;
+  renderSiteMaps();
+}
+function smClose() { if (SM.open) smToggle(false); }
+function smStep(d) {
+  const list = smList(); if (list.length < 2) return;
+  const i = list.findIndex(m => m.id === smCur());
+  const j = i < 0 ? (d > 0 ? 0 : list.length - 1) : (i + d + list.length) % list.length;
+  switchMap(list[j].id);
+}
+$('#siteMaps').addEventListener('click', async e => {
+  const go = e.target.closest('[data-smgo]');
+  if (go) { const id = go.dataset.smgo || null; smClose(); switchMap(id); return; }
+  const st = e.target.closest('[data-smstep]'); if (st) { smStep(+st.dataset.smstep); return; }
+  if (e.target.closest('#smBtn')) { smToggle(); return; }
+  const b = e.target.closest('[data-sm]'); if (!b) return;
+  const a = b.dataset.sm, id = b.dataset.id;
+  if (a === 'claim') { await smClaim(); return; }
+  if (a === 'new' || a === 'link') { SM.form = a; renderSiteMaps(); setTimeout(() => $(a === 'new' ? '#sm-name' : '#sm-link')?.focus(), 0); return; }
+  if (a === 'cancel') { SM.form = null; renderSiteMaps(); return; }
+  if (a === 'create') { const n = $('#sm-name').value, o = $('#sm-others').checked, s = $('#sm-styles').checked; smToggle(false); await smCreate(n, o, s); return; }
+  if (a === 'add-link') { const v = smParseId($('#sm-link').value); if (!v) { toast(t('sm.badLink'), 'error'); return; } SM.form = null; await smAdd(v); return; }
+  if (a === 'add-cur') { await smAdd(S.mapId, S.title); return; }
+  if (a === 'up' || a === 'down') { await smMove(id, a === 'up' ? -1 : 1); return; }
+  if (a === 'home') { await smSetHome(id); return; }
+  if (a === 'remove') { await smRemove(id); return; }
+  if (a === 'rename') {
+    const row = b.closest('.sm-row'), m = smList().find(x => x.id === id); if (!row || !m) return;
+    row.innerHTML = `<input type="text" class="sm-ren" value="${esc(m.title)}" maxlength="120" data-id="${esc(id)}"><button type="button" class="btn sm primary" data-sm="ren-ok" data-id="${esc(id)}">${esc(t('sm.save'))}</button>`;
+    const inp = $('.sm-ren', row); inp.focus(); inp.select();
+    return;
+  }
+  if (a === 'ren-ok') { const inp = b.parentElement.querySelector('.sm-ren'); await smRename(id, inp.value); }
+});
+$('#siteMaps').addEventListener('keydown', e => {
+  const inp = e.target.closest('.sm-ren, #sm-name, #sm-link'); if (!inp) return;
+  if (e.key === 'Enter') { e.preventDefault(); const ok = inp.closest('.sm-row, .sm-form')?.querySelector('[data-sm="ren-ok"], [data-sm="create"], [data-sm="add-link"]'); if (ok) ok.click(); }
+  if (e.key === 'Escape') { e.stopPropagation(); SM.form = null; renderSiteMaps(); }
+});
+document.addEventListener('click', e => { if (SM.open && !e.composedPath().some(n => n instanceof Element && n.id === 'siteMaps')) smToggle(false); });
+document.addEventListener('keydown', e => {
+  if (isTypingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '{' || e.key === '}') { e.preventDefault(); smStep(e.key === '}' ? 1 : -1); }
+});
+// The list changes for everyone when the manager edits it; visitors pick that up with their refresh.
+setInterval(async () => { if (!document.hidden && syncConfigured() && !S.embed) { const before = stable(SM.site || null); await smLoad(); if (stable(SM.site || null) !== before) renderSiteMaps(); } }, Math.max(1, +SITE.viewerRefreshMinutes || 2) * 60000);
 
 /* =========================================================================
    Selection, popups, inspector
@@ -9901,7 +10383,7 @@ function renderLayers() {
         <button class="icon-btn sm" data-act="collapse" aria-label="${esc(t(l.collapsed ? 'lyr.expand' : 'lyr.collapse'))}" aria-expanded="${!l.collapsed}"><span class="chev">${icon('chevron')}</span></button>
         <button class="lyr-dot" data-act="menu" style="--c:${l.color}" aria-label="${esc(t('lyr.options'))}"></button>
         <button class="lyr-name" data-act="activate" title="${esc(t(active ? 'lyr.isActive' : 'lyr.makeActive'))}"><span>${esc(l.name)}</span>${l.source ? `<span class="lyr-tag" title="${esc(t('ml.linked'))}">${icon('link')}</span>` : ''}${l.from || l.until ? `<span class="lyr-tag" title="${esc(dateRange(l.from, l.until))}">${icon('clock')}</span>` : ''}<span class="lyr-count">${nf(fs.length, 0)}</span>${kids.length ? `<span class="lyr-subn" title="${esc(tn('lyr.subCount', kids.length))}">${icon('layers')}${nf(kids.length, 0)}</span>` : ''}</button>
-        <button class="icon-btn sm" data-act="vis" aria-label="${esc(t(l.visible ? 'lyr.hide' : 'lyr.show'))}" aria-pressed="${!l.visible}">${icon(l.visible ? 'eye' : 'eyeoff')}</button>
+        ${olList(l).length && !S.readOnly ? `<button class="icon-btn sm ol-pull ${OMC_BUSY.has(l.id) ? 'is-busy' : ''}" data-olpull="${l.id}" title="${esc(t('omc.pullTip', { src: olList(l).map(x => x.name).join(', ') }))}" aria-label="${esc(t('omc.pull'))}">${icon('refresh')}</button>` : ''}<button class="icon-btn sm" data-act="vis" aria-label="${esc(t(l.visible ? 'lyr.hide' : 'lyr.show'))}" aria-pressed="${!l.visible}">${icon(l.visible ? 'eye' : 'eyeoff')}</button>
         <button class="icon-btn sm" data-act="menu" aria-label="${esc(t('lyr.options'))}">${icon('more')}</button>
       </header>
       ${active && !S.readOnly ? `<div class="lyr-active-note">${esc(t('lyr.activeNote'))}</div>` : ''}
@@ -10017,6 +10499,8 @@ function openLayerMenu(l, anchor, focusName) {
   pop.innerHTML = `
     ${l.source ? `<div class="linkbox">${icon('link')}<div><strong>${esc(t('ml.linked'))}</strong><small>${esc(l.source.synced ? t('ml.synced', { time: new Date(l.source.synced).toLocaleString(langInfo().locale) }) : '')}</small></div></div>
     <div class="row"><button class="btn sm" data-m="ml-refresh">${esc(t('ml.refresh'))}</button><button class="btn sm ghost" data-m="ml-unlink">${esc(t('ml.unlink'))}</button></div>` : ''}
+    ${olList(l).length ? `<div class="linkbox ol-box">${icon('link')}<div><strong>${esc(t('omc.follows'))}</strong>${olList(l).map((x, i) => `<div class="ol-row"><span>${esc(x.name || t('om.untitled'))}</span><small>${x.at ? esc(t('omc.lastPull', { time: new Date(x.at).toLocaleString(langInfo().locale) })) : ''}</small><button class="link-btn" data-m="ol-unlink" data-i="${i}">${esc(t('ml.unlink'))}</button></div>`).join('')}</div></div>
+    <div class="row"><button class="btn sm" data-olpull="${l.id}">${icon('refresh')} ${esc(t('omc.pull'))}</button></div><small class="help">${esc(t('omc.pullHelp'))}</small>` : ''}
     <label class="field"><span>${esc(t('lyr.name'))}</span><input id="lm-name" type="text" value="${esc(l.name)}" autocomplete="off"></label>
     <div class="vis-box"><label class="check"><input type="checkbox" id="lm-def" ${l.defHidden ? '' : 'checked'}> ${esc(t('vis.def'))}</label><small class="help">${esc(t('vis.defHelp'))}</small>${defBox}</div>
     ${layerStatsHtml(l)}
@@ -10100,7 +10584,7 @@ $('#pop').addEventListener('click', e => {
   const pop = $('#pop');
   if (pop.dataset.kind === 'mymaps') { onMyMapsClick(e); return; }
   if (pop.dataset.kind === 'share') { onShareClick(e); return; }
-  if (pop.dataset.kind === 'icons' || pop.dataset.kind === 'fcstyle' || pop.dataset.kind === 'geoauto' || pop.dataset.kind === 'hl') return;
+  if (pop.dataset.kind === 'icons' || pop.dataset.kind === 'fcstyle' || pop.dataset.kind === 'geoauto' || pop.dataset.kind === 'hl' || pop.dataset.kind === 'omc') return;
   const l = getLayer(pop.dataset.lid); if (!l) return;
   const sw = e.target.closest('[data-lc]');
   if (sw) { l.color = sw.dataset.lc; $$('#pop [data-lc]').forEach(b => b.classList.toggle('on', b === sw)); commit(); return; }
@@ -10123,6 +10607,7 @@ $('#pop').addEventListener('click', e => {
   if (m === 'ml-refresh') { closePop(); refreshLinked(l.source.mid, true); }
   if (m === 'ml-unlink') { const mid = l.source.mid; S.layers.forEach(x => { if (x.source && x.source.mid === mid) x.source = null; }); commit(); closePop(); toast(t('ml.unlinked')); }
   if (m === 'geoauto') { openGeoAuto(l); return; }
+  if (m === 'ol-unlink') { const i = +e.target.closest('[data-i]').dataset.i, list = olList(l); list.splice(i, 1); l.ol = list.length ? list : null; commit(); renderLayers(); const a = $(`.lyr[data-lid="${l.id}"] [data-act="menu"]`); if (a) openLayerMenu(l, a); else closePop(); toast(t('ml.unlinked')); return; }
   if (m === 'kml') { download(toKML([l.id]), `${slug(l.name)}.kml`, 'application/vnd.google-earth.kml+xml'); closePop(); }
   if (m === 'del') $('#lm-confirm').hidden = false;
   if (m === 'del-no') $('#lm-confirm').hidden = true;
@@ -10926,13 +11411,13 @@ const GEO_ALIAS = {
   'T-72B3': ['t-72b3'], 'T-72B3M': ['t-72b3m'], 'T-90M': ['t-90m', 'proryv'], 'T-80BVM': ['t-80bvm'], 'T-62M': ['t-62', 't-62m'], 'T-64BV': ['t-64'], 'T-72': ['t-72'], 'T-80BV': ['t-80'],
   'BMP-1': ['bmp-1'], 'BMP-2': ['bmp-2'], 'BMP-3': ['bmp-3'], 'BTR-82A': ['btr-82', 'btr-82a', 'btr-80'], 'BTR-80/82': ['btr-80', 'btr-82'], 'MT-LB': ['mt-lb', 'mtlb', 'motolyg'], 'MT-LB + ZU-23': ['zu-23'],
   'Tigr': ['tigr', 'tiger'], 'UAZ-452': ['uaz', 'bukhank'], 'Ural-4320': ['ural'], 'KamAZ': ['kamaz'], 'Buggy / ATV': ['buggy', 'atv', 'quad bike', 'kvadrots', 'motorcycle', 'motots', 'bagi', 'baggi'],
-  '2S1 Gvozdika': ['2s1', 'gvozdik'], '2S19 Msta-S': ['2s19', 'msta'], 'D-30': ['d-30'], 'BM-21 Grad': ['bm-21', 'grad'], 'TOS-1A': ['tos-1', 'solntsepek', 'tosochk'], 'Tor-M2': ['tor-m', 'tor m2'], 'Pantsir-S1': ['pantsir', 'pantsyr'],
+  '2S1 Gvozdika': ['2s1', 'gvozdik'], '2S19 Msta-S': ['2s19', 'msta'], 'D-30': ['d-30'], 'BM-21 Grad': ['bm-21', 'grad', 'tornado', 'uragan', 'smerch', 'multiple launch rocket system', 'rocket launcher'], 'TOS-1A': ['tos-1', 'solntsepek', 'solntsepyok', 'solntsepiok', 'solntsep', 'tosochk'], 'Tor-M2': ['tor-m', 'tor m2'], 'Pantsir-S1': ['pantsir', 'pantsyr'],
   'Leopard 1A5': ['leopard 1', 'leopard-1'], 'Leopard 2A4': ['leopard 2a4', 'leopard'], 'Leopard 2A6': ['leopard 2a6', '2a6'], 'M1A1 Abrams': ['abrams'], 'Challenger 2': ['challenger', 'chelendzher'],
   'M2A2 Bradley': ['bradley', 'bredli'], 'CV9040': ['cv90', 'cv9040'], 'Marder 1A3': ['marder'], 'M113': ['m113', 'm-113'], 'Stryker': ['stryker', 'straiker'], 'HMMWV': ['hmmwv', 'humvee', 'hummer', 'khamvi', 'khammer'],
   'MaxxPro': ['maxxpro', 'maxpro', 'mrap', 'makspro'], 'Kozak-2': ['kozak'], 'KrAZ-6322': ['kraz'], 'M777': ['m777', 'm-777', 'tri tri'], 'PzH 2000': ['pzh 2000', 'pzh2000', 'pzh'], 'CAESAR': ['caesar', 'tsezar', 'sezar'],
   'HIMARS': ['himars launcher'], 'Gepard': ['gepard'],
   'Su-25SM': ['su-25'], 'Su-25': ['su-25'], 'Su-24M': ['su-24'], 'Su-34': ['su-34'], 'Su-30SM': ['su-30'], 'Su-35S': ['su-35'], 'Su-27': ['su-27'], 'MiG-31K': ['mig-31'], 'MiG-29': ['mig-29'],
-  'Tu-22M3': ['tu-22'], 'Tu-95MS': ['tu-95'], 'A-50': ['a-50'], 'F-16AM': ['f-16', 'f16'], 'Mirage 2000-5F': ['mirage', 'mirazh'],
+  'Tu-22M3': ['tu-22'], 'Tu-95MS': ['tu-95', 'strategic bomber', 'strategichn', 'strategicheskii bombard', 'strategic aviation'], 'A-50': ['a-50'], 'F-16AM': ['f-16', 'f16'], 'Mirage 2000-5F': ['mirage', 'mirazh'],
   'Ka-52': ['ka-52', 'alligator'], 'Mi-28N': ['mi-28'], 'Mi-24/35': ['mi-24', 'mi-35'], 'Mi-24': ['mi-24'], 'Mi-8AMTSh': ['mi-8', 'mi-17'], 'Mi-8/17': ['mi-8', 'mi-17'],
   'Geran-2 (Shahed-136)': ['shahed', 'shakhed', 'geran-2', 'geran', 'gerань'], 'Geran-3 (jet)': ['geran-3', 'shahed-238', 'jet shahed', 'reaktivn'], 'Geran-5': ['geran-5'], 'Gerbera (decoy)': ['gerbera', 'decoy', 'imitator', 'parodiya'],
   'Lancet': ['lancet', 'lantset'], 'Molniya-2': ['molniya', 'bliskavk'], 'Orlan-10': ['orlan'], 'ZALA 421-16E': ['zala'], 'FPV drone': ['fpv'], 'Fibre-optic FPV': ['fiber', 'fibre', 'optovolok'],
@@ -10941,36 +11426,37 @@ const GEO_ALIAS = {
   'Kh-101': ['kh-101', 'x-101'], 'Kh-555 / Kh-55': ['kh-555', 'kh-55', 'x-555', 'x-55'], 'Kalibr': ['kalibr', 'caliber'], 'Iskander-K': ['iskander-k'], 'Iskander-M': ['iskander-m', 'iskander', '9m723'],
   'KN-23': ['kn-23'], 'Kinzhal': ['kinzhal', 'kh-47'], 'Kh-22 / Kh-32': ['kh-22', 'kh-32', 'x-22'], 'Kh-59 / Kh-69': ['kh-59', 'kh-69', 'x-59', 'x-69'], 'Oniks': ['oniks', 'onyx', 'p-800'],
   'S-300 / S-400 missile': ['48n6', 's-300 missile', 's-400 missile'], 'Guided bomb (KAB)': ['kab', 'umpk', 'fab-', 'aviabomb', 'glide bomb', 'kerovan', 'upravlyaem'],
-  'Storm Shadow / SCALP': ['storm shadow', 'scalp'], 'ATACMS': ['atacms'], 'Neptune': ['neptune', 'neptun'], 'FP-5 Flamingo': ['flamingo', 'fp-5'], 'GMLRS (HIMARS)': ['gmlrs'],
+  'Storm Shadow / SCALP': ['storm shadow', 'scalp'], 'ATACMS': ['atacms'], 'Neptune': ['neptune', 'neptun'], 'FP-5 Flamingo': ['flamingo', 'fp-5'], 'GMLRS (HIMARS)': ['gmlrs', 'himars missile', 'himars rocket', 'himars multiple launch rocket system missile'],
   'Palianytsia / Peklo': ['palianytsia', 'palyanits', 'palyanyts', 'peklo'], 'Guided bomb (JDAM / AASM)': ['jdam', 'aasm', 'hammer bomb', 'gbu-'],
-  'Dug-out': ['dugout', 'dug-out', 'blindazh', 'bunker', 'ukrittya', 'ukrytie', 'ukritie', 'shelter', 'position', 'pozitsi', 'pozytsi', 'opornik', 'strongpoint', 'stronghold', 'firing point', 'vognev', 'ognev'],
+  'Dug-out': ['dugout', 'base', 'bazu', 'baza', 'bazy', 'bazi', 'punkt vremenn', 'punkt tymchas', 'punkt timchas', 'punkt dislok', 'punkt dyslok', 'punkt bazir', 'peredov\\w* punkt', 'opornyi punkt', 'opornii punkt', 'opornogo punkt', 'pvd', 'dislokats', 'dyslokats', 'mesto vremenn', 'mistse tymchas', 'mistse dyslok', 'pidval', 'podval', 'basement', 'cellar', 'dot ', 'launch site', 'launch position', 'command post', 'observation post', 'headquarters', 'shtab', 'punkt upravl', 'dug-out', 'blindazh', 'bunker', 'ukrittya', 'ukrytie', 'ukritie', 'shelter', 'position', 'pozitsi', 'pozytsi', 'opornik', 'strongpoint', 'stronghold', 'firing point', 'vognev', 'ognev'],
   'Trench': ['trench', 'okop', 'transhe', 'transhe'], 'House': ['house', 'budin', 'budyn', 'dom ', 'doma', 'domu', 'building', 'barn', 'garage', 'sarai', 'khata', 'priv'],
   'Apartment block': ['apartment', 'block of flats', 'bagatopoverkh', 'bagatokvartirn', 'mnogoetazh', 'mnogokvartirn', 'panelk', 'khrushch', 'residential'], 'High-rise': ['high-rise', 'highrise', 'tower block', 'skyscraper', 'visotk', 'vysotk'],
-  'Comms tower': ['antenna', 'antena', 'comms tower', 'repeater', 'retranslyator', 'retranslyat', 'vezha', 'vyshka', 'mast', 'starlink', 'radar'], 'EW / jammer': ['jammer', 'electronic warfare', ' ew ', '(ew)', 'ew system', 'reb', 'rep ', 'glushil', 'pole-21', 'zhitel', 'borisoglebsk'],
+  'Comms tower': ['antenna', 'antena', 'comms tower', 'repeater', 'retranslyator', 'retranslyat', 'vezha', 'vyshka', 'mast', 'starlink', 'radar'], 'EW / jammer': ['jammer', 'kop-2', 'krasukha', 'r-330', 'electronic warfare', ' ew ', '(ew)', 'ew system', 'reb', 'rep ', 'glushil', 'pole-21', 'zhitel', 'borisoglebsk'],
   'Locomotive / train': ['locomotive', 'lokomotiv', 'train', 'potyag', 'poezd', 'teplovoz', 'eshelon', 'wagon', 'vagon', 'freight'], 'Railway bridge': ['railway bridge', 'rail bridge', 'zaliznichn\\w* mist', 'zheleznodorozhn\\w* most'],
   'Road bridge': ['bridge', 'mist', 'most ', 'mostu', 'mosta', 'pontoon', 'ponton', 'pereprav', 'crossing'], 'Dam': [' dam', 'dam ', 'greblya', 'grebl', 'plotin', 'damb', 'hydroelectric', 'ges', 'hpp'],
-  'Highway': ['highway', 'motorway', 'road', 'trasa', 'trassa', 'avtomagistral', 'doroga', 'logistic'], 'Nuclear power plant': ['nuclear', 'npp', 'aes', 'zaporizhzhia npp', 'atomn'],
+  'Highway': ['highway', 'motorway', 'road', 'trasa', 'trassa', 'avtomagistral', 'doroga'], 'Nuclear power plant': ['nuclear', 'npp', 'aes', 'zaporizhzhia npp', 'atomn'],
   'Power plant': ['power plant', 'power station', 'tes', 'tets', 'tpp', 'chp', 'thermal', 'elektrostants', 'generation'], 'Power line pylon': ['pylon', 'power line', 'lep', 'transmission line', 'opora'],
   'Substation': ['substation', 'pidstants', 'podstants', 'transformer', 'transformator'], 'Oil refinery': ['refinery', 'npz', 'neftepererab', 'naftopererob', 'oil processing'],
-  'Fuel depot': ['oil depot', 'fuel depot', 'naftobaz', 'neftebaz', 'fuel storage', 'gsm', 'pmm', 'fuel tank', 'oil terminal', 'tank farm'], 'Ammunition depot': ['ammo depot', 'ammunition depot', 'ammunition', 'ammo', 'bk', 'sklad', 'arsenal', 'warehouse', 'depot', 'boepripas', 'boyeprypas'],
+  'Fuel depot': ['oil depot', 'fuel depot', 'naftobaz', 'neftebaz', 'fuel storage', 'gsm', 'pmm', 'fuel tank', 'oil terminal', 'tank farm', 'gazov\\w* khranil', 'gazov\\w* skhovishch', 'gas storage', 'khranilishch', 'skhovishch'], 'Ammunition depot': ['ammo depot', 'ammunition depot', 'ammunition', 'ammo', 'bk', 'sklad', 'arsenal', 'warehouse', 'depot', 'boepripas', 'boyeprypas'],
   'Factory': ['factory', 'plant', 'zavod', 'pidpriyemstv', 'predpriyat', 'workshop', 'production', 'vyrobnits', 'proizvodstv'], 'Civilians': ['civilians', 'civilian', 'tsivil', 'mirn', 'pedestrian', 'people', 'lyudi', 'woman', 'zhinka', 'zhenshchin', 'child', 'ditin', 'rebenok', 'pensioner'],
-  'Civilian car': ['civilian car', 'car', 'avto', 'avtomobil', 'legkov', 'sedan', 'mashin'], 'Bus': ['bus', 'avtobus', 'marshrutk', 'minibus', 'evacuation vehicle', 'evakuatsiin'],
-  'Soldier': ['soldier', 'infantry', 'personnel', 'troops', 'forces', 'military', 'servicemen', 'serviceman', 'manpower', 'sily', 'syly', 'voyak', 'voiak', 'boiovik', 'voennosluzh', 'viiskov', 'okupant', 'okkupant', 'infantryman', 'stormtrooper', 'assault group', 'pikhot', 'pekhot', 'soldat', 'boyets', 'boits', 'okupant', 'shturmovik', 'shturmov', 'manpower', 'zhiva sila', 'zhivaya sila', 'osobov', 'lichn', 'militant', 'occupier', 'fighter jet'.slice(0, 0) || 'soldiers'],
+  'Civilian car': ['civilian car', 'car', 'avto', 'avtomobil', 'legkov', 'sedan', 'mashin'], 'Bus': ['bus', 'avtobus', 'marshrutk', 'minibus', 'evacuation vehicle', 'evacuation van', 'evacuation car', 'evac van', 'evakuatsiin'],
+  'Soldier': ['soldier', 'infantry', 'personnel', 'servicemen', 'serviceman', 'manpower', 'voyak', 'voiak', 'boiovik', 'voennosluzh', 'viiskov', 'okupant', 'okkupant', 'infantryman', 'stormtrooper', 'assault group', 'pikhot', 'pekhot', 'soldat', 'boyets', 'boits', 'okupant', 'shturmovik', 'shturmov', 'manpower', 'zhiva sila', 'zhivaya sila', 'osobov', 'lichn', 'militant', 'occupier', 'mercenar', 'naemnik', 'naimants', 'naimanets', 'operators', 'operatoriv', 'operatorov', 'fighter jet'.slice(0, 0) || 'soldiers'],
 };
 // Generic words → a default model for each side.
 const GEO_GENERIC = [
-  [['tank', 'tanka', 'tanku', 'tankom'], { ru: 'T-72B3', ua: 'T-64BV' }],
+  [['tank', 'tanka', 'tanku', 'tankom', 'mbt'], { ru: 'T-72B3', ua: 'T-64BV' }],
   [['apc', 'btr', 'bronetransport', 'armoured personnel carrier', 'armored personnel carrier'], { ru: 'BTR-82A', ua: 'BTR-80/82' }],
-  [['ifv', 'bmp', 'infantry fighting vehicle', 'bronetekhn', 'armored vehicle', 'armoured vehicle', 'bbm', 'bronemashin', 'bronevik'], { ru: 'BMP-2', ua: 'BMP-2' }],
-  [['truck', 'vantazhivk', 'gruzovik', 'gruzovoi'], { ru: 'Ural-4320', ua: 'KrAZ-6322' }],
-  [['pickup', 'pikap', 'jeep', 'dzhip', 'van', 'furgon', 'light vehicle', 'vehicle', 'avtomobil', 'mashin', 'avto'], { ru: 'UAZ-452', ua: 'HMMWV' }],
+  [['ifv', 'bmp', 'infantry fighting vehicle', 'bronetekhn', 'armored vehicle', 'armoured vehicle', 'armored', 'armoured', 'bbm', 'bronemashin', 'bronevik'], { ru: 'BMP-2', ua: 'BMP-2' }],
+  [['truck', 'vantazhivk', 'gruzovik', 'gruzovoi', 'gruzov', 'logistic', 'logistik', 'supply vehicle', 'resupply'], { ru: 'Ural-4320', ua: 'KrAZ-6322' }],
+  [['pickup', 'pikap', 'jeep', 'dzhip', 'van', 'furgon', 'light vehicle', 'vehicle', 'avtomobil', 'mashin', 'avto', 'avtivk', 'avtivok', 'suv'], { ru: 'UAZ-452', ua: 'HMMWV' }],
   [['howitzer', 'gaubits', 'gaubyts', 'artillery piece', 'cannon', 'garmat', 'pushk', 'gun position', 'artilleriisk', 'artilerijsk', 'artillery'], { ru: 'D-30', ua: 'M777' }],
   [['self-propelled', 'sau', 'spg'], { ru: '2S19 Msta-S', ua: 'PzH 2000' }],
   [['mlrs', 'rszv', 'rszo', 'rocket launcher', 'mrls'], { ru: 'BM-21 Grad', ua: 'BM-21 Grad' }],
-  [['air defence', 'air defense', 'sam system', 'zrk', 'ppo', 'pvo', 'air-defence'], { ru: 'Tor-M2', ua: 'Gepard' }],
+  [['air defence', 'air defense', 'sam system', 'zrk', 'ppo', 'pvo', 'air-defence', 'air-defense', 'surface-to-air', 'patriot', 'nasams', 'iris-t', 'stormer', 'buk', 's-300', 's-400', 'osa-akm', 'strela-10', 'zasob\\w* ppo', 'zasoby ppo'], { ru: 'Tor-M2', ua: 'Gepard' }],
   [['helicopter', 'gelikopter', 'vertolot', 'vertolet'], { ru: 'Ka-52', ua: 'Mi-8/17' }],
   [['aircraft', 'jet', 'plane', 'litak', 'samolet', 'samolot'], { ru: 'Su-34', ua: 'Su-25' }],
   [['drone', 'dron', 'bpla', 'bpak', 'uav'], { ru: 'Orlan-10', ua: 'FP-1 / FP-2' }],
+  [['forces', 'troops', 'military', 'sily', 'syly', 'voisk', 'group', 'grupa', 'gruppa', 'soldiers', 'polk', 'regiment', 'battalion', 'batalion', 'company', 'rota ', 'rotu', 'crew', 'ekipazh', 'raschet', 'rozrakhun'], { ru: 'Soldier', ua: 'Soldier' }],
   [['missile', 'raket', 'cruise missile', 'krylat'], { ru: 'Kh-101', ua: 'Storm Shadow / SCALP' }],
   [['ballistic', 'balistich', 'ballistich'], { ru: 'Iskander-M', ua: 'ATACMS' }],
 ];
@@ -10979,23 +11465,26 @@ const GEO_KW = {
   flagDrone: ['drone', 'dron', 'bpla', 'dropped', 'skinul', 'skinut', 'sbros', 'skid'],
   flagInfil: ['infiltrat', 'drg', 'sabotage', 'diversi', 'reconnaissance group', 'rozvidgrup', 'razvedgrup', 'sneak', 'infil', 'prosoch', 'prosach', 'proniknov', 'pronik'],
   flagRaised: ['raised', 'hoisted', 'pole', 'flagpole', 'roof', 'building', 'budivl', 'zdani', 'kryshe', 'kryshi', 'dakh', 'vivisil', 'vyvesil', 'vyvesil', 'vivishu', 'na shpil', 'vstanov', 'ustanov', 'vodruz', 'pidnyal', 'podnyal', 'flagshtok', 'drevk', 'admin'],
-  down: ['shot down', 'shoot down', 'downed', 'intercept', 'zbito', 'zbiv', 'zbyt', 'zbili', 'sbit', 'sbil', 'perekhop', 'perekhvach', 'perekhvat', 'neutralis', 'neutraliz', 'neitraliz', 'zneshkodzh', 'ppo sprats', 'ppo rabota', 'air defence', 'air defense', 'destroyed in the air', 'v povitri', 'v vozdukhe'],
+  down: ['shot down', 'shoot down', 'shoots down', 'shooting down', 'downed', 'downs ', 'intercept', 'zbito', 'zbiv', 'zbyt', 'zbili', 'sbit', 'sbil', 'perekhop', 'perekhvach', 'perekhvat', 'destroyed over', 'in the sky', 'v nebi', 'v nebe', 'with rifles', 'with a rifle', 'shotgun', 'drobovik', 'drobovyk', 'ppo sprats', 'ppo rabota', 'destroyed in the air', 'v povitri', 'v vozdukhe'],
   evac: ['evacuat', 'evakuats', 'evakuyu', 'evakuir', 'white angels', 'bili angeli', 'bilyi angel'],
-  strike: ['strike', 'struck', 'hit', 'hits', 'destroy', 'destruction', 'attack', 'explo', 'blown', 'burn', 'fire', 'hitting', 'eliminat', 'neutralis', 'znishch', 'unichtozh', 'urazh', 'porazh', 'udar', 'vlucha', 'popada', 'pidrib', 'podorv', 'atak', 'likvid', 'spalen', 'sozhzh', 'goriт', 'gori', 'vibukh', 'vzryv', 'pryl', 'prilet', 'prilit'],
-  civ: ['civilian', 'tsivil', 'mirn', 'war crime', 'voienn\\w* zlochin', 'voennoe prestuplen', 'pedestrian', 'evacuat', 'evakuats', 'children', 'ditei', 'detei', 'humanitarian', 'gumanitar', 'volunteer', 'volonter', 'ambulance', 'shvidk', 'skor'],
+  strike: ['strike', 'strikes', 'striking', 'struck', 'hit', 'hits', 'knock', 'took out', 'take out', 'takes out', 'taking out', 'targeted', 'targets', 'targeting', 'blast', 'shelled', 'shelling', 'annihilat', 'wipe', 'wiped', 'smash', 'pound', 'zneshkod', 'spalil', 'spalyl', 'vpoluv', 'vpolyuv', 'obnul', 'rozigr', 'zasmazh', 'pidsmazh', 'detonat', 'ambush', 'zasad', 'uraz', 'poraz', 'urazh', 'zbyly', 'podbil', 'pidbil', 'destroy', 'destruction', 'attack', 'explo', 'blown', 'burn', 'fire', 'hitting', 'eliminat', 'neutralis', 'neutraliz', 'neitraliz', 'blow up', 'blew up', 'blows up', 'blowing up', 'privital', 'pryvital', 'privetstv', 'zavital', 'zavitav', 'chased', 'to death', 'kill', 'razgrom', 'rozgrom', 'raznesl', 'roznesl', 'raznos', 'roznos', 'razbil', 'rozbil', 'visadil', 'vysadil', 'v povitrya', 'v vozdukh', 'ruinu', 'zruinuv', 'razrush', 'navidal', 'zaletiv', 'zaletel', 'naklali', 'nakryl', 'nakril', 'wreck', 'obliterat', 'demolish', 'torch', 'znishch', 'unichtozh', 'urazh', 'porazh', 'udar', 'vlucha', 'popada', 'pidrib', 'podorv', 'atak', 'likvid', 'spalen', 'sozhzh', 'goriт', 'gori', 'vibukh', 'vzryv', 'pryl', 'prilet', 'prilit'],
+  civ: ['civilian', 'united nations', 'un vehicle', 'un convoy', 'red cross', 'chervonii khrest', 'krasnyi krest', 'osce', 'journalist', 'zhurnalist', 'reporter', 'press vest', 'aid worker', 'tsivil', 'mirn', 'war crime', 'voienn\\w* zlochin', 'voennoe prestuplen', 'pedestrian', 'evacuat', 'evakuats', 'children', 'ditei', 'detei', 'humanitarian', 'gumanitar', 'volunteer', 'volonter', 'ambulance', 'shvidk', 'skor'],
+  civSoft: ['injur', 'wounded', 'killing a', 'killing man', 'killing two', 'man injured', 'man killed', 'woman', 'residents', 'resident', 'driver', 'vodii', 'vodiya', 'meshkan', 'zhitel', 'postrazhd', 'lyudei', 'lyudy', 'cherez obstril', 'terroris'],
+  build: ['construct', 'being built', 'built a', 'builds', 'building a', 'building new', 'erect', 'digging', 'dig ', 'digs', 'dug ', 'fortif', 'laying', 'laid', 'install', 'set up', 'setting up', 'repair', 'restor', 'pontoon', 'engineer', 'sapper', 'dragon teeth', "dragon's teeth", 'anti-tank ditch', 'budivnits', 'buduyut', 'budue', 'zvodyat', 'zvodit', 'ukriplen', 'ukreplen', 'fortifikats', 'stroit', 'stroyat', 'stroyut', 'postroi', 'obustro', 'kopayut', 'kopaiut', 'royut', 'roiut', 'naveli', 'navodyat', 'navodit', 'remont', 'vosstanav', 'vidnovl', 'inzhener', 'sapery', 'sapeper', 'zuby drakona'],
+  move: ['spotted', 'seen ', 'presence', 'column', 'convoy', 'moving', 'movement', 'advanc', 'entered', 'entering', 'raised', 'patrol', 'deployed', 'positioned', 'concentrat', 'rotation', 'peremishch', 'peremeshch', 'kolon', 'zaishl', 'voshl', 'prosuv', 'prodvig', 'zakrip', 'zakrep', 'pomitili', 'zamecheni', 'zafiksovan', 'zafiksirovan'],
   old: ['old footage', 'older footage', 'archive', 'archival', 'arkhiv', 'from last year', 'stare video', 'staroe video', 'earlier footage', 'previously', 'ranishe', 'ranee'],
   w: {
     fiber: ['fiber', 'fibre', 'optovolok', 'opto-fiber', 'on optic', 'kvn', 'knyaz vandal'],
     drop: ['drop', 'dropped', 'bomber', 'baba yaga', 'baba-yaga', 'vampire', 'vampir', 'skid', 'skidan', 'sbros', 'sbrosh', 'grenade', 'granat', 'heavy drone', 'hexacopter', 'gekso', 'bombard'],
     loiter: ['lancet', 'lantset', 'loitering', 'kub-bla', 'warmate', 'barazhuyuch', 'barrazhiruyush'],
     midrange: ['molniya', 'bliskavk', 'fp-2', 'mid-range', 'middle strike', 'srednei dalnost', 'serednoi dalnost', 'rubaka'],
-    longrange: ['shahed', 'shakhed', 'geran', 'long-range drone', 'long range drone', 'liutyi', 'lyutii', 'lyutyi', 'fp-1', 'bober', 'dalekobiin', 'dalnobo', 'deep strike', 'kamikaze drone'],
+    longrange: ['shahed', 'shakhed', 'geran', 'long-range drone', 'long range drone', 'liutyi', 'lyutii', 'lyutyi', 'fp-1', 'bober', 'dalekobiin', 'dalnobo', 'deep strike'],
     arty: ['artillery', 'artiler', 'shell', 'snaryad', 'howitzer', 'gaubits', 'mortar', 'minomet', 'mina', 'krasnopol', 'excalibur', 'cluster', 'kasetn', 'kassetn', '152mm', '155mm', '122mm', '120mm'],
     mlrs: ['himars', 'khaimars', 'mlrs', 'rszv', 'rszo', 'grad', 'uragan', 'smerch', 'tornado', 'rocket artillery', 'm270', 'gmlrs', 'vampire rocket'],
     air: ['kab', 'glide bomb', 'aviabomb', 'fab-', 'umpk', 'jdam', 'aasm', 'gbu', 'airstrike', 'air strike', 'aviaudar', 'aviatsiin', 'aviatsionn', 'bomb'],
     missile: ['missile', 'raket', 'iskander', 'atacms', 'storm shadow', 'scalp', 'kalibr', 'kinzhal', 'kh-101', 'neptune', 'neptun', 'flamingo', 'ballistic', 'balistich', 'tochka'],
     atgm: ['atgm', 'ptur', 'ptrk', 'javelin', 'dzhavelin', 'stugna', 'kornet', 'nlaw', 'tow ', 'konkurs', 'metis', 'anti-tank missile', 'protitankov', 'protivotank'],
-    fpv: ['fpv', 'kamikaze', 'drone', 'dron', 'bpla', 'uav', 'strike drone', 'udarn', 'unmanned', 'bezpilot', 'bespilot', 'usf', 'sbs', 'drone unit', 'drone operator', 'operatori bpla', 'operatory bpla', 'aerorozvid', 'birds of madyar', 'ptakhi madyar', 'madyar', 'magyar'],
+    fpv: ['fpv', 'first-person', 'first person view', 'kamikaze', 'drone', 'dron', 'bpla', 'uav', 'strike drone', 'udarn', 'unmanned', 'bezpilot', 'bespilot', 'usf', 'sbs', 'drone unit', 'drone operator', 'operatori bpla', 'operatory bpla', 'aerorozvid', 'birds of madyar', 'ptakhi madyar', 'madyar', 'magyar'],
   },
   intercept: [['patriot', 'sam:Patriot'], ['nasams', 'sam:NASAMS'], ['iris-t', 'sam:IRIS-T'], ['iris t', 'sam:IRIS-T'], ['samp/t', 'sam:SAMP/T'], ['samp-t', 'sam:SAMP/T'], ['s-400', 'sam:S-400'],
     ['s-300', 'sam:S-300'], ['buk', 'sam:Buk'], ['pantsir', 'sam:Pantsir'], ['pantsyr', 'sam:Pantsir'], ['tor-m', 'sam:Tor'], ['gepard', 'gun'], ['anti-aircraft gun', 'gun'], ['zenitn', 'gun'], ['skynex', 'gun'],
@@ -11004,18 +11493,21 @@ const GEO_KW = {
     ['f-16', 'fighter'], ['mig-29', 'fighter'], ['su-27', 'fighter'], ['su-35', 'fighter'], ['su-30', 'fighter'], ['mirage', 'fighter'], ['fighter', 'fighter'], ['vinishchuvach', 'fighter'], ['istrebitel', 'fighter'], ['aviats', 'fighter'],
     ['helicopter', 'heli'], ['gelikopter', 'heli'], ['vertolot', 'heli'], ['vertolet', 'heli'], ['electronic warfare', 'ew'], ['reb', 'ew'], ['rep ', 'ew'], [' ew', 'ew'], ['jamm', 'ew'],
     ['manpads', 'manpads'], ['pzrk', 'manpads'], ['igla', 'manpads'], ['stinger', 'manpads'], ['piorun', 'manpads'], ['verba', 'manpads']],
-  sideRu: ['russian', 'russia', 'rossiisk', 'rosiisk', 'rosiyan', 'rossiyan', 'rusn', 'rashist', 'okupant', 'okkupant', 'occupier', 'orc', 'kats', 'vorozh', 'zs rf', 'vs rf', 'rf ', 'moskal', 'kadyrov', 'akhmat', 'wagner', 'vagner', 'enemy'],
-  sideUa: ['ukrainian', 'ukraine', 'ukrainsk', 'vsu', 'zsu', 'afu', 'uaf', 'kievsk', 'kyivsk', 'banderov', 'natsist', 'boevik', 'neonats', 'vrazhesk', 'protivnik', 'formirovan'],
-  byUa: ['by ukrain', 'ukrainian drone', 'ukrainian fpv', 'ukrainian forces', 'ukrainian brigade', 'ukrainian unit', 'ukrainian pilot', 'ukrainian operator', 'ukrainian artillery', 'zsu', 'sbs', 'madyar', 'magyar', 'ptakhi madyar', 'brigade', 'brigada', 'brygad', 'nashi', 'nashymy', 'nashimi', 'voyin', 'voin', 'operatori', 'operatory', 'presidential brigade', 'azov', 'kraken', 'gur', 'sbu', 'nacgvard', 'natsgvard', 'national guard', 'tro', 'tro '],
-  unitUa: ['unmanned systems', 'usf', 'sbs', 'madyar', 'magyar', 'brigade', 'brigada', 'brygad', 'ombr', 'oshbr', 'odshbr', 'omphr', 'ompbr', 'obr ', 'battalion', 'batalion', 'regiment', 'polk', 'azov', 'kraken', 'gur', 'hur', 'sbu', 'national guard', 'natsgvard', 'nacgvard', 'tro', 'fenix', 'phoenix', 'feniks', 'achilles', 'akhilles', 'nemesis', 'rarog', 'magura', 'presidential', 'border guard', 'prykordon', 'operatori', 'pilots of', 'piloty', 'piloti'],
-  unitRu: ['rubikon', 'rosgvard', 'vdv', 'motor rifle', 'motostrelk', 'msp', 'msd', 'omsbr', 'gruppirovk', 'group of forces', 'gruppa voisk', 'tsentr', 'vostok', 'zapad', 'dnr', 'lnr', 'akhmat', 'wagner', 'vagner', 'storm-z', 'storm z', 'shtorm', 'bars', 'sparta', 'pyatnashk', 'somali', 'vs rf', 'zs rf', 'mo rf', 'minoborony', 'russian mod', 'russian army'],
-  byRu: ['by russian', 'russian drone', 'russian fpv', 'russian forces', 'russian unit', 'russian army', 'rubikon', 'minoborony', 'mo rf', 'russian mod', 'nashi voennye', 'vs rf', 'zapad', 'tsentr', 'vostok', 'yug', 'vdv', 'sever', 'gruppirovk', 'pidrozdil zs rf'],
+  sideRu: ['russian', 'russia', 'ru\\b', 'rus\\b', 'rf\\b', 'rf forces', 'ruaf', 'rossiisk', 'rosiisk', 'rosiyan', 'rossiyan', 'rusn', 'rashist', 'okupant', 'okkupant', 'occupier', 'orc', 'kats', 'zs rf', 'vs rf', 'rf ', 'moskal', 'kadyrov', 'akhmat', 'wagner', 'vagner', 'ruscist', 'rushist'],
+  sideUa: ['ukrainian', 'us-made', 'u.s.-made', 'us-supplied', 'u.s.-supplied', 'american-made', 'western-supplied', 'western-made', 'german-made', 'french-made', 'british-made', 'nato-supplied', 'ukraine', 'ua\\b', 'ukr\\b', 'zsu', 'ua forces', 'ukrainsk', 'vsu', 'zsu', 'afu', 'uaf', 'kievsk', 'kyivsk', 'banderov', 'natsist', 'boevik', 'neonats', 'formirovan'],
+  pejRu: ['okupant', 'okkupant', 'occupier', 'orc', 'orks', 'rashist', 'ruscist', 'rushist', 'kats', 'moskal', 'invader', 'zagarbnik', 'zaharbnyk'],
+  pejUa: ['banderov', 'natsist', 'neonats', 'ukronats', 'boevik', 'boiovik', 'formirovan', 'vsushnik', 'naemnik'],
+  enemy: ['enemy', 'vorog', 'vorozh', 'protivnik', 'protyvnyk', 'vrag', 'vrazh', 'nepriyatel', 'adversar'],
+  byUa: ['by ukrain', 'ukrainian drone', 'ukrainian fpv', 'ukrainian forces', 'ukrainian brigade', 'ukrainian unit', 'ukrainian pilot', 'ukrainian operator', 'ukrainian artillery', 'zsu', 'sbs', 'madyar', 'magyar', 'azov', 'kraken', 'sbu', 'natsgvard', 'nacgvard', 'voyin', 'voyini'],
+  unitUa: ['sbs', 'usf', 'madyar', 'magyar', 'ombr', 'oshbr', 'odshbr', 'ompbr', 'omphr', 'otbr', 'azov', 'kraken', 'gur', 'hur', 'sbu', 'natsgvard', 'nacgvard', 'national guard of ukraine', 'tro', 'fenix', 'phoenix', 'feniks', 'achilles', 'akhilles', 'nemesis', 'rarog', 'magura', 'prykordon', 'state border guard', 'third assault', '3rd assault', 'khartiia', 'khartiya', 'da vinci', 'dovbush', 'skelia', 'skelya', 'white wolves', 'bili vovki', 'presidential brigade', 'voyin'],
+  unitRu: ['rubikon', 'rosgvard', 'vdv', 'motostrelk', 'msp', 'msd', 'omsbr', 'gruppirovk', 'gruppa voisk', 'group of forces', 'dnr', 'lnr', 'akhmat', 'wagner', 'vagner', 'storm-z', 'storm z', 'sparta', 'pyatnashk', 'somali', 'vs rf', 'zs rf', 'mo rf', 'minoborony', 'russian mod', 'russian army', 'boevoe bratstvo', 'arkhangel spetsnaza', 'vostok battalion'],
+  byRu: ['by russian', 'russian drone', 'russian fpv', 'russian forces', 'russian unit', 'russian army', 'rubikon', 'minoborony', 'mo rf', 'russian mod', 'vs rf', 'vdv', 'gruppirovk', 'pidrozdil zs rf', 'rosgvard'],
 };
 const GEO_RX = {};
 const geoKwRx = (list) => new RegExp(list.map(w => (/^[a-z0-9]/.test(w) ? '(?<![a-z])' : '') + (w.includes('\\') ? w : w.replace(/[.*+?^${}()|[\]]/g, m => m === '|' ? '|' : '\\' + m))).join('|'));
 function geoRxs() {
   if (GEO_RX.ready) return GEO_RX;
-  ['flag', 'flagDrone', 'flagInfil', 'flagRaised', 'down', 'evac', 'strike', 'civ', 'old', 'sideRu', 'sideUa', 'byUa', 'byRu', 'unitUa', 'unitRu'].forEach(k => { GEO_RX[k] = geoKwRx(GEO_KW[k].map(w => geoLat(w))); });
+  ['flag', 'flagDrone', 'flagInfil', 'flagRaised', 'down', 'evac', 'strike', 'civ', 'old', 'build', 'move', 'sideRu', 'sideUa', 'byUa', 'byRu', 'unitUa', 'unitRu', 'enemy', 'pejRu', 'pejUa', 'civSoft'].forEach(k => { GEO_RX[k] = geoKwRx(GEO_KW[k].map(w => geoLat(w))); });
   GEO_RX.w = Object.entries(GEO_KW.w).map(([k, ws]) => [k, geoKwRx(ws.map(geoLat))]);
   GEO_RX.icpt = GEO_KW.intercept.map(([w, v]) => [geoKwRx([geoLat(w)]), v]);
   // Every catalogue name with its aliases, longest first so "T-72B3M" wins over "T-72B3" over "T-72".
@@ -11053,14 +11545,17 @@ function geoFindDate(raw, lat) {
 }
 
 function geoRead(text) {
-  const raw = String(text || ''), lat = ' ' + geoLat(raw).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ') + ' ';
-  const R = geoRxs(), has = k => R[k].test(lat);
+  const raw = String(text || '').replace(/🇷🇺/g, ' Russian ').replace(/🇺🇦/g, ' Ukrainian ').replace(/(?<![A-Za-z])RU(?![A-Za-z])/g, ' Russian ').replace(/(?<![A-Za-z])UA(?![A-Za-z])/g, ' Ukrainian '), lat = ' ' + geoLat(raw).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const R = geoRxs(), has0 = k => R[k].test(lat);
+  let vAt = -1;   // set once the verb is found: "occupiers attacked…" names the attacker, not soldiers who were hit
+  const soldiersNamed = () => /(?<![a-z])(?:soldier|infantry|servicem|troops|personnel|voennosluzh|viiskovosluzh|pikhot|pekhot|shturmov|militant|boevik|boiovik|crew|ekipazh|raschet|rozrakhun|fighter)/.test(lat) || [...lat.matchAll(/(?<![a-z])(?:occupier|okupant|okkupant)[a-z]*/g)].some(m => !(vAt >= 0 && m.index < vAt && vAt - (m.index + m[0].length) < 3 && !/(?:iv|ov|ev)$/.test(m[0])));
+  const has = k => k === 'civ' ? has0('civ') || !soldiersNamed() && has0('civSoft') : has0(k);
   const out = { spec: '', date: geoFindDate(raw, geoLat(raw)), link: (raw.match(/https?:\/\/[^\s<>"')\]]+/) || [''])[0], conf: 0, parts: [] };
   // where each thing is mentioned
   const hits = [];
   R.names.forEach(({ n, rx, len }) => { rx.lastIndex = 0; let m; while ((m = rx.exec(lat))) { hits.push({ n, i: m.index, len }); if (!m[0].length) rx.lastIndex++; } });
   const gens = [];
-  R.generic.forEach(({ rx, m: map }) => { rx.lastIndex = 0; let m; while ((m = rx.exec(lat))) gens.push({ map, i: m.index, len: 3 }); });
+  R.generic.forEach(({ rx, m: map }) => { rx.lastIndex = 0; let m; while ((m = rx.exec(lat))) if (!/(?:anti|counter|proty|proti|protivo)[\s\-]?$/.test(lat.slice(Math.max(0, m.index - 9), m.index))) gens.push({ map, i: m.index, len: 3 }); });   // not "anti-drone nets"
   // event
   let k = 'h';
   if (has('flag')) k = 'f';
@@ -11074,23 +11569,48 @@ function geoRead(text) {
   // sentences: "destroyed by", "znishcheno", "unichtozhen"); unit names are attackers.
   const allAt = rx => { const g = new RegExp(rx.source, 'g'), out = []; let m; while ((m = g.exec(lat))) { out.push(m.index); if (!m[0].length) g.lastIndex++; } return out; };
   const vm = new RegExp(R.strike.source, 'g').exec(lat) || /(?<![a-z])(?:strik|hit|destroy|eliminat|target|attack|ambush|knock)/.exec(lat);
-  const v = vm ? vm.index : -1, vEnd = vm ? v + vm[0].length + 12 : -1;
+  const v = vm ? vm.index : -1; vAt = v; const vEnd = vm ? v + vm[0].length + 12 : -1;
   const verbWord = vm ? (lat.slice(v).match(/^[a-z\-]+/) || [''])[0] : '';
   const passive = !!vm && (/(?:znishchen|urazhen|porazhen|unichtozhen|podbit|pidbit|likvidovan|spalen|sozhzhen|zbit|sbit)/.test(verbWord)
     || /^[a-z\-]*(?:ed|en)\b/.test(verbWord) && /^\W*[a-z\-]*\W+(?:\w+\W+){0,4}?(?:by|vid|ot)\W/.test(lat.slice(v))
-    || /^[a-z\-]+\W+(?:\w+\W+)?by\W/.test(lat.slice(v))
+    || /^[a-z\-]*(?:ed|en|hit|struck|shot|out|down|burnt|blown|cut)\W+(?:\w+\W+){0,2}?by\W/.test(lat.slice(v))
     || /(?:was|were|is|are|been|being|got|gets)\W+(?:\w+\W+)?$/.test(lat.slice(Math.max(0, v - 20), v)));
   const byAt = vm ? lat.slice(v).search(/(?<![a-z])(?:by|vid|ot|from)\s/) : -1, byPos = byAt >= 0 ? v + byAt : -1;
+  // Something in the air is what got destroyed and nothing on the ground is: that's a shoot-down, not a strike.
+  const airGenIdx = ['helicopter', 'aircraft', 'drone', 'missile', 'ballistic'].map(w => GEO_GENERIC.findIndex(x => x[0].includes(w)));
+  const tSlot = i => v >= 0 && (passive ? i < v || byPos < 0 : i > v) && !(passive && byPos >= 0 && i > byPos);
+  if (k === 'h' && v >= 0) {
+    const isAirN = n => (geoObjects('ru').includes(n) || geoObjects('ua').includes(n)) && !geoTargets('ru').includes(n) && !geoTargets('ua').includes(n);
+    const peopleIdx = GEO_GENERIC.findIndex(x => x[0].includes('forces'));
+    const gIdx = gn => GEO_GENERIC.findIndex(x => x[1] === gn.map);
+    const wctx = i => /^[a-z]*(?:ami|ом|om|oyu|eyu|iyeyu|ieiu|iieiu|iieyu)(?![a-z])/.test(lat.slice(i)) && !/^(?:atom|from|bom)/.test(lat.slice(i)) || /^\W{0,3}(?:strike|attack|udar|ataka|hit|raid|operator|pilot|unit|crew)/.test(lat.slice(i).replace(/^[a-z0-9\-]+/, '')) || /(?:by|with|using|vid|ot)\W{0,2}(?:\w+\W+){0,1}$/.test(lat.slice(Math.max(0, i - 25), i));
+    const air = hits.some(h => isAirN(h.n) && tSlot(h.i) && !wctx(h.i)) || gens.some(gn => airGenIdx.includes(gIdx(gn)) && tSlot(gn.i) && !wctx(gn.i));
+    const ground = hits.some(h => !isAirN(h.n) && tSlot(h.i)) || gens.some(gn => !airGenIdx.includes(gIdx(gn)) && gIdx(gn) !== peopleIdx && tSlot(gn.i));
+    const parked = /(?<![a-z])(?:airfield|airbase|air base|aerodrom|aerodrome|airport|aeroport|hangar|angar|parked|on the ground|stoyank|stoianc|stoyanc|aviabaz|ship|korabl|vessel|plant|zavod|factory|warehouse|sklad)/.test(lat);
+    if (air && !ground && !parked) k = 'd';
+  }
   const sideFor = i => {
     const vote = { ru: 0, ua: 0 }, other = x => x === 'ru' ? 'ua' : 'ru';
-    if (i != null) { const ru = near(i, R.sideRu), ua = near(i, R.sideUa); if (ru && !ua) vote.ru += 6; if (ua && !ru) vote.ua += 6; }
+    if (i != null) {   // a side word right before the target, with no verb in between ("Russian forces strike a crossing" is the attacker's)
+      const nearSide = rx => { const g = new RegExp(rx.source, 'g'), from = Math.max(0, i - 24); g.lastIndex = from; let m, ok = false; while ((m = g.exec(lat)) && m.index < i + 14) { const lo = Math.min(m.index, i), hi = Math.max(m.index, i); if (!(v > lo && v < hi)) ok = true; if (!m[0].length) g.lastIndex++; } return ok; };
+      const ru = nearSide(R.sideRu), ua = nearSide(R.sideUa); if (ru && !ua) vote.ru += 6; if (ua && !ru) vote.ua += 6;
+    }
     const mention = (pos, side) => {
       if (v < 0) { vote[side] += .5; return; }
       if (passive) { if (byPos >= 0 && pos > byPos) vote[other(side)] += 2.5; else if (pos < v) vote[side] += 3; else vote[side] += 1.5; }
       else { if (pos < v) vote[other(side)] += 2.5; else if (byPos >= 0 && pos > byPos && byPos > vEnd) vote[other(side)] += 2; else vote[side] += 3; }
     };
-    allAt(R.sideRu).forEach(p => mention(p, 'ru'));
-    allAt(R.sideUa).forEach(p => mention(p, 'ua'));
+    const enemySide = lang === 'ru' ? 'ua' : 'ru';
+    allAt(R.enemy).forEach(p => mention(p, enemySide));
+    // "Russian drone / Ukrainian FPV / Russian shell" right before the verb (or after "by"): that side is the attacker.
+    const wpn = /^\W*(?:[a-z\-']+\W+){0,2}?(?:drone|dron|fpv|first-person|uav|bpla|lancet|lantset|kamikaze|missile|raket|artiller|shell|snaryad|bomb|himars|glide|kab|loitering)/;
+    const weaponOf = (pos, side) => { if (v < 0) return false; const after = lat.slice(pos).replace(/^[a-z]+/, ''); if (!wpn.test(after)) return false;
+      if (passive ? (byPos >= 0 && pos > byPos) : (pos < v && v - pos < 48)) { vote[side === 'ru' ? 'ua' : 'ru'] += 4; return true; } return false; };
+    // "occupiers", "orcs", "rashists" / "nationalists", "militants": names for the people being hit, wherever they sit
+    const pej = { ru: new Set(allAt(R.pejRu)), ua: new Set(allAt(R.pejUa)) };
+    const subj = p => v >= 0 && p < v && /^[a-z]+(?<!iv|ov|ev)\W{1,2}$/.test(lat.slice(p, v));   // "occupiers attacked…"
+    allAt(R.sideRu).forEach(p => { if (pej.ru.has(p) && v >= 0 && !subj(p)) vote.ru += 3; else if (!weaponOf(p, 'ru')) mention(p, 'ru'); });
+    allAt(R.sideUa).forEach(p => { if (pej.ua.has(p) && v >= 0 && !subj(p)) vote.ua += 3; else if (!weaponOf(p, 'ua')) mention(p, 'ua'); });
     allAt(R.unitUa).forEach(() => { vote.ru += 2.5; });
     allAt(R.unitRu).forEach(() => { vote.ua += 2.5; });
     sideMargin = Math.abs(vote.ru - vote.ua);
@@ -11112,16 +11632,40 @@ function geoRead(text) {
   const weaponish = new Set(['FPV drone', 'Fibre-optic FPV', 'Heavy bomber drone', 'Vampire (Baba Yaga)', 'Lancet', 'Molniya-2', 'Geran-2 (Shahed-136)', 'An-196 Liutyi', 'FP-1 / FP-2', 'UJ-26 Bober', 'Guided bomb (KAB)', 'Guided bomb (JDAM / AASM)', 'Recon quad (Mavic)']);
   const civType = new Set(['Civilians', 'Civilian car', 'Bus']);
   const score = h => h.len + (strikeRx.test(lat.slice(Math.max(0, h.i - 40), h.i)) ? 8 : 0) + (v >= 0 && (passive ? h.i < v : h.i > v) ? 5 : 0) - (passive && byPos >= 0 && h.i > byPos ? 6 : 0) - (weaponCtx(h.i) ? 12 : 0) - (k === 'h' && weaponish.has(h.n) ? 10 : 0) + (k === 'd' && weaponish.has(h.n) ? 4 : 0);
-  const cands = hits.filter(h => pool(h.n)).sort((a, b) => score(b) - score(a) || a.i - b.i);
+  const subjWord = i => v >= 0 && i < v && /^[a-z]+(?<!iv|ov|ev)\W{1,2}$/.test(lat.slice(i, v));   // the subject of the verb did it
+  const cands = hits.filter(h => pool(h.n) && !(k === 'h' && subjWord(h.i))).sort((a, b) => score(b) - score(a) || a.i - b.i);
   let a = '', at = null, named = false;
-  if (cands.length && (k !== 'h' || score(cands[0]) > 0 || cands.length === 1 && !weaponish.has(cands[0].n))) { a = cands[0].n; at = cands[0].i; named = true; }
+  const inAttacker = i => v >= 0 && (passive ? byPos >= 0 && i > byPos : i < v);
+  const genTarget = gens.some(gn => !airGenIdx.includes(GEO_GENERIC.findIndex(x => x[1] === gn.map)) && GEO_GENERIC.findIndex(x => x[1] === gn.map) !== GEO_GENERIC.findIndex(x => x[0].includes('forces')) && !inAttacker(gn.i));
+  if (cands.length && (k !== 'h' || score(cands[0]) > 0 || cands.length === 1 && !weaponish.has(cands[0].n)) && !(k === 'h' && inAttacker(cands[0].i) && genTarget && !cands.some(c => !inAttacker(c.i)))) { a = cands[0].n; at = cands[0].i; named = true; }
   let s = sideFor(at);
-  if (a && owner(a) && owner(a) !== s) { const tw = sideMargin >= 2 ? twin(a, s) : null; if (tw) a = tw; else s = owner(a); }
+  if (a && owner(a) && owner(a) !== s) {
+    // listed under the other side and no twin: if the text is clear, use this side's equivalent from the same category
+    const tw = sideMargin >= 2 ? twin(a, s) : null;
+    const cat = (GEOLIB.cat[owner(a)].find(c => c[1].includes(a)) || [])[0], alt = sideMargin >= 3 && cat && (GEOLIB.cat[s].find(c => c[0] === cat) || [])[1];
+    if (tw) a = tw; else if (alt && alt.length) a = alt[0]; else s = owner(a);
+  }
   if (!a && gens.length) {
-    const gpool = gens.filter(gn => k === 'd' ? GEO_GENERIC.findIndex(x => x[1] === gn.map) >= 8 : GEO_GENERIC.findIndex(x => x[1] === gn.map) < 10).sort((x, y) => (strikeRx.test(lat.slice(Math.max(0, y.i - 40), y.i)) ? 1 : 0) - (strikeRx.test(lat.slice(Math.max(0, x.i - 40), x.i)) ? 1 : 0) || x.i - y.i);
+    const gi = gn => GEO_GENERIC.findIndex(x => x[1] === gn.map), people = GEO_GENERIC.findIndex(x => x[0].includes('forces'));
+    const airIdx = ['helicopter', 'aircraft', 'drone', 'missile', 'ballistic'].map(w => GEO_GENERIC.findIndex(x => x[0].includes(w)));
+    const gscore = gn => (strikeRx.test(lat.slice(Math.max(0, gn.i - 40), gn.i)) ? 2 : 0) + (v >= 0 && (passive ? gn.i < v : gn.i > v) ? 3 : 0) - (passive && byPos >= 0 && gn.i > byPos ? 4 : 0) - (gi(gn) === people ? 1.5 : 0);
+    const attackerSlot = gn => v >= 0 && (passive ? byPos >= 0 && gn.i > byPos : gn.i < v);
+    const gpool = gens.filter(gn => (k === 'd' ? airIdx.includes(gi(gn)) : !airIdx.slice(2).includes(gi(gn))) && !(k === 'h' && attackerSlot(gn))).sort((x, y) => gscore(y) - gscore(x) || x.i - y.i);
     if (gpool.length) { at = gpool[0].i; s = sideFor(at); a = gpool[0].map[s] || gpool[0].map.ru; }
   }
-  if (k === 'h' && (has('civ') && (!a || civType.has(a) || ['House', 'Apartment block', 'High-rise', 'Bus'].includes(a)))) { s = 'civ'; if (!a) a = 'Civilians'; }
+  // Not every geolocation is a strike: only call it one when the text says something was hit or names a weapon.
+  // Building a crossing, digging in, a column on the move... are footage of that side's activity.
+  const strongWeapon = R.w.some(([w, rx]) => rx.test(lat) && (w !== 'fpv' || /(?<![a-z])(?:fpv|kamikaze|udarn|strike drone)/.test(lat)));
+  if (k === 'h' && (!has('strike') && !strongWeapon || (has('build') || has('move')) && !has('strike'))) k = 'v';
+  if (k === 'v') {     // whose activity it is: the side named next to it, else the side named most, else the language
+    const nRu = (lat.match(new RegExp(R.sideRu.source, 'g')) || []).length + (lat.match(new RegExp(R.unitRu.source, 'g')) || []).length;
+    const nUa = (lat.match(new RegExp(R.sideUa.source, 'g')) || []).length + (lat.match(new RegExp(R.unitUa.source, 'g')) || []).length;
+    const nr = at != null && near(at, R.sideRu), nu = at != null && near(at, R.sideUa);
+    s = nr && !nu ? 'ru' : nu && !nr ? 'ua' : nRu > nUa ? 'ru' : nUa > nRu ? 'ua' : lang === 'ru' ? 'ua' : 'ru';
+    if (has('civ') && !nRu && !nUa) s = 'civ';
+  }
+  if (k === 'h' && has('civ') && ['UAZ-452', 'HMMWV', 'Ural-4320', 'KrAZ-6322'].includes(a) && !named) a = 'Civilian car';
+  if (k === 'h' && (has('civ') && (!a || civType.has(a) || ['House', 'Apartment block', 'High-rise', 'Bus', 'Civilian car'].includes(a)))) { s = 'civ'; if (!a) a = 'Civilians'; }
   if (k === 'e') s = has('civ') || !R.byUa.test(lat) && !R.byRu.test(lat) ? 'civ' : sideFor(null) === 'ru' ? 'ua' : 'ru';
   if (k === 'f') {
     const nRu = (lat.match(new RegExp(R.sideRu.source, 'g')) || []).length + (lat.match(new RegExp(R.unitRu.source, 'g')) || []).length;
@@ -11130,6 +11674,8 @@ function geoRead(text) {
   }
   // weapon / interceptor / flag type
   let b = '';
+  out.target = a;   // kept so a correction in Auto-assign can turn footage back into a strike on it
+  if (k === 'v') { a = ''; b = ''; }
   if (k === 'h') {
     for (const [w, rx] of R.w) if (rx.test(lat)) { b = w; break; }
     if (!b) b = 'none';
@@ -11148,7 +11694,7 @@ function geoRead(text) {
   out.spec = geoSpec(g);
   // how sure: an explicit event word, a named target, a weapon each count
   out.conf = (k === 'f' || k === 'd' || k === 'e' || has('strike') ? 1 : 0) + (named ? 1 : a ? .5 : 0) + (k === 'h' && b !== 'none' || k === 'd' && b !== 'unk' || k === 'f' ? 1 : 0);
-  if (k === 'v') out.conf = 0;
+  if (k === 'v') out.conf = (has('build') || has('move') ? 1 : 0) + (R.sideRu.test(lat) || R.sideUa.test(lat) || R.unitRu.test(lat) || R.unitUa.test(lat) ? 1 : 0) + (has('build') || has('move') ? .5 : 0);
   return out;
 }
 const geoSure = r => r.conf >= 2;
@@ -11172,6 +11718,15 @@ function gaRows() {
   }));
   return rows;
 }
+// A correction made in the list: change the suggestion, tick the row, mark it as edited.
+function gaFix(id, fn) {
+  const x = GA.rows.find(r => r.id === id); if (!x || !x.edit) return;
+  const g = geoParse(x.res.spec); fn(g);
+  x.res = { ...x.res, spec: geoSpec(geoFix(g)), conf: Math.max(x.res.conf, 2) }; x.on = true; x.edited = true;
+  const list = $('#pop .ga-list'), top = list ? list.scrollTop : 0;
+  gaRender();
+  const l2 = $('#pop .ga-list'); if (l2) l2.scrollTop = top;
+}
 function openGeoAuto(l) {
   GA.lid = l.id; GA.rows = gaRows();
   const pop = $('#pop');
@@ -11189,7 +11744,9 @@ function gaRender() {
     const bits = [geoTitle(x.res.spec), x.res.date ? fmtGeoDate(x.res.date) : ''].filter(Boolean).join(' · ');
     return `<label class="ga-row${x.on ? ' on' : ''}${x.edit ? '' : ' off'}"><input type="checkbox" data-ga-id="${esc(x.id)}" ${x.on ? 'checked' : ''} ${x.edit ? '' : 'disabled'}>
       <img src="${geoUrl(x.res.spec)}" alt="" width="36" height="36" loading="lazy"><span class="ga-txt"><b>${esc(x.name)}</b><small>${esc(none ? t('geo.ba.unread') : bits)}${x.had ? ' · ' + esc(t('geo.ba.replaces')) : ''}</small></span>
-      <span class="ga-conf ${sure ? 'hi' : 'lo'}">${esc(t(none ? 'geo.ba.unreadShort' : sure ? 'geo.conf.hi' : 'geo.conf.lo'))}</span></label>`;
+      <span class="ga-fix"><select data-ga-k="${esc(x.id)}" aria-label="${esc(t('geo.event'))}" ${x.edit ? '' : 'disabled'}>${GEO_EVENTS.map(k => `<option value="${k}" ${k === g.k ? 'selected' : ''}>${esc(t('geo.k.' + k))}</option>`).join('')}</select>
+      <span class="ga-sides">${(g.k === 'f' || g.k === 'd' ? ['ru', 'ua'] : ['ru', 'ua', 'civ']).map(sd => `<button type="button" data-ga-side="${esc(x.id)}|${sd}" aria-pressed="${g.s === sd}" style="--c:${GEO_SIDE[sd]}" title="${esc(t('geo.s.' + sd))}" aria-label="${esc(t('geo.s.' + sd))}" ${x.edit ? '' : 'disabled'}></button>`).join('')}</span></span>
+      <span class="ga-conf ${x.edited || sure ? 'hi' : 'lo'}">${esc(t(x.edited ? 'geo.ba.edited' : none ? 'geo.ba.unreadShort' : sure ? 'geo.conf.hi' : 'geo.conf.lo'))}</span></label>`;
   };
   pop.innerHTML = `<h2>${esc(t('geo.ba.title'))}: ${esc(l.name)}</h2><p class="help">${esc(t('geo.ba.help'))}</p>
     <div class="ga-opts">
@@ -11205,12 +11762,15 @@ function gaRender() {
 }
 $('#pop').addEventListener('change', e => {
   if ($('#pop').dataset.kind !== 'geoauto') return;
-  const id = e.target.dataset.gaId, opt = e.target.dataset.gaOpt;
+  const id = e.target.dataset.gaId, opt = e.target.dataset.gaOpt, kid = e.target.dataset.gaK;
+  if (kid) { gaFix(kid, g => { const k = e.target.value; if (k === g.k) return; g.k = k; g.a = k === 'h' ? (GA.rows.find(r => r.id === kid).res.target || '') : ''; g.b = ''; }); return; }
   if (id) { const x = GA.rows.find(r => r.id === id); if (x) x.on = e.target.checked; gaRender(); }
   if (opt) { GA[opt] = e.target.checked; if (opt === 'skip' || opt === 'sub') GA.rows = gaRows(); gaRender(); }
 });
 $('#pop').addEventListener('click', e => {
   if ($('#pop').dataset.kind !== 'geoauto') return;
+  const sb = e.target.closest('[data-ga-side]');
+  if (sb) { e.preventDefault(); const [id, sd] = sb.dataset.gaSide.split('|'); gaFix(id, g => { g.s = sd; }); return; }
   const a = e.target.closest('[data-ga]')?.dataset.ga; if (!a) return;
   if (a === 'close') { closePop(); return; }
   if (a === 'unskip') { GA.skip = false; GA.rows = gaRows(); gaRender(); return; }
@@ -15569,7 +16129,7 @@ function syncWatermark() {
    and nothing they do there is saved. A local map shows its latest autosave and follows edits. */
 function previewUrl() {
   const here = location.href.split(/[?#]/)[0], keep = new URLSearchParams();
-  if (S.mode === 'online' && S.mapId) keep.set('map', S.mapId);
+  if (S.mode === 'online' && S.mapId) keep.set('map', S.mapId); else keep.set('local', '1');
   if (Q.get('backend')) keep.set('backend', Q.get('backend'));
   keep.set('preview', '1');
   return here + '?' + keep.toString();
@@ -15594,7 +16154,7 @@ function startPreviewBar() {
   });
 }
 function newMap(force) {
-  if (S.mode === 'online') { location.href = location.pathname; return; }
+  if (S.mode === 'online') { switchMap(null); return; }
   // Only one local map is kept in the browser: offer to save it to a file before clearing.
   if (!force && feats.size && !S.sample) { openNewMapDialog(); return; }
   setTool('select'); H.lock = true;
@@ -15873,7 +16433,7 @@ toast = function (msg, type = '', action) {
 document.addEventListener('click', e => {
   const path = e.composedPath();
   const inside = sel => path.some(n => n instanceof Element && n.matches(sel));
-  if (!inside('#pop') && !inside('[data-act="menu"]') && !inside('#fileMenu') && !inside('#addLayer') && !inside('[data-ms="hl"]')) closePop();
+  if (!inside('#pop') && !inside('[data-act="menu"]') && !inside('#fileMenu') && !inside('#addLayer') && !inside('[data-ms="hl"]') && !inside('[data-omc]')) closePop();
   if (!inside('.menu-wrap')) MENUS.forEach(m => { $('#' + m).hidden = true; $('#' + MENU_BTN[m]).setAttribute('aria-expanded', 'false'); });
   if (!inside('.search')) resEl.hidden = true;
   if (!inside('#basePanel') && !inside('#baseBtn') && !inside('#map')) $('#basePanel').hidden = true;
@@ -15960,7 +16520,9 @@ function sampleProject() {
   if (prefs.compareOn || (prefs.base === 'cdse' && prefs.cdse.cmpOn)) syncCompare();
   setTool('select');
   let opened = false;
-  const mapId = Q.get('map');
+  let mapId = Q.get('map');
+  // The site's main map opens at the bare address (your local draft is at ?local=1).
+  if (syncConfigured() && !S.embed) { await smLoad(); if (!mapId && !Q.get('local') && SM.site && SM.site.home) mapId = SM.site.home; }
   if (mapId && syncConfigured()) opened = await openShared(mapId);
   else if (mapId) openNotice(t('sync.notSetup'), false);
   if (!opened) {
@@ -15984,6 +16546,11 @@ function sampleProject() {
   S.layers.forEach(l => { if (layerShown(l) && l.group.getLayers().length) b.extend(l.group.getBounds()); });
   if (b.isValid()) map.fitBounds(b, { padding: [60, 60], maxZoom: 16 });
   $('#zoomLv').textContent = 'z ' + map.getZoom();
+  history.replaceState({ faMap: smCur() }, '', location.href);
+  renderSiteMaps();
+  // Signed-in state is known only once the sharing backend has loaded.
+  if (syncConfigured() && !S.embed && !sync.backend) getBackend().then(() => renderSiteMaps()).catch(() => {});
+  smPrefetchSoon();
 })();
 
 })();
